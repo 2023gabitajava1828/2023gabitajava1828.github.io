@@ -10,6 +10,8 @@ The archive was imported as a new history because the destination repository had
 
 Use Node 24 LTS for local development and verification. GitHub CI is not used. The folder containing this file and `package.json` is the repository root.
 
+GitHub Actions is disabled for this repository, and no build or deployment workflow is installed. Before pushing, run `npm run check:pages-source` and verify that Actions remains disabled. The final hosting address is the domain root, not a project subdirectory. It stays unavailable until the release conditions pass.
+
 ```sh
 npm ci
 npm run dev

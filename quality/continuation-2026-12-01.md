@@ -37,3 +37,9 @@ Both review ledgers cover all 178 original numbers and stable question IDs. Thei
 The offline question cards now show the fresh scoped answer, profile, remaining issue and evidence links/locators. Historical text stays in a separate disclosure. The complete export includes all 178 reviews, including shared questions and the unresolved historical loading report. Scenario exports include only related review evidence. No baseline record, scenario support level or release commitment was promoted.
 
 On Node 24.23.0, 23 catalog review tests passed, including independent numbering/source closure checks, escaped markup and collapsed-content checks. The combined catalog/guard/legacy compatibility selection passed 68 tests. TypeScript also passed. Failed caption access and unidentified personal sources remain explicit in the ledgers.
+
+## Local data diagnostics
+
+Workspace entry and storage settings now offer read-only recovery details: current origin/base path, unchanged database name and the storage version configured by this build. Query parameters and hash-route content are excluded. The helper reproduces the original `new URL('.', href).pathname` database naming, including encoded subdirectories. It does not move, delete or reset data.
+
+The 38 relevant location/provider/migration/repository tests and TypeScript passed on Node 24.23.0. Root routes, subdirectories, encoded paths and distinct localhost ports have explicit compatibility expectations. These checks do not establish the cause of the historical `DATABASE_CLOSED` observation or prove that the user's old workspace was deleted. That incident remains open pending its original URL/profile/device evidence or a matching reproduction.

@@ -7,6 +7,7 @@ import { Icon } from '../ui/Icons';
 import { usePrefs, type Preferences } from '../ui/preferences';
 import { enableLocalAudio, playLocalTone } from '../ui/Timer';
 import { BackupPanel } from './BackupPanel';
+import { StorageLocationInfo } from '../ui/StorageLocationInfo';
 
 export function SettingsPage({ initialTab = 'display' }: { initialTab?: string }) {
   const app = useApp();
@@ -257,6 +258,7 @@ export function SettingsPage({ initialTab = 'display' }: { initialTab?: string }
               <Icon name="shield" />
               <h2>{t('فضای ذخیره مرورگر', 'Browser storage')}</h2>
             </div>
+            <StorageLocationInfo />
             <p>
               {status?.usage !== undefined && status?.quota !== undefined
                 ? t(

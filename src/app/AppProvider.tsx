@@ -24,6 +24,7 @@ import { DialogNoticeContext, type AppNotice } from '../ui/noticeContext';
 import { validateDocument, validateStoredEvent } from './validation';
 import { sameJsonValue } from './history';
 import { SessionRefreshQueue } from './refreshQueue';
+import { localDataLocation } from './storageLocation';
 import {
   EngineClient,
   EngineClientError,
@@ -307,7 +308,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     let disposed = false;
     let unsubscribe: (() => void) | undefined;
     openLocalStore({
-      name: `mafia-platform:${new URL('.', window.location.href).pathname}`,
+      name: localDataLocation(window.location.href).databaseName,
       validateDocument,
       validateEvent: validateStoredEvent,
       validateGameHistory: async (snapshot, events, options) => {

@@ -4,6 +4,7 @@ import { usePrefs } from './preferences';
 import { Button, Field } from './components';
 import { Icon } from './Icons';
 import { ThemePicker } from './ThemePicker';
+import { StorageLocationInfo } from './StorageLocationInfo';
 
 export function WorkspaceGate() {
   const app = useApp(),
@@ -170,6 +171,7 @@ export function WorkspaceGate() {
             'Games are saved on this device. Keep a backup to protect them.',
           )}
         </p>
+        <StorageLocationInfo />
         <details className="privacy-details">
           <summary>{t('درباره ذخیره و حریم خصوصی', 'Storage and privacy')}</summary>
           <p>

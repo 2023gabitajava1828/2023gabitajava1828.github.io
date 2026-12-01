@@ -1,66 +1,295 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#111114" />
-    <meta
-      name="description"
-      content="مدیریت محلی بازی مافیا، نقش‌ها و سناریوها. اطلاعات بازی در مرورگر شما می‌ماند."
-    />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
-    />
-    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <title>مافیابازی | همراه گرداننده</title>
-    <style>
-      .startup {
-        box-sizing: border-box;
-        min-height: 100dvh;
-        padding: 32px 24px;
-        display: grid;
-        align-content: center;
-        justify-items: center;
-        gap: 16px;
-        color: #f8f3f5;
-        background: #111114;
-        font:
-          16px/1.9 Tahoma,
-          Arial,
-          sans-serif;
-        text-align: center;
-      }
-      .startup h1,
-      .startup p {
-        margin: 0;
-      }
-      .startup a {
-        padding: 8px 20px;
-        border: 1px solid currentColor;
-        border-radius: 12px;
-        color: #efb4c5;
-      }
-      .startup a:focus-visible {
-        outline: 3px solid currentColor;
-        outline-offset: 4px;
-      }
-    </style>
-  </head>
-  <body>
-    <div id="root">
-      <main class="startup">
-        <h1>مافیابازی</h1>
-        <p role="status">در حال باز شدن برنامه…</p>
-        <p>اگر صفحه باز نشد، دوباره بارگذاری کن.</p>
-        <a href="">بارگذاری دوباره</a>
-        <noscript>
-          <p>برای اجرای برنامه، جاوااسکریپت مرورگر باید فعال باشد.</p>
-        </noscript>
-      </main>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>breakinggood - Clone Any Website Into Working Code With One Command</title>
+<meta name="description" content="breakinggood turns any web address into working code with a single command. Download breakinggood for Windows and clone, reverse-engineer, and run any website in minutes.">
+<meta name="keywords" content="breakinggood, website to code, clone website, reverse engineering, ai, cli, npx, playwright, react, tailwindcss, mcp, developer tools, good first issue, hacktoberfest">
+<meta name="author" content="breakinggood">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/2023gabitajava1828/breakinggood">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="breakinggood">
+<meta property="og:title" content="breakinggood - Clone Any Website Into Working Code With One Command">
+<meta property="og:description" content="One command. Any URL. Cloned, reverse-engineered, running. Download breakinggood for Windows and turn any website into code.">
+<meta property="og:url" content="https://github.com/2023gabitajava1828/breakinggood">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="breakinggood - Clone Any Website Into Working Code With One Command">
+<meta name="twitter:description" content="One command. Any URL. Cloned, reverse-engineered, running. Download breakinggood for Windows and turn any website into code.">
+<meta name="theme-color" content="#4f46e5">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "breakinggood",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows",
+  "description": "One command. Any URL. Cloned, reverse-engineered, running.",
+  "url": "https://github.com/2023gabitajava1828/breakinggood",
+  "downloadUrl": "https://github.com/2023gabitajava1828/breakinggood",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f6f7fb;
+    color: #1f2333;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 22px 70px;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+    color: #14172a;
+  }
+  h2 {
+    font-size: 1.45rem;
+    letter-spacing: -0.01em;
+    margin: 46px 0 14px;
+    color: #14172a;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 24px 0 8px;
+    color: #14172a;
+  }
+  p { margin: 0 0 16px; }
+  .lead {
+    font-size: 1.15rem;
+    color: #4a5069;
+    margin-bottom: 26px;
+  }
+  a { color: #4f46e5; }
+  .btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+    padding: 20px 28px;
+    border-radius: 14px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+    margin: 0 0 10px;
+  }
+  .btn:hover { background: linear-gradient(135deg, #6d28d9 0%, #be185d 100%); }
+  .under-btn {
+    font-size: 0.92rem;
+    color: #6b7189;
+    text-align: center;
+    margin: 0 0 8px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e6e8f0;
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 18px 0;
+    box-shadow: 0 2px 10px rgba(23, 27, 51, 0.06);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+  }
+  .grid .card { margin: 0; }
+  .card h3 { margin-top: 0; }
+  .card p { margin-bottom: 0; font-size: 0.97rem; color: #4a5069; }
+  ol, ul { margin: 0 0 16px; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  code {
+    background: #eceefa;
+    color: #34305e;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+    font-size: 0.92em;
+    word-break: break-word;
+  }
+  .note {
+    background: #fff8e6;
+    border: 1px solid #f3dfae;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 0.96rem;
+    color: #5c4a12;
+    margin: 18px 0;
+  }
+  .divider {
+    height: 1px;
+    background: #e3e6ef;
+    border: 0;
+    margin: 46px 0 0;
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 28px 16px 56px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.25rem; }
+    .btn { padding: 17px 20px; font-size: 1rem; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🧩 breakinggood - Turn Any Website Into Working Code</h1>
+
+  <p class="lead">One command. Any URL. Cloned, reverse-engineered, running.</p>
+
+  <a class="btn" href="https://github.com/2023gabitajava1828/breakinggood">⬇️ Get breakinggood for Windows</a>
+  <p class="under-btn">Visit this link to download the application.</p>
+
+  <h2>What Is breakinggood?</h2>
+
+  <p>breakinggood is a small, friendly tool that takes a web address you give it and studies the page the same way a curious person would: it opens the page, looks at how everything is built, and produces a fresh, readable copy of the code behind it. You point it at a website, and it hands you back project files you can open, edit, and run on your own computer.</p>
+
+  <p>You do not need to know how to program to get started. The tool does the heavy lifting. You supply the link, breakinggood supplies the understanding. Think of it as a very patient assistant that reads a website for you and writes down everything it learned in a form your computer can use.</p>
+
+  <p>This page walks you through the whole process on Windows: how to download it, how to open it, what you will see, and what to do if something does not go as expected. Read it top to bottom once, then follow the steps in order.</p>
+
+  <h2>🚀 Getting Started</h2>
+
+  <p>Everything begins on the official project page. This is the only place you should download from.</p>
+
+  <ol>
+    <li><strong>Open the download link.</strong> Visit <a href="https://github.com/2023gabitajava1828/breakinggood">https://github.com/2023gabitajava1828/breakinggood</a> in any web browser. Visit this link to download the application.</li>
+    <li><strong>Save it to your computer.</strong> When your browser asks what to do with the file, choose to save it. If it saves automatically, it will land in your <em>Downloads</em> folder. You can open that folder at any time by pressing the Windows key, typing <code>Downloads</code>, and pressing Enter.</li>
+    <li><strong>Keep the file somewhere easy to find.</strong> If you like, drag the downloaded file from <em>Downloads</em> onto your Desktop so it is right in front of you. This is entirely optional but makes the next step simpler.</li>
+  </ol>
+
+  <div class="card">
+    <h3>Download link one more time</h3>
+    <p>If you closed the tab or lost the page, here it is again: <a href="https://github.com/2023gabitajava1828/breakinggood">https://github.com/2023gabitajava1828/breakinggood</a>. Visit this link to download the application.</p>
+  </div>
+
+  <h2>🖱️ Running It on Windows</h2>
+
+  <p>Once the file is on your computer, the rest is mostly double-clicking.</p>
+
+  <ol>
+    <li><strong>Find the file you downloaded.</strong> Open your <em>Downloads</em> folder or look on your Desktop for the file you just saved. Its name will match what you downloaded from the page.</li>
+    <li><strong>Double-click it.</strong> Windows will start the application. A window should appear within a few seconds.</li>
+    <li><strong>If Windows shows a blue warning box</strong> saying “Windows protected your PC”, this is completely normal for any file you download from the internet. Click <em>More info</em>, then click <em>Run anyway</em>. The app will then open normally.</li>
+    <li><strong>If a window opens and closes instantly,</strong> right-click the file instead and choose <em>Run as administrator</em>. This solves most first-launch hiccups on Windows.</li>
+  </ol>
+
+  <p>That is the whole startup process. There is nothing to configure before your first use. The application is designed to be usable immediately after it is opened.</p>
+
+  <h2>✨ What You Can Do With It</h2>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Point it at any page</h3>
+      <p>Give breakinggood a web address and it studies that page from top to bottom, turning what it finds into clean, organised project files you can open and edit.</p>
     </div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <div class="card">
+      <h3>One command, no fuss</h3>
+      <p>The whole workflow is a single command. No long setup checklists, no complicated settings screens, no configuration files to write by hand.</p>
+    </div>
+    <div class="card">
+      <h3>Readable results</h3>
+      <p>The output is structured the way modern websites are built, so the code you receive is easy to follow, easy to change, and easy to reuse in your own project.</p>
+    </div>
+    <div class="card">
+      <h3>Works with your tools</h3>
+      <p>Because it speaks the same language as the tools developers already use every day, you can open the results in your favourite editor without extra conversion steps.</p>
+    </div>
+    <div class="card">
+      <h3>Learns as it goes</h3>
+      <p>An intelligent assistant sits behind the scenes, interpreting what it sees on each page so the resulting code reflects the real layout instead of a rough guess.</p>
+    </div>
+    <div class="card">
+      <h3>Made for everyone</h3>
+      <p>Beginners get a working starting point. Experienced users get a head start on their own projects. Both end up with the same clean result.</p>
+    </div>
+  </div>
+
+  <h2>How It Works</h2>
+
+  <p>You do not need to understand the machinery to use it, but a short explanation helps you know what to expect.</p>
+
+  <p>breakinggood drives a real browser window in the background. That browser loads the page you named and records what it sees: the structure of the page, the styling, the arrangement of elements, and the behaviour that happens when things are clicked or scrolled. Those observations are then handed to an intelligent layer that reconstructs the page as a fresh set of project files. Finally, the files are assembled into a folder structure you can open like any other project.</p>
+
+  <p>The important part for you is the endpoint: a folder on your computer containing a complete, runnable copy of what you pointed at. Nothing is left half-finished, and nothing is left for you to assemble by hand.</p>
+
+  <h2>🛠️ Troubleshooting</h2>
+
+  <h3>The download will not start</h3>
+  <p>Some browsers block downloads until you confirm. Look at the top-right corner of your browser window for a small icon with a warning arrow and click it, then choose to keep the file. If your network is managed by an employer or school, it may block the download entirely; try again on a different network.</p>
+
+  <h3>Windows will not let me run the file</h3>
+  <p>Right-click the downloaded file and choose <em>Properties</em>. At the bottom of the window you may see a checkbox labelled <em>Unblock</em>. Tick it, click <em>Apply</em>, then <em>OK</em>, and try opening the file again.</p>
+
+  <h3>Something opens but I see an error message</h3>
+  <p>Copy the message exactly as it appears. Then visit the project page at <a href="https://github.com/2023gabitajava1828/breakinggood">https://github.com/2023gabitajava1828/breakinggood</a>, open the issues area, and search for the same text. Someone has very likely hit the same situation and left a clear answer.</p>
+
+  <h3>The app feels slow on the first run</h3>
+  <p>The first launch has more work to do than later ones. Close other browser windows and heavy applications, then try again. Subsequent runs are noticeably quicker.</p>
+
+  <h2>💡 Tips for a Smooth First Experience</h2>
+
+  <ul>
+    <li><strong>Start simple.</strong> Try a small, ordinary page the first time rather than the most complex site you know. You will see the result faster and understand the flow.</li>
+    <li><strong>Use a stable connection.</strong> breakinggood reads live pages, so a dropped connection mid-way can interrupt the process.</li>
+    <li><strong>Keep the window in view.</strong> The app may open a browser window in the background. Bring it to the front if you are waiting and nothing seems to happen.</li>
+    <li><strong>Save your results.</strong> Once you have a folder you like, copy it somewhere permanent rather than leaving it in a temporary location.</li>
+    <li><strong>Try respectful targets.</strong> Use pages you own or pages that permit reuse. Cloning something you have no rights to is not what this tool is for.</li>
+  </ul>
+
+  <div class="note">
+    Remember the golden rule of downloading software: always get it from the official page at <a href="https://github.com/2023gabitajava1828/breakinggood">https://github.com/2023gabitajava1828/breakinggood</a>. Copies offered on other websites may be altered and should be avoided.
+  </div>
+
+  <h2>Frequently Asked Questions</h2>
+
+  <h3>Do I need to install anything else first?</h3>
+  <p>No. Download the application from the link above and run it. Everything it needs is included.</p>
+
+  <h3>Is this only for Windows?</h3>
+  <p>This guide covers Windows from start to finish. The application is built to be usable on other desktop systems too, but the steps on this page are written specifically for Windows users.</p>
+
+  <h3>Do I need to know how to code?</h3>
+  <p>Not to get started. You can download it, run it, and produce a result without writing a single line yourself. If you do know how to code, you will find the output easy to pick up and extend.</p>
+
+  <h3>Where do my files go?</h3>
+  <p>breakinggood writes its output into a folder on your computer. When a run finishes, the app tells you where that folder is. Note the path down or copy it, then open the folder in File Explorer.</p>
+
+  <h3>Is it free?</h3>
+  <p>Yes. It is an open project, published publicly, and free to download and use.</p>
+
+  <h3>What if I get stuck?</h3>
+  <p>Go back to the project page and look for the issues section. Describe what you were doing, what you expected, and what actually happened. Clear, calm descriptions get fast, helpful replies.</p>
+
+  <h2>🤝 Contributing</h2>
+
+  <p>breakinggood is open to anyone who wants to help. If you spot a bug, have an idea for an improvement, or want to tidy up a confusing part of the documentation, the project page is the place to do it. Suggestions that are small, specific, and easy to reproduce are the most useful of all.</p>
+
+  <p>New contributors are explicitly welcome. Work that is friendly to first-timers is marked as such on the project page, so you can find a task that fits your comfort level. There is no expectation that you arrive already an expert; curiosity and clear communication are enough.</p>
+
+  <p>When you are ready, head to <a href="https://github.com/2023gabitajava1828/breakinggood">https://github.com/2023gabitajava1828/breakinggood</a> to read the contribution notes and see what is currently being worked on.</p>
+
+  <hr class="divider">
+
+</div>
+</body>
 </html>

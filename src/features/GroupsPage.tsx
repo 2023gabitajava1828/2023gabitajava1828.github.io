@@ -481,8 +481,11 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
                 </p>
               </details>
               <div className="actions">
-                <Button variant="secondary" onClick={() => navigate('/new')}>
-                  {t('رفتن به ساخت بازی', 'Go to game setup')}
+                <Button
+                  variant="secondary"
+                  onClick={() => navigate(`/new?favorite=${encodeURIComponent(preset.id)}`)}
+                >
+                  {t('استفاده و ویرایش ترکیب', 'Use or edit composition')}
                 </Button>
                 <Button
                   variant="ghost"

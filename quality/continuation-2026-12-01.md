@@ -19,3 +19,9 @@ Baseline tests do not establish physical-device acceptance, source-rule correctn
 The finished-game view now offers a reasoned final-result correction. The append-only event preserves the prior outcome, updates the public winner allowlist and statistics, and seals Undo after publication. Its reason and prior private result stay out of the public projection. Archived games require unarchiving first. Old snapshots and event serialization remain compatible.
 
 On Node 24.23.0, all 467 tests in 45 files and TypeScript passed after integration. Independent tests cover replay tampering, invalid references/lifecycle, failed saves, correction reason retention, winner/cancellation changes and unchanged original finish duration. `check:release` still exits 1 with the actual incomplete feature and acceptance gates. GitHub CI run `46728567602` passed for the preceding CI commit. Browser acceptance of the new form remains open.
+
+## Favorite compositions
+
+Groups now opens the selected favorite in its own persisted setup draft. Setup retains the exact scenario version, counts and source revision, and offers updating that same favorite or saving a new copy. Missing versions block game creation. A newer/deleted source preserves local edits and prevents an old-revision overwrite; replacing the draft with the stored version requires an explicit action. Failed durable saves keep the text and revision.
+
+The 25 targeted setup/navigation tests passed on Node 24.23.0, including four new cases for selected-favorite routing, revision conflicts, failed saves and missing scenario versions. This is hook/adapter coverage, not a real-browser multi-tab acceptance claim.

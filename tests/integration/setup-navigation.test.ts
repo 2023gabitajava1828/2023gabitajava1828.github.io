@@ -45,9 +45,9 @@ function fieldControl(tree: ReactNode, label: string): ReactElement<Props> {
   return field.props.children;
 }
 const mounted: HookHarness<ReactNode>[] = [];
-function mount() {
+function mount(options: { favoriteId?: string; copyId?: string } = {}) {
   const navigate = vi.fn();
-  const runner = new HookHarness<ReactNode>(() => SetupPage({ navigate }));
+  const runner = new HookHarness<ReactNode>(() => SetupPage({ navigate, ...options }));
   mounted.push(runner);
   runner.render();
   return { runner, navigate };
@@ -62,11 +62,108 @@ beforeEach(() => {
     saving: false,
     create: vi.fn(async () => ({ id: 'new-game' })),
     command: vi.fn(async (game) => game),
+    saveDocument: vi.fn(async () => true),
+    notify: vi.fn(),
+    report: vi.fn(),
   };
 });
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('game setup interaction flow', () => {
+  const favorite = () => ({
+    id: 'favorite-seven',
+    revision: 4,
+    value: {
+      id: 'favorite-seven',
+      name: 'Saved seven',
+      scenarioId: 'custom-manual',
+      scenarioVersion: '1.0.0',
+      playerCount: 7,
+      roleCounts: { citizen: 5, mafia: 2, independent: 0 },
+    },
+  });
+
+  it('opens the exact favorite selected in Groups and saves edits with its captured revision', async () => {
+    bridge.app.presets = [favorite()];
+    const { runner } = mount({ favoriteId: 'favorite-seven' });
+    expect(bridge.draft.value).toMatchObject({
+      name: 'Saved seven',
+      favoriteId: 'favorite-seven',
+      favoriteRevision: 4,
+      scenarioKey: 'custom-manual@1.0.0',
+    });
+    expect(bridge.draft.value.players).toHaveLength(7);
+    expect(bridge.draft.value.counts).toEqual({ citizen: 5, mafia: 2, independent: 0 });
+    bridge.draft.value.name = 'Edited seven';
+    runner.render();
+    elements(runner.value)
+      .find((element) => element.props.children === 'Update this composition')!
+      .props.onClick();
+    await runner.settle();
+    expect(bridge.app.saveDocument).toHaveBeenCalledExactlyOnceWith(
+      'presets',
+      'favorite-seven',
+      { ...favorite().value, name: 'Edited seven' },
+      4,
+    );
+    expect(bridge.draft.value.favoriteRevision).toBe(5);
+    expect(bridge.draft.value.favoriteId).toBe('favorite-seven');
+  });
+
+  it('retains edited favorite data after refresh and refuses to overwrite a newer revision', () => {
+    bridge.app.presets = [favorite()];
+    const { runner } = mount({ favoriteId: 'favorite-seven' });
+    bridge.draft.value.name = 'Unsaved local name';
+    bridge.draft.value.counts = { citizen: 4, mafia: 2, independent: 1 };
+    bridge.app.presets = [
+      { ...favorite(), revision: 5, value: { ...favorite().value, name: 'Other tab name' } },
+    ];
+    runner.render();
+    expect(bridge.draft.value.name).toBe('Unsaved local name');
+    expect(bridge.draft.value.counts.independent).toBe(1);
+    expect(bridge.draft.value.favoriteRevision).toBe(4);
+    expect(
+      elements(runner.value).find((element) => element.props.children === 'Update this composition')!.props
+        .disabled,
+    ).toBe(true);
+    elements(runner.value)
+      .find((element) => element.props.children === 'Replace with stored version')!
+      .props.onClick();
+    runner.render();
+    expect(bridge.draft.value.name).toBe('Other tab name');
+    expect(bridge.draft.value.favoriteRevision).toBe(5);
+  });
+
+  it('keeps the captured favorite revision and edited text when a durable save fails', async () => {
+    bridge.app.presets = [favorite()];
+    bridge.app.saveDocument = vi.fn(async () => false);
+    const { runner } = mount({ favoriteId: 'favorite-seven' });
+    bridge.draft.value.name = 'Keep this edit';
+    runner.render();
+    elements(runner.value)
+      .find((element) => element.props.children === 'Update this composition')!
+      .props.onClick();
+    await runner.settle();
+    expect(bridge.draft.value.name).toBe('Keep this edit');
+    expect(bridge.draft.value.favoriteRevision).toBe(4);
+    expect(bridge.app.notify).not.toHaveBeenCalled();
+  });
+
+  it('blocks an absent scenario version instead of using the manual fallback for a favorite', () => {
+    bridge.app.presets = [
+      {
+        ...favorite(),
+        value: { ...favorite().value, scenarioId: 'not-installed', scenarioVersion: '9.0.0' },
+      },
+    ];
+    const { runner } = mount({ favoriteId: 'favorite-seven' });
+    expect(bridge.draft.value.scenarioKey).toBe('not-installed@9.0.0');
+    expect(
+      elements(runner.value).find((element) => element.props.children === 'Create game')!.props.disabled,
+    ).toBe(true);
+    expect(bridge.app.create).not.toHaveBeenCalled();
+  });
+
   it('offers no development exercise in a fresh game or the bundled catalog', () => {
     const { runner } = mount();
     const options = elements(fieldControl(runner.value, 'Scenario').props.children);
@@ -105,6 +202,7 @@ describe('game setup interaction flow', () => {
     bridge.app.presets = [
       {
         id: 'seven',
+        revision: 3,
         value: {
           name: 'Seven-player custom deck',
           scenarioId: 'custom-manual',

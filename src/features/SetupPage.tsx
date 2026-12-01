@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, type Preset } from '../app/AppProvider';
 import { useDraft } from '../app/useDraft';
 import { countRoles, defaultCounts, makeAllocation } from '../app/setup';
@@ -6,6 +6,7 @@ import { newId } from '../app/utilities';
 import { manualScenario } from '../data/manual-scenario';
 import { validateSetup } from '../domain';
 import type { GameMode, PlayerInput, ScenarioDefinition } from '../domain/types';
+import type { StoredDocument } from '../storage/types';
 import { Badge, Button, Field, PageTitle } from '../ui/components';
 import { Icon, TeamSymbol } from '../ui/Icons';
 import { usePrefs } from '../ui/preferences';
@@ -21,6 +22,8 @@ interface SetupDraft {
   players: PlayerInput[];
   counts: Record<string, number>;
   method: 'random' | 'ordered';
+  favoriteId?: string | null;
+  favoriteRevision?: number | null;
 }
 function validDraft(value: unknown): value is SetupDraft {
   const d = value as SetupDraft;
@@ -34,34 +37,72 @@ function validDraft(value: unknown): value is SetupDraft {
     d.players.every((p) => typeof p.id === 'string' && typeof p.name === 'string') &&
     !!d.counts &&
     Object.values(d.counts).every((v) => Number.isSafeInteger(v) && v >= 0 && v <= 1000) &&
-    ['random', 'ordered'].includes(d.method)
+    ['random', 'ordered'].includes(d.method) &&
+    (d.favoriteId === undefined || d.favoriteId === null || typeof d.favoriteId === 'string') &&
+    (d.favoriteRevision === undefined ||
+      d.favoriteRevision === null ||
+      (Number.isSafeInteger(d.favoriteRevision) && d.favoriteRevision > 0))
   );
 }
 const keyOf = (s: ScenarioDefinition) => `${s.id}@${s.version}`;
 
-export function SetupPage({ navigate, copyId }: { navigate: (path: string) => void; copyId?: string }) {
+export function SetupPage({
+  navigate,
+  copyId,
+  favoriteId,
+}: {
+  navigate: (path: string) => void;
+  copyId?: string;
+  favoriteId?: string;
+}) {
   const app = useApp();
   const { t, n, prefs } = usePrefs();
   const source = app.games.find((g) => g.id === copyId);
+  const requestedFavorite =
+    !copyId && favoriteId ? app.presets.find((preset) => preset.id === favoriteId) : undefined;
   const draft = useDraft<SetupDraft>(
-    `draft.setup.${copyId || 'new'}`,
+    `draft.setup.${copyId || (favoriteId ? `favorite.${favoriteId}` : 'new')}`,
     () => ({
-      name: source ? `${t('کپی', 'Copy')} ${source.name}` : t('بازی جدید', 'New game'),
-      scenarioKey: keyOf(source?.scenario || manualScenario),
+      name: source
+        ? `${t('کپی', 'Copy')} ${source.name}`
+        : requestedFavorite?.value.name || t('بازی جدید', 'New game'),
+      scenarioKey: source
+        ? keyOf(source.scenario)
+        : requestedFavorite
+          ? `${requestedFavorite.value.scenarioId}@${requestedFavorite.value.scenarioVersion}`
+          : keyOf(manualScenario),
       mode: source?.mode || 'custom',
       presetId: source?.presetId || null,
       players: source
         ? source.players.map(({ id, name }) => ({ id, name }))
-        : Array.from({ length: 10 }, (_, i) => ({
+        : Array.from({ length: requestedFavorite?.value.playerCount ?? 10 }, (_, i) => ({
             id: newId('player'),
             name: `${t('بازیکن', 'Player')} ${i + 1}`,
           })),
-      counts: source ? countRoles(source.players) : { citizen: 7, mafia: 3, independent: 0 },
+      counts: source
+        ? countRoles(source.players)
+        : requestedFavorite
+          ? { ...requestedFavorite.value.roleCounts }
+          : { citizen: 7, mafia: 3, independent: 0 },
       method: 'random',
+      favoriteId: requestedFavorite?.id ?? null,
+      favoriteRevision: requestedFavorite?.revision ?? null,
     }),
     validDraft,
   );
   const [busy, setBusy] = useState(false);
+  const scope = useMemo(() => ({ store: app.store, session: app.session }), [app.store, app.session]);
+  const current = useRef(scope),
+    mounted = useRef(true),
+    inFlight = useRef(false);
+  current.current = scope;
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const isCurrent = () => mounted.current && current.current === scope;
   const d = draft.value;
   const available = useMemo(() => {
     // A recovered draft keeps its exact definition and deck. Retired exercises
@@ -78,6 +119,10 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
     return [...map.values()];
   }, [app.scenarios, source, d.scenarioKey]);
   const scenario = available.find((entry) => keyOf(entry) === d.scenarioKey) || manualScenario;
+  const scenarioMissing = keyOf(scenario) !== d.scenarioKey;
+  const favorite = app.presets.find((preset) => preset.id === d.favoriteId);
+  const favoriteStale = !!d.favoriteId && (!favorite || favorite.revision !== d.favoriteRevision);
+  const requestedMissing = !!favoriteId && !copyId && !requestedFavorite && !d.favoriteId;
   const set = (change: Partial<SetupDraft>) => draft.update({ ...d, ...change });
   const count = d.players.length,
     total = Object.values(d.counts).reduce((a, b) => a + b, 0);
@@ -97,7 +142,14 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
     allocation,
   });
   const creationBlocked =
-    busy || app.saving || draft.conflict || !d.name.trim() || !validation.valid || total !== count;
+    busy ||
+    app.saving ||
+    draft.conflict ||
+    requestedMissing ||
+    scenarioMissing ||
+    !d.name.trim() ||
+    !validation.valid ||
+    total !== count;
   const changeCount = (value: number) => {
     if (!Number.isSafeInteger(value) || value < 1 || value > 1000) return;
     const players = d.players.slice(0, value);
@@ -118,6 +170,8 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
       presetId: null,
       mode: d.mode === 'standard' ? 'custom' : d.mode,
       counts: defaultCounts(next, count),
+      favoriteId: null,
+      favoriteRevision: null,
     });
   };
   const applyStandard = (id: string, definition = scenario) => {
@@ -132,13 +186,16 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
       mode: 'standard',
       players,
       counts: Object.fromEntries(preset.roles.map((r) => [r.roleId, r.count])),
+      favoriteId: null,
+      favoriteRevision: null,
     });
   };
   const create = async () => {
-    if (creationBlocked) return;
+    if (creationBlocked || inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     try {
-      if (!(await draft.flush())) return;
+      if (!(await draft.flush()) || !isCurrent()) return;
       const game = await app.create({
         name: d.name,
         scenario,
@@ -153,22 +210,59 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
         allocation: makeAllocation(d.players, d.counts, d.method),
         method: d.method,
       });
-      navigate(`/game/${(assigned || game).id}`);
+      if (isCurrent()) navigate(`/game/${(assigned || game).id}`);
     } finally {
-      setBusy(false);
+      inFlight.current = false;
+      if (isCurrent()) setBusy(false);
     }
   };
-  const savePreset = async () => {
+  const applyFavorite = (record: StoredDocument<Preset>) => {
+    const players = d.players.slice(0, record.value.playerCount);
+    while (players.length < record.value.playerCount)
+      players.push({ id: newId('player'), name: `${t('بازیکن', 'Player')} ${players.length + 1}` });
+    set({
+      name: record.value.name,
+      scenarioKey: `${record.value.scenarioId}@${record.value.scenarioVersion}`,
+      players,
+      counts: { ...record.value.roleCounts },
+      mode: 'custom',
+      presetId: null,
+      favoriteId: record.id,
+      favoriteRevision: record.revision,
+    });
+  };
+  const savePreset = async (update = false) => {
+    if (creationBlocked || inFlight.current || (update && (!favorite || favoriteStale))) return;
+    inFlight.current = true;
+    setBusy(true);
     const preset: Preset = {
-      id: newId('preset'),
+      id: update ? favorite!.id : newId('preset'),
       name: d.name,
       scenarioId: scenario.id,
       scenarioVersion: scenario.version,
-      roleCounts: d.counts,
+      roleCounts: { ...d.counts },
       playerCount: count,
     };
-    if (await app.saveDocument('presets', preset.id, preset, null))
-      app.notify('ترکیب در علاقه‌مندی‌ها ذخیره شد.', 'Composition saved to favorites.');
+    const expected = update ? d.favoriteRevision! : null;
+    try {
+      if (!(await draft.flush()) || !isCurrent()) return;
+      if (await app.saveDocument('presets', preset.id, preset, expected)) {
+        if (!isCurrent()) return;
+        draft.update({ ...d, favoriteId: preset.id, favoriteRevision: (expected ?? 0) + 1 });
+        const settled = await draft.flush();
+        if (!isCurrent()) return;
+        app.notify(
+          settled ? 'ترکیب محبوب ذخیره شد.' : 'ترکیب ذخیره شد، اما پیش‌نویس نیاز به بررسی دارد.',
+          settled ? 'Favorite composition saved.' : 'The composition was saved, but the draft needs review.',
+          settled ? 'good' : 'warn',
+        );
+      }
+    } catch (error) {
+      if (isCurrent()) app.report(error);
+    } finally {
+      inFlight.current = false;
+      if (isCurrent()) setBusy(false);
+    }
   };
   if (!draft.ready)
     return (
@@ -183,6 +277,46 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
     );
   return (
     <div className="setup-page">
+      {requestedMissing && (
+        <div className="notice notice-warn" role="alert">
+          <p>
+            {t(
+              'ترکیب انتخاب‌شده در این فضای محلی پیدا نشد.',
+              'The selected composition was not found in this workspace.',
+            )}
+          </p>
+          <Button variant="secondary" onClick={() => navigate('/new')}>
+            {t('ساخت بازی جداگانه', 'Start a separate game')}
+          </Button>
+        </div>
+      )}
+      {scenarioMissing && (
+        <p className="notice notice-warn" role="alert">
+          {t(
+            'نسخه سناریوی این ترکیب موجود نیست. همان نسخه را وارد کن یا سناریوی دیگری انتخاب کن.',
+            'This composition’s scenario version is unavailable. Import that version or select another scenario.',
+          )}
+        </p>
+      )}
+      {favoriteStale && (
+        <div className="notice notice-warn" role="alert">
+          <p>
+            {t(
+              'ترکیب ذخیره‌شده تغییر کرده یا حذف شده است. ویرایش شما حفظ می‌شود؛ ذخیره روی نسخه قدیمی مجاز نیست.',
+              'The stored composition changed or was deleted. Your edits are retained; the old revision cannot be overwritten.',
+            )}
+          </p>
+          {favorite && (
+            <Button
+              variant="secondary"
+              disabled={busy || app.saving || draft.conflict}
+              onClick={() => applyFavorite(favorite)}
+            >
+              {t('جایگزینی با نسخه ذخیره‌شده', 'Replace with stored version')}
+            </Button>
+          )}
+        </div>
+      )}
       <PageTitle
         title={t('بازی جدید', 'New game')}
         description={t(
@@ -417,18 +551,10 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
             ) && (
               <Field label={t('ترکیب محبوب', 'Favorite composition')}>
                 <select
-                  value=""
+                  value={d.favoriteId || ''}
                   onChange={(e) => {
                     const p = app.presets.find((p) => p.id === e.target.value);
-                    if (p) {
-                      const players = d.players.slice(0, p.value.playerCount);
-                      while (players.length < p.value.playerCount)
-                        players.push({
-                          id: newId('player'),
-                          name: `${t('بازیکن', 'Player')} ${players.length + 1}`,
-                        });
-                      set({ players, counts: p.value.roleCounts, mode: 'custom', presetId: null });
-                    }
+                    if (p) applyFavorite(p);
                   }}
                 >
                   <option value="">{t('انتخاب ترکیب', 'Choose a composition')}</option>
@@ -499,10 +625,22 @@ export function SetupPage({ navigate, copyId }: { navigate: (path: string) => vo
                 variant="ghost"
                 icon="star"
                 onClick={() => void savePreset()}
-                disabled={app.saving || total !== count}
+                disabled={creationBlocked}
               >
-                {t('ذخیره ترکیب محبوب', 'Save favorite composition')}
+                {d.favoriteId
+                  ? t('ذخیره به عنوان ترکیب جدید', 'Save as a new composition')
+                  : t('ذخیره ترکیب محبوب', 'Save favorite composition')}
               </Button>
+              {d.favoriteId && (
+                <Button
+                  variant="secondary"
+                  icon="edit"
+                  disabled={creationBlocked || favoriteStale}
+                  onClick={() => void savePreset(true)}
+                >
+                  {t('ذخیره تغییرات همین ترکیب', 'Update this composition')}
+                </Button>
+              )}
             </div>
             <small className="muted">
               {t(

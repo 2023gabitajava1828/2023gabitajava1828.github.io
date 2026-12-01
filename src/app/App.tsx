@@ -240,9 +240,10 @@ function Shell({
   else if (path === '/new')
     content = (
       <SetupPage
-        key={parameters.get('copy') || 'new'}
+        key={parameters.get('copy') || parameters.get('favorite') || 'new'}
         navigate={go}
         copyId={parameters.get('copy') || undefined}
+        favoriteId={parameters.get('favorite') || undefined}
       />
     );
   else if (path.startsWith('/game/')) {

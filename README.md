@@ -8,7 +8,7 @@ The archive was imported as a new history because the destination repository had
 
 ## Run locally
 
-Use Node 24 LTS for development and CI. The folder containing this file and `package.json` is the repository root.
+Use Node 24 LTS for local development and verification. GitHub CI is not used. The folder containing this file and `package.json` is the repository root.
 
 ```sh
 npm ci

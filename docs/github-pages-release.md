@@ -4,7 +4,7 @@
 
 This checkout is development code in the public repository `mafia-play/mafia-play.github.io`. `quality/release-manifest.json` has `publicReleaseAllowed: false`. GitHub automatically deployed the initial source push from `main`; that deployment was unpublished, and the source was changed to GitHub Actions. The incident and recovery are recorded in `quality/continuation-2026-12-01.md`. A successful build or a locally viewable application does not satisfy the public-release conditions.
 
-Before every push, run `npm run check:pages-source` and inspect the remote workflows. The only source workflow is CI, with no deploy step or Pages write permission. Do not restore direct branch publishing while the release gate is incomplete. A 404 before a repository's first push did not prevent automatic organization-site publication, so verify settings again after each push.
+Before every push, run `npm run check:pages-source` and inspect the remote workflows. The user requires local verification only, with no GitHub CI budget. No workflow is committed. Do not restore direct branch publishing while the release gate is incomplete. A 404 before a repository's first push did not prevent automatic organization-site publication, so verify settings again after each push.
 
 ## Build contract
 

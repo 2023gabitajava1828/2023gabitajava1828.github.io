@@ -7,6 +7,7 @@ For the 2026-12-01 handoff, read START_HERE.fa.md and handoff/REMAINING_WORK.fa.
 The selected destination is the existing public repository mafia-play/mafia-play.github.io, with https://mafia-play.github.io/ as the intended release URL. Do not create another organization or repository. Inspect current refs and access before integrating the snapshot. The English brand is Mafia Play; the proposed Persian brand is مافیابازی. Rebranding must preserve database names, encryption AAD, backup contracts, storage keys and stable identifiers. This handoff documentation revision did not change application branding or perform a push or deployment.
 
 - This is an internal development checkout. Do not deploy or create public hosting while the release gate is incomplete.
+- Run verification locally. The user has no GitHub CI budget; do not add, enable or run CI workflows. Keep the Pages source from publishing pushes directly.
 - Runtime is static HTML/CSS/JavaScript only. No backend, cloud database, account, paid API, analytics, CDN, remote font or mandatory network dependency.
 - All game state is browser-local. Never add real player data, dealt roles, keys, tokens or secrets to source or fixtures.
 - Domain rules are pure TypeScript and versioned data. Never infer missing scenario rules or claim automation for untested content.

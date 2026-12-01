@@ -10,7 +10,7 @@ The visible brand now uses مافیابازی in Persian and Mafia Play in Engli
 
 After the first push GitHub automatically configured a legacy Pages source on `main` and deployed commit `7f1b148`. This was discovered before the brand push, but that push was mistakenly allowed to continue. Run `46727714215` for the second push was cancelled. Deleting Pages returned 422 for this organization-site repository. The source was changed to `workflow`, and the published deployment was removed using the signed-in browser's Unpublish site control. The settings page showed “GitHub Pages unpublished.” A fresh HTTPS HEAD request returned 404. Disabling GitHub's dynamic Pages workflow also returned 422; it is no longer the configured publishing source.
 
-CI has read permissions only and runs installation, source-configuration checking, typecheck, tests, build and asset/theme checks. It has no Pages upload/deploy step. `npm run check:pages-source` refuses a direct branch source; run it and inspect remote workflows before every push. The build continues to generate unmodified license notices from the lockfile.
+The initial CI workflow had read permissions only and passed before the user clarified that GitHub CI must not be used because of budget. That workflow is now removed; all subsequent verification runs locally. `npm run check:pages-source` refuses a direct branch source; run it and inspect remote workflows before every push. The build continues to generate unmodified license notices from the lockfile.
 
 Baseline tests do not establish physical-device acceptance, source-rule correctness, cold offline behavior or the cause of the historical missing-workspace observation. Public release remains blocked.
 

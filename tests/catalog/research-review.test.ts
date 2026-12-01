@@ -7,6 +7,11 @@ import {
   ResearchQuestionsPanel,
 } from '../../src/features/catalog/QuestionsPanel';
 import { research } from '../../src/features/catalog/research';
+import {
+  latestQuestionReview,
+  questionReviewAsOf,
+  reviewedQuestionSource,
+} from '../../src/features/catalog/questionReviews';
 import { PreferencesProvider, type Language } from '../../src/ui/preferences';
 import * as utilities from '../../src/app/utilities';
 
@@ -30,7 +35,7 @@ async function captureReview(scenarioId?: string) {
   expect(download).toHaveBeenCalledOnce();
   const [blob, filename] = download.mock.calls[0];
   expect(blob.type).toBe('application/json');
-  expect(filename).toBe(`mafia-research-${scenarioId ?? 'all'}-${research.asOf}.json`);
+  expect(filename).toBe(`mafia-research-${scenarioId ?? 'all'}-${questionReviewAsOf}.json`);
   return JSON.parse(await blob.text()) as {
     format: string;
     scenarios: { id: string }[];
@@ -176,12 +181,14 @@ describe.each([
     expect(html).not.toContain('\u2014');
   });
 
-  it('shows the open Dadestan conflict, its evidence link and its uncertainty notice', () => {
+  it('shows the latest scoped answer and keeps the earlier conflict in a collapsed history', () => {
     const conflict = research.questions.find((question) => question.id === 'CLD-O02')!;
     expect(conflict).toMatchObject({ scenarioId: dadestanId, status: 'conflicting' });
     const source = research.sources.find((record) => record.id === 'CORE-FARID-DADESTAN')!;
     expect(conflict.sourceIds).toContain(source.id);
     expect(source.url).toBe('https://mafia.farid.one/scenario-dadestan');
+    const latest = latestQuestionReview(conflict.id, dadestanId)!;
+    const latestSource = reviewedQuestionSource(latest.evidence[0]!.sourceId)!;
 
     const html = renderWithLanguage(
       createElement(ResearchQuestionsPanel, { scenarioId: dadestanId, defaultOpen: true }),
@@ -191,11 +198,14 @@ describe.each([
     expect(html).toContain(conflictLabel);
     expect(html).toContain(nextStep);
     expect(html).toContain(disclosure);
-    expect(html).toContain(renderToStaticMarkup(conflict.questionFa));
-    expect(html).toContain(renderToStaticMarkup(conflict.answerFa));
-    expect(html).toContain(renderToStaticMarkup(conflict.neededEvidence));
-    expect(html).toContain(`href="${source.url}"`);
-    expect(html).toContain(source.id);
+    expect(html).toContain(renderToStaticMarkup(latest.questionFa));
+    expect(html).toContain(renderToStaticMarkup(latest.answerFa));
+    expect(html).toContain(renderToStaticMarkup(latest.remainingFa));
+    expect(html).toContain(latest.ruleProfile);
+    expect(html).not.toContain(renderToStaticMarkup(conflict.answerFa));
+    expect(html).not.toContain(renderToStaticMarkup(conflict.neededEvidence));
+    expect(html).toContain(`href="${latestSource.url}"`);
+    expect(html).toContain('class="question-history"');
     expect(html).not.toContain('\u2014');
   });
 });

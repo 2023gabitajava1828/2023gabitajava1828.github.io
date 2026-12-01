@@ -1,0 +1,2663 @@
+{
+  "reviewDate": "2026-12-01",
+  "reviewedRange": {
+    "from": 91,
+    "to": 178
+  },
+  "scopeFa": "بازبینی پرسش‌های ۹۱ تا ۱۷۸ با حفظ شناسه‌ها؛ verified فقط پاسخ در محدوده پروفایل و شاهد اعلام‌شده است، نه رسمی بودن همه منابع یا مجوز اجرای خودکار.",
+  "sourcePolicyFa": "متن و تصاویر ناشر بازنشر نشده‌اند. رونوشت ویدیویی با مشاهده پیوسته صوت و تصویر فرق دارد. ادعای منبع ثانویه، پاسخ سازنده محسوب نشده است. موارد فاقد دسترسی تازه و استنتاج‌ها صریح‌اند.",
+  "counts": {
+    "totalQuestions": 88,
+    "verified": 11,
+    "partial": 52,
+    "unresolved": 16,
+    "version-dependent": 9
+  },
+  "sources": [
+    {
+      "id": "MY-VIDEO",
+      "url": "https://www.youtube.com/watch?v=QH700C8VTTY",
+      "title": "آموزش میتیک مافیاتیوب",
+      "relationship": "instructor",
+      "access": "platform-transcript-read",
+      "reviewedScope": "05:50-30:00 و 36:40-42:04",
+      "accessedAt": "2026-12-01",
+      "limits": "فقط این بخش رونوشت خوانده شد؛ صوت و تصویر مشاهده نشد",
+      "transcriptSha256": "d79ccb90577b1e63dcd1c8b3a4d0f46a228fa50901526613ba8daf57c3743044"
+    },
+    {
+      "id": "MY-LEGENDARY-VIDEO",
+      "url": "https://www.youtube.com/watch?v=E0MEA2l60p8",
+      "title": "معرفی نقش‌های میتیک در اجرای لجندری",
+      "relationship": "program-content",
+      "access": "platform-transcript-read",
+      "reviewedScope": "01:03-05:50",
+      "accessedAt": "2026-12-01",
+      "limits": "فقط معرفی خوانده شد؛ مشاهده کامل بازی انجام نشد",
+      "transcriptSha256": "f551586b355ee601206ff1e5e679049ac7179951c44372508b3caab18bbb5cdf"
+    },
+    {
+      "id": "MY-README",
+      "url": "https://github.com/mafia-guys/Mythic/blob/01ed5bb183400f95b1d245bd8645f3c233bf7ce8/README.md",
+      "title": "راهنمای میتیک جامعه",
+      "relationship": "community",
+      "access": "html-text-read",
+      "reviewedScope": "قوانین پایه، نقش‌ها، راهنمای گرداننده",
+      "accessedAt": "2026-12-01",
+      "limits": "وابستگی نویسنده به طراح احراز نشده؛ متن از راهنمای ناشر تفکیک شد"
+    },
+    {
+      "id": "MY-SITE",
+      "url": "https://mafialegendary.com/scenarios/میتیک",
+      "title": "صفحه میتیک لجندری",
+      "relationship": "publisher-site",
+      "access": "direct-http-text-read",
+      "reviewedScope": "نسخه‌ها و نقش‌های سناریو",
+      "accessedAt": "2026-12-01",
+      "limits": "دوازده‌نفره مشخص است؛ خود صفحه شرح کامل توانایی را به آینده موکول کرده"
+    },
+    {
+      "id": "SHAH-VIDEO",
+      "url": "https://www.youtube.com/watch?v=FgFwuBG-OEs",
+      "title": "معرفی شاهنامه دن",
+      "relationship": "creator-program",
+      "access": "platform-transcript-read",
+      "reviewedScope": "00:10-04:05",
+      "accessedAt": "2026-12-01",
+      "limits": "زیرنویس در عدد نصاب مخدوش است؛ صوت و تصویر بررسی نشد",
+      "transcriptSha256": "2c04fd253cb705bd3b74e96a6084f286987dcf3de0d23e56a87d706e11642886"
+    },
+    {
+      "id": "SHAH-GAME2",
+      "url": "https://www.youtube.com/watch?v=hcNPjN_mnxM&t=2286",
+      "title": "تایید دو نبرد توسط انجمن در اجرای دوم شاهنامه",
+      "relationship": "creator-program",
+      "access": "platform-transcript-read",
+      "reviewedScope": "38:06-38:41",
+      "accessedAt": "2026-12-01",
+      "limits": "این اجرا فقط تایید دو نبرد را ثابت می‌کند، نه قانون پس از مرگ عضو",
+      "transcriptSha256": "0245a4deafb59a8c887bf81c9727674f144086ea348190dd11ea77a22bffc4fa"
+    },
+    {
+      "id": "SHAH-AFRASIAB",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/afrasiab/",
+      "title": "شرح افراسیاب",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "شب دوم و محدودیت هم‌تیمی با معرفی اصلی دن یکسان نیست"
+    },
+    {
+      "id": "SHAH-SECONDARY",
+      "url": "https://roundgangs.com/fa/games/mafia/scenarios/shahnameh/",
+      "title": "شرح شاهنامه",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "معرفی و تعداد بازیکن",
+      "accessedAt": "2026-12-01",
+      "limits": "عددهای ۱۰ و ۱۱ نسخه رسمی یازده‌نفره را ثابت نمی‌کنند"
+    },
+    {
+      "id": "HANN-VIDEO",
+      "url": "https://www.youtube.com/watch?v=l7PQB1GKKSI",
+      "title": "گفت‌وگوی طراح و معرفی هانیبال",
+      "relationship": "creator-interview",
+      "access": "platform-transcript-read",
+      "reviewedScope": "00:00-08:40 و 26:00-28:00",
+      "accessedAt": "2026-12-01",
+      "limits": "فقط این بازه‌ها خوانده شد؛ تماشای کامل ادعا نمی‌شود",
+      "transcriptSha256": "13078985ab81c0f328058b38e8a7d5f8a7cca80aa5f354c3d23632f3a6b2c3af"
+    },
+    {
+      "id": "HANN-TEXT",
+      "url": "https://t.me/mafiatube/6894",
+      "title": "رول‌بوک هانیبال ده‌نفره مافیاتیوب",
+      "relationship": "instructor",
+      "access": "public-channel-text-read",
+      "reviewedScope": "رول‌بوک ده‌نفره، نقش‌های طرفدار تا انتقامجو",
+      "accessedAt": "2026-12-01",
+      "limits": "متن از نمای https://www.t.me/s/mafiatube?after=6879 خوانده شد؛ اصلاحیه طراح نیست"
+    },
+    {
+      "id": "HANN-SITE",
+      "url": "https://mafialegendary.com/scenarios/هانیبال",
+      "title": "صفحه هانیبال لجندری",
+      "relationship": "publisher-site",
+      "access": "direct-http-text-read",
+      "reviewedScope": "نسخه‌های ۱۰ و ۱۲ نفره",
+      "accessedAt": "2026-12-01",
+      "limits": "فهرست نقش‌های ممکن، چیدمان کامل هر نسخه را ثابت نمی‌کند"
+    },
+    {
+      "id": "HANN-ARCHITECT",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/architect/",
+      "title": "شرح معمار",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "معرفی و پرسش توانایی شب",
+      "accessedAt": "2026-12-01",
+      "limits": "خود صفحه انتخاب شبانه و نداشتن حرکت شبانه را با هم می‌گوید"
+    },
+    {
+      "id": "HANN-ELITE",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/elite-sniper/",
+      "title": "شرح اسنایپر الیت",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "نسخه افزوده و زمان تاخیر به طراح متصل نشده"
+    },
+    {
+      "id": "NIGHTS-TEXT",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/shabhaye-mafia/",
+      "title": "شرح شب‌های مافیا در مافیا پرشین",
+      "relationship": "platform-rules",
+      "access": "direct-http-text-read",
+      "reviewedScope": "رای دوم، قرعه مرگ، حرکت آخر، نسخه‌ها و نقش‌ها",
+      "accessedAt": "2026-12-01",
+      "limits": "قواعد ربات و مقایسه فصل‌هاست؛ تعمیم به همه قسمت‌های برنامه مجاز نیست"
+    },
+    {
+      "id": "NIGHTS-BOT",
+      "url": "https://t.me/mafia_persian_ch/916",
+      "title": "اصلاحیه بادیگارد ربات مافیا پرشین",
+      "relationship": "platform-notice",
+      "access": "public-channel-text-read",
+      "reviewedScope": "پست ۹۱۶ در نمای کانال پیش از ۹۲۹",
+      "accessedAt": "2026-12-01",
+      "limits": "فقط همان ربات؛ اصلاحیه رسمی برنامه تلویزیونی احراز نشده"
+    },
+    {
+      "id": "NIGHTS-SELLER",
+      "url": "https://tgmafia.com/mafia-game/mafia-roles/foroshande/",
+      "title": "آموزش فروشنده",
+      "relationship": "platform-rules",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند تعریف نقش و استثنای جان‌سخت",
+      "accessedAt": "2026-12-01",
+      "limits": "زمان اعمال در برابر اقدام همان شب تصریح نشده"
+    },
+    {
+      "id": "TV-INTERVIEW",
+      "url": "https://www.honaronline.ir/بخش-سینما-6/148134-محمد-رجایی-فصل-پنجم-شهروند-مافیا-اواخر-تیر-روی-آنتن-می-رود-شبکه-سلامت-درست-ترین-شبکه-برای-پخش-این-مسابقه-است",
+      "title": "گفت‌وگو با کارگردان شهروند و مافیا",
+      "relationship": "creator-interview",
+      "access": "direct-http-text-read",
+      "reviewedScope": "پرسش درباره تغییر نقش‌های فصل پنجم",
+      "accessedAt": "2026-12-01",
+      "limits": "مصاحبه تاریخی است؛ قواعد همه فصل‌ها را کامل نمی‌کند"
+    },
+    {
+      "id": "TV-NEWS",
+      "url": "https://sabanews.ir/560507/سری-جدید-شهروند-و-مافیا-در-نوروز/",
+      "title": "خبر فصل نوروز ۱۴۰۵ شهروند و مافیا",
+      "relationship": "program-news",
+      "access": "direct-http-text-read",
+      "reviewedScope": "اعلان برنامه و تعداد ده شرکت‌کننده در هر قسمت",
+      "accessedAt": "2026-12-01",
+      "limits": "خبر معرفی، قاعده‌نامه اجرایی نیست"
+    },
+    {
+      "id": "TV-CLUB",
+      "url": "https://www.youtube.com/watch?v=86yztUv6BcM",
+      "title": "آموزش باشگاه حرفه‌ای‌ها در بازنشر قسمت اول",
+      "relationship": "rebroadcast-program",
+      "access": "platform-transcript-read",
+      "reviewedScope": "00:06-04:26",
+      "accessedAt": "2026-12-01",
+      "limits": "حساب بازنشر ناشر نیست؛ فقط محتوای آموزش در رونوشت بررسی شد",
+      "transcriptSha256": "21f1ac2283653b31e91e9ffdf3832d8249407f2ffe4919542974c278925df18f"
+    },
+    {
+      "id": "SECRET-AVAL",
+      "url": "https://avalnews.com/آموزش-کامل-بازی-ارتش-سری/",
+      "title": "آموزش ارتش سری اول‌نیوز",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "گفتگوی خصوصی، شلیک، شرط برد، نقش‌ها",
+      "accessedAt": "2026-12-01",
+      "limits": "نصاب پنج و نصف در خود متن متفاوت است؛ منبع نهایی طراح نیست"
+    },
+    {
+      "id": "SECRET-ROO",
+      "url": "https://rooziato.com/2023473903/ارتش-سری/",
+      "title": "معرفی ارتش سری روزیاتو",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "قوانین رای و نقش مشتری",
+      "accessedAt": "2026-12-01",
+      "limits": "اختلاف با روایت اول‌نیوز حفظ شده"
+    },
+    {
+      "id": "SECRET-POCKET",
+      "url": "https://jazireyebazi.com/product/secret-army/",
+      "title": "شرح محصول ارتش سری نسخه جیبی",
+      "relationship": "product-edition",
+      "access": "direct-http-text-read",
+      "reviewedScope": "راینهارت، خلبان، دو مشتری",
+      "accessedAt": "2026-12-01",
+      "limits": "محصول جیبی با برنامه تلویزیونی یکی فرض نشده"
+    },
+    {
+      "id": "JESTER-SCENARIO",
+      "url": "https://roundgangs.com/fa/games/mafia/scenarios/jester/",
+      "title": "شرح دلقک شش‌نفره",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "معرفی و شرایط برد",
+      "accessedAt": "2026-12-01",
+      "limits": "نصاب دفاع موجود است؛ نصاب خروج، تساوی و قالب پوشش کامل نیست"
+    },
+    {
+      "id": "JESTER-ROLE",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/jester/",
+      "title": "شرح نقش دلقک مستقل",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "محرک لبخند و جلوگیری از پایان برابری؛ تایید مستقیم طراح یافت نشد"
+    },
+    {
+      "id": "OCTO-SCENARIO",
+      "url": "https://roundgangs.com/fa/games/mafia/scenarios/dread-octopus/",
+      "title": "شرح اختاپوس مخوف",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "معرفی، کارت نقش‌ها و شرایط برد",
+      "accessedAt": "2026-12-01",
+      "limits": "تعارض داخلی قاضی، شهردار و شب شروع قهرمان؛ متن زنده با نمایه وب نیز تفاوت داشت"
+    },
+    {
+      "id": "OCTO-SYNDICATE",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/syndicate/",
+      "title": "شرح سندیکا",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "معرفی و لیست نقره‌ای",
+      "accessedAt": "2026-12-01",
+      "limits": "عدد سه با نصف نقش‌های مهم در صفحه سناریو متفاوت است"
+    },
+    {
+      "id": "OCTO-ANGEL",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/saving-angel/",
+      "title": "شرح فرشته نجات",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "ترتیب برخورد با قاضی و شهردار تعیین نشده"
+    },
+    {
+      "id": "OCTO-PICKPOCKET",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/pickpocket/",
+      "title": "شرح دست‌کج",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "اثر پایان شب و فقدان توانایی از شب بعد صریح است؛ انتساب به طراح تایید نشده"
+    },
+    {
+      "id": "OCTO-PROTECTOR",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/mafia-protector/",
+      "title": "شرح محافظ مافیا",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "زنده بودن محافظ ذکر شده؛ برخورد ساده شدن در متن مستقل توضیح داده نشده"
+    },
+    {
+      "id": "EL-SCENARIO",
+      "url": "https://roundgangs.com/fa/games/mafia/scenarios/el-classico/",
+      "title": "شرح الکلاسیکو",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "معرفی، نقش‌ها و پنج اثر کارت خروج",
+      "accessedAt": "2026-12-01",
+      "limits": "دریافت کارت فقط برای شهروند ساده با رونویسی قبلی برنامه اختلاف دارد"
+    },
+    {
+      "id": "EL-CHURCHILL",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/churchill/",
+      "title": "شرح چرچیل",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "زمان‌بندی مفصل آن به عنوان اصلاحیه رسمی برنامه پذیرفته نشده"
+    },
+    {
+      "id": "EL-BLANCO",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/blanco/",
+      "title": "شرح بلانکو",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "قواعد خرید این صفحه جای متن برنامه را نمی‌گیرد"
+    },
+    {
+      "id": "EL-MARTINEZ",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/martinez/",
+      "title": "شرح مارتینز",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "بند نخست",
+      "accessedAt": "2026-12-01",
+      "limits": "تلاش ناموفق فقط شب را می‌سوزاند؛ این ادعا در ویدیوی اصلی این نشست بازخوانی نشد"
+    },
+    {
+      "id": "EL-VIDEO-LEAD",
+      "url": "https://www.youtube.com/watch?v=7HFYGsqo5GQ",
+      "title": "رول‌بوک الکلاسیکو در بازنشر Filmdidi",
+      "relationship": "rebroadcast-program",
+      "access": "transcript-request-blocked",
+      "reviewedScope": "ارجاع‌های زمانی سند قبلی کاربر",
+      "accessedAt": "2026-12-01",
+      "limits": "متن رونوشت تازه دریافت نشد؛ ادعاهای سند قبلی در این بخش تایید تازه ندارند"
+    },
+    {
+      "id": "EL-GAME-LEAD",
+      "url": "https://www.youtube.com/watch?v=_4knkL7d4TA",
+      "title": "اجرای نخست الکلاسیکو در بازنشر",
+      "relationship": "rebroadcast-program",
+      "access": "transcript-request-blocked",
+      "reviewedScope": "ارجاع‌های قبلی 59:58، 01:08:47 و 02:25:37",
+      "accessedAt": "2026-12-01",
+      "limits": "رونوشت تازه دریافت نشد؛ مشاهده بازی ادعا نمی‌شود"
+    },
+    {
+      "id": "MASK-TEXT",
+      "url": "https://gorgine.com/scenarios/masked-man/",
+      "title": "آموزش نقاب‌دار گرگینه",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "نقش‌ها، آلفا و بتا، نکات تکمیلی",
+      "accessedAt": "2026-12-01",
+      "limits": "ویرایش مقاله ۱۳ ژانویه ۲۰۲۴؛ نسخه ناشر باشگاه نقاب احراز نشده"
+    },
+    {
+      "id": "ZEUS-TEXT",
+      "url": "https://mafia.farid.one/scenario-zeus",
+      "title": "شرح زئوس بر اساس پلی‌تست لجندری",
+      "relationship": "secondary",
+      "access": "direct-http-text-read",
+      "reviewedScope": "روز اول، نقش‌ها، گان و هرکول",
+      "accessedAt": "2026-12-01",
+      "limits": "خود متن آزمایشی است و جدول برد و مهلت گان کامل نیست"
+    },
+    {
+      "id": "ZEUS-VIDEO-LEAD",
+      "url": "https://www.youtube.com/watch?v=ShrMrusJBwg",
+      "title": "پلی‌تست زئوس لجندری",
+      "relationship": "creator-program",
+      "access": "transcript-request-blocked",
+      "reviewedScope": "00:27-15:00 طبق ارجاع قبلی",
+      "accessedAt": "2026-12-01",
+      "limits": "رونوشت تازه دریافت نشد؛ نسخه نهایی از عنوان ساخته نشده"
+    },
+    {
+      "id": "ZEUS-NEW-LEAD",
+      "url": "https://www.youtube.com/watch?v=a9mozLnbJ84",
+      "title": "اجرای تازه زئوس منتسب به لجندری",
+      "relationship": "unverified-metadata",
+      "access": "search-metadata-only",
+      "reviewedScope": "نمایه https://zolotube.com/watch?v=a9mozLnbJ84",
+      "accessedAt": "2026-12-01",
+      "limits": "تاریخ ۱۷ نوامبر ۲۰۲۶ فقط در نمایه دیده شد؛ محتوای ویدیو خوانده نشد"
+    },
+    {
+      "id": "PLOTKIN",
+      "url": "https://www.eblong.com/zarf/werewolf.html",
+      "title": "Werewolf نوشته Andrew Plotkin",
+      "relationship": "creator-rules",
+      "access": "html-text-read",
+      "reviewedScope": "The Rules و Technical Notes؛ آخرین بروزرسانی درج‌شده 2010-02-14",
+      "accessedAt": "2026-12-01",
+      "limits": "گونه‌های Possible Variations از متن پایه جدا شدند"
+    },
+    {
+      "id": "ONUW-ROLES",
+      "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_rules-updated_for_BGG.pdf?337=",
+      "title": "دفترچه شش‌صفحه‌ای نقش‌های ONUW",
+      "relationship": "publisher-rulebook",
+      "access": "all-pages-rendered-and-visually-read",
+      "reviewedScope": "صفحه‌های ۱ تا ۶، به‌ویژه ۲، ۳ و ۵",
+      "accessedAt": "2026-12-01",
+      "limits": "شماره چاپ صریح وجود ندارد؛ حق نشر ۲۰۱۵ شماره ویرایش نیست",
+      "sha256": "3ed5be0765f50779139a4cec7dd765ded77a1d68cc6473c919375b9a067986a4"
+    },
+    {
+      "id": "ONUW-START",
+      "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_Getting_Started_for_BGG.pdf?v=1687188092",
+      "title": "راهنمای چهارصفحه‌ای شروع ONUW",
+      "relationship": "publisher-rulebook",
+      "access": "all-pages-rendered-and-visually-read",
+      "reviewedScope": "صفحه‌های ۱ تا ۴؛ رای و برد در صفحه ۳",
+      "accessedAt": "2026-12-01",
+      "limits": "راهنمای مکمل نقش‌هاست، نه سناریوی مستقل",
+      "sha256": "16b053afb9243aa15b2f1c59078acb6522983300f426648b11e982e63c7895ed"
+    },
+    {
+      "id": "ONUW-SITE",
+      "url": "https://beziergames.com/products/one-night-ultimate-werewolf",
+      "title": "صفحه بازی پایه Bézier Games",
+      "relationship": "publisher-site",
+      "access": "html-text-read",
+      "reviewedScope": "دو پیوند Rulebook و Getting Started",
+      "accessedAt": "2026-12-01",
+      "limits": "هویت دو فایل رسمی را ثابت می‌کند؛ همه استثناهای برد در صفحه نیست"
+    },
+    {
+      "id": "ONUW-FAQ158",
+      "url": "https://www.rulespal.com/one-night-ultimate-werewolf/faq/tanner-dies-minion-no-werewolves",
+      "title": "FAQ دستیار و دباغ بدون گرگ",
+      "relationship": "secondary-attribution",
+      "access": "html-text-read",
+      "reviewedScope": "پاسخ و پیوندهای دو اظهار نظر ناشر در 2021-02-09",
+      "accessedAt": "2026-12-01",
+      "limits": "دو اصل BGG شماره 36959809 و 36959943 با ۴۰۳ باز نشدند؛ انتساب تایید مستقیم نیست"
+    },
+    {
+      "id": "ONUW-FAQ159",
+      "url": "https://www.rulespal.com/one-night-ultimate-werewolf/faq/minion-villager-tie-no-werewolves",
+      "title": "FAQ مرگ همزمان دستیار و روستایی",
+      "relationship": "secondary",
+      "access": "html-text-read",
+      "reviewedScope": "پاسخ Nobody",
+      "accessedAt": "2026-12-01",
+      "limits": "با خوانش لفظی شرط دستیار در سند قبلی اختلاف دارد؛ پاسخ اصلی BGG با ۴۰۳ باز نشد"
+    },
+    {
+      "id": "ONUW-FAQ161",
+      "url": "https://www.rulespal.com/one-night-ultimate-werewolf/faq/doppelganger-drunk-center-doppelganger",
+      "title": "FAQ مست و همزاد مرکز",
+      "relationship": "secondary-attribution",
+      "access": "html-text-read",
+      "reviewedScope": "پاسخ و پیوندهای toulouse در نوامبر ۲۰۱۳",
+      "accessedAt": "2026-12-01",
+      "limits": "اصل اظهار نظر طراح با ۴۰۳ باز نشد؛ نقل ثانویه است"
+    },
+    {
+      "id": "ONUW-FAQ162",
+      "url": "https://www.rulespal.com/one-night-ultimate-werewolf/faq/two-tanners-win-separately",
+      "title": "FAQ دو دباغ",
+      "relationship": "community",
+      "access": "html-text-read",
+      "reviewedScope": "Each Tanner و مرگ هر دو در تساوی",
+      "accessedAt": "2026-12-01",
+      "limits": "خود منبع آن را توافق جامعه می‌نامد؛ حکم نقل‌شده ناشر نیست"
+    },
+    {
+      "id": "AYAW-RULES",
+      "url": "https://www.looneylabs.com/sites/default/files/literature/AYAW-Rules.pdf",
+      "title": "قاعده‌نامه انگلیسی AYAW لوونی",
+      "relationship": "publisher-rulebook",
+      "access": "all-pages-rendered-and-visually-read",
+      "reviewedScope": "هر دو صفحه؛ How to Play، Moderator Script، Recommendations",
+      "accessedAt": "2026-12-01",
+      "limits": "محدود به فایل انگلیسی با حق نشر ۲۰۰۱ تا ۲۰۱۲",
+      "sha256": "8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26"
+    },
+    {
+      "id": "AYAW-SITE",
+      "url": "https://www.looneylabs.com/games/werewolf",
+      "title": "صفحه رسمی Are You a Werewolf?",
+      "relationship": "publisher-site",
+      "access": "html-text-read",
+      "reviewedScope": "تعداد در معرفی و فیلد Players",
+      "accessedAt": "2026-12-01",
+      "limits": "معرفی ۷ تا ۱۵ و فیلد ۷ تا ۱۶ متفاوت‌اند"
+    },
+    {
+      "id": "AYAW-GERMAN",
+      "url": "https://www.wunderland.com/LooneyLabs/Werewolf/GermanWerwolf.pdf",
+      "title": "بازنویسی آلمانی Henning Poehl",
+      "relationship": "publisher-hosted-adaptation",
+      "access": "pdf-text-read",
+      "reviewedScope": "صفحه ۱ بازیکن و گرداننده؛ صفحه ۲ متن گرداننده",
+      "accessedAt": "2026-12-01",
+      "limits": "بازنویسی جدا است؛ تعیین عددهای فایل انگلیسی از آن قطعی نیست"
+    },
+    {
+      "id": "AYAW-SPANISH",
+      "url": "https://www.wunderland.com/LooneyLabs/Werewolf/SpanishWerewolf.pdf",
+      "title": "ترجمه اسپانیایی AYAW",
+      "relationship": "publisher-hosted-translation",
+      "access": "pdf-text-read",
+      "reviewedScope": "Guión del Moderador و Preparación",
+      "accessedAt": "2026-12-01",
+      "limits": "حق نشر ۲۰۰۲؛ از فایل انگلیسی جاری جدا نگه داشته شد"
+    },
+    {
+      "id": "AYAW-FAQ",
+      "url": "https://faq.looneylabs.com/question/1048",
+      "title": "FAQ رسمی پیشگو و برد بازماندگان",
+      "relationship": "publisher-faq",
+      "access": "html-text-read",
+      "reviewedScope": "پاسخ سوال ۱۰۴۸",
+      "accessedAt": "2026-12-01",
+      "limits": "پیشگوی مرده برنده شمرده نمی‌شود؛ این قاعده به پلاتکین تعمیم داده نشد"
+    }
+  ],
+  "questions": [
+    {
+      "number": 91,
+      "questionIds": [
+        "EXT-Q-MY12-01"
+      ],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "شروع نسخه هدف روز اول است یا شب صفر؟ شب شناخت از شب توانایی جدا شمرده می‌شود؟",
+      "verificationState": "verified",
+      "answerFa": "شناخت اولیه مافیا پیش از روز اول انجام می‌شود؛ روز اول رای دارد و شب توانایی جداست.",
+      "remainingFa": "نام‌گذاری شب صفر در منبع الزام نشده است.",
+      "implementationImplicationFa": "شناخت را مرحله مستقل و بدون شات عادی ثبت کن.",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "evidence": [
+        {
+          "sourceId": "MY-VIDEO",
+          "locator": "08:31-09:09",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "MY-README",
+          "locator": "معرفی کلی",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 92,
+      "questionIds": [
+        "EXT-Q-MY12-02"
+      ],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "نینجا مجری تیر تیم است یا تیر اضافه دارد؟",
+      "verificationState": "verified",
+      "answerFa": "نینجا مجری همان شات تیم است؛ حضور بادیگارد باعث برگشت او می‌شود، نه شلیک دوم.",
+      "remainingFa": "تیر اضافه برای نینجا در این نسخه پشتوانه ندارد.",
+      "implementationImplicationFa": "یک قصد حمله تیم با مجری جاری ثبت شود.",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "evidence": [
+        {
+          "sourceId": "MY-LEGENDARY-VIDEO",
+          "locator": "02:36-03:45",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 93,
+      "questionIds": [
+        "EXT-Q-MY12-03"
+      ],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "تروریست هم‌تیمی‌هایش را می‌شناسد؟ اگر تنها مافیای باقی‌مانده باشد، برای شرط برد مافیا حساب می‌شود؟",
+      "verificationState": "partial",
+      "answerFa": "تروریست با تیم بیدار نمی‌شود و در شمار عددی شهروند است؛ وابستگی او مافیایی می‌ماند.",
+      "remainingFa": "پایان بازی با تنها تروریست باقی‌مانده تصریح نشده است.",
+      "implementationImplicationFa": "teamId، شمارش برابری و اجازه تیر مستقل باشند.",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "evidence": [
+        {
+          "sourceId": "MY-README",
+          "locator": "تروریست",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 94,
+      "questionIds": [
+        "EXT-Q-MY12-04"
+      ],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "در برخورد بادیگارد با مهاجم عادی یا اسنایپر، خود محافظ هم می‌میرد؟ نجات پزشک کدام مرگ را متوقف می‌کند؟",
+      "verificationState": "partial",
+      "answerFa": "مهاجم غیرنینجا و بادیگارد هر دو می‌میرند؛ خودحفاظتی بادیگارد برخورد دوطرفه ندارد.",
+      "remainingFa": "اثر نجات پزشک بر مرگ ویژه محافظ یا ضدحمله مشخص نیست.",
+      "implementationImplicationFa": "علت مرگ و دامنه حفاظت جدا ثبت شوند؛ برخورد نامعلوم داوری شود.",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "evidence": [
+        {
+          "sourceId": "MY-VIDEO",
+          "locator": "23:30-27:02",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "MY-LEGENDARY-VIDEO",
+          "locator": "05:20-05:35",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 95,
+      "questionIds": [
+        "EXT-Q-MY12-05"
+      ],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "بلاک کنسرت روی پزشک، بادیگارد یا مجری تیر با اثر همان شب چگونه حل می‌شود؟",
+      "verificationState": "partial",
+      "answerFa": "بادیگارد ضدبلاک نیست؛ کانسورت جانشین رئیس، بلاک و شات هم‌زمان ندارد.",
+      "remainingFa": "هدف‌گیری هم‌تیمی یا مجری تیر توسط کانسورت روشن نیست.",
+      "implementationImplicationFa": "بلاک نقش از حفاظت جان و مسئولیت شات جدا باشد.",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "evidence": [
+        {
+          "sourceId": "MY-VIDEO",
+          "locator": "11:34-12:28 و 27:02-28:12",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 96,
+      "questionIds": [
+        "EXT-Q-MY12-06"
+      ],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "تساوی رای خروج و ترور هنگام دفاع یا پس از شروع رای دوم چه حکمی دارند؟",
+      "verificationState": "partial",
+      "answerFa": "ترور پیش از رای خروج روز را تمام می‌کند؛ نصاب ورود و خروج نصف گرد به بالاست.",
+      "remainingFa": "تساوی خروج روشن نیست؛ مهلت هدف ترور باید با توضیحات ویدیو تطبیق داده شود.",
+      "implementationImplicationFa": "شروع رای نهایی مرز اکت روز باشد؛ تساوی خودکار تعیین نشود.",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "evidence": [
+        {
+          "sourceId": "MY-VIDEO",
+          "locator": "06:14-08:04 و 15:19-17:31",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "MY-README",
+          "locator": "نکات تروریست",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 97,
+      "questionIds": [
+        "EXT-Q-MY12-07"
+      ],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "اگر اسنایپر اولین تیر را اشتباه بزند، همان شب حذف می‌شود یا شب بعد؟ نجات هدف یا برخورد با بادیگارد چه اثری بر تیر دوم دارد؟",
+      "verificationState": "partial",
+      "answerFa": "کشتن شهروند، خودکشی اسنایپر در شب بعد دارد؛ نجات قربانی آن را لغو می‌کند؛ بادیگارد هر دو را می‌کشد.",
+      "remainingFa": "فعال شدن تیر دوم پس از شلیک بی‌خروج روشن نیست.",
+      "implementationImplicationFa": "مرگ معوق، مصرف تیر و شرط فعال شدن تیر بعد مستقل باشند.",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "evidence": [
+        {
+          "sourceId": "MY-VIDEO",
+          "locator": "19:18-22:51",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "MY-LEGENDARY-VIDEO",
+          "locator": "04:38-05:17",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 98,
+      "questionIds": [
+        "EXT-Q-MY10-01"
+      ],
+      "scenarioId": "fa_mythic10",
+      "questionFa": "ده کارت دقیق میتیک ۱۰ نفره لجندری در نسخه مدنظر کدام‌اند؟",
+      "verificationState": "version-dependent",
+      "answerFa": "منبع فعلی لجندری فقط دوازده‌نفره نشان می‌دهد؛ معرفی داخل ویدیو نیز دوازده کارت دارد.",
+      "remainingFa": "نسخه مستقل ده‌نفره و ده کارت آن احراز نشد.",
+      "implementationImplicationFa": "دو شهروند برای ساخت استاندارد ده‌نفره حذف نشوند.",
+      "ruleProfile": "legendary-mythic12-observed-2026-12-01",
+      "evidence": [
+        {
+          "sourceId": "MY-SITE",
+          "locator": "نسخه‌ها: ۱۲ نفره",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "MY-LEGENDARY-VIDEO",
+          "locator": "01:03-02:33",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 99,
+      "questionIds": [
+        "EXT-Q-MY10-02"
+      ],
+      "scenarioId": "fa_mythic10",
+      "questionFa": "آموزش کامل میتیک ده‌نفره چه ترتیب شب، نصاب دفاع و خروج، قانون تساوی و شرایط بردی دارد؟",
+      "verificationState": "unresolved",
+      "answerFa": "قاعده‌نامه مستقل میتیک ده‌نفره احراز نشده است؛ قواعد دوازده‌نفره پاسخ نسخه نامعلوم ده‌نفره نیست.",
+      "remainingFa": "دک، رای، تساوی و برد نسخه ده‌نفره لازم است.",
+      "implementationImplicationFa": "این شناسه به نسخه خودکار یا استاندارد ارتقا نیابد.",
+      "ruleProfile": "mythic10-edition-unresolved",
+      "evidence": [
+        {
+          "sourceId": "MY-SITE",
+          "locator": "نسخه‌های موجود",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "MY-README",
+          "locator": "تعداد ۱۲ نفر",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 100,
+      "questionIds": [
+        "EXT-Q-SHAH-01"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "questionFa": "سپرهای کاوه و افراسیاب شب اول داده می‌شوند یا دوم، و هدف افراسیاب فقط هم‌تیمی است؟",
+      "verificationState": "partial",
+      "answerFa": "معرفی دن، سپر کاوه و افراسیاب را شب اول می‌گوید؛ نقل شب دوم از منبع ثانویه متفاوت است.",
+      "remainingFa": "هم‌تیمی‌بودن و خودهدف‌گیری افراسیاب تصریح نشده‌اند.",
+      "implementationImplicationFa": "زمان سپر این نسخه از نقل ثانویه جدا بماند.",
+      "ruleProfile": "shahnameh-don-FgFwuBG-OEs",
+      "evidence": [
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "01:48-01:55 و 03:08-03:20",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SHAH-AFRASIAB",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 101,
+      "questionIds": [
+        "EXT-Q-SHAH-02"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "questionFa": "پر بوف روی تاریکی هم کشنده است؟ دو پر همزمان روی یک نفر، پس از انتقال، با چه اولویتی حل می‌شوند؟",
+      "verificationState": "partial",
+      "answerFa": "مرگ پر بوف برای روشنایی بیان شده؛ اولویت پر سیمرغ بر آن صریح است.",
+      "remainingFa": "هدف اهریمنی و همه حالت‌های انتقال یا نرسیدن پرها شرح جدا ندارند.",
+      "implementationImplicationFa": "اولویت حفاظت منبع‌دار است؛ انتقال‌های نامعلوم داوری شوند.",
+      "ruleProfile": "shahnameh-don-FgFwuBG-OEs",
+      "evidence": [
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "02:47-03:07",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 102,
+      "questionIds": [
+        "EXT-Q-SHAH-03"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "questionFa": "اگر افراسیاب نقش رستم را درست حدس بزند، حمله رستم همان شب متوقف می‌شود یا فقط بعدتر می‌میرد؟ حذف شبانه افراسیاب هم این اثر را فعال می‌کند؟",
+      "verificationState": "partial",
+      "answerFa": "حدس درست افراسیاب، توانایی مبارزه رستم را می‌گیرد؛ خروج افراسیاب با خروج رستم پیوند داده شده است.",
+      "remainingFa": "تقدم حدس بر حمله ثبت‌شده رستم و محرک خروج شبانه صریح نشده است.",
+      "implementationImplicationFa": "بلاک توانایی و محرک خروج جدا و تا تعیین ترتیب دستی باشند.",
+      "ruleProfile": "shahnameh-don-FgFwuBG-OEs",
+      "evidence": [
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "03:08-03:20",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 103,
+      "questionIds": [
+        "EXT-Q-SHAH-04"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "questionFa": "اگر هدف سایه رستم یا خود رستم پیش از شب تایید حذف شود، فرصت رستم مصرف می‌شود؟ می‌تواند منصرف شود یا هدف دیگری انتخاب کند؟",
+      "verificationState": "unresolved",
+      "answerFa": "منبع انتخاب یک نفر و تایید در شب بعد را شرح می‌دهد.",
+      "remainingFa": "مرگ عامل یا هدف پیش از تایید، انصراف و مصرف فرصت روشن نیست.",
+      "implementationImplicationFa": "اثر معوق با سیاست مصرف نامعلوم خودکار حل نشود.",
+      "ruleProfile": "shahnameh-don-FgFwuBG-OEs",
+      "evidence": [
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "01:31-01:45",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 104,
+      "questionIds": [
+        "EXT-Q-SHAH-05"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "questionFa": "آرش می‌تواند کمان را به خود بدهد؟ مهلت استفاده و برگشت کمان در مرگ گیرنده چیست؟",
+      "verificationState": "partial",
+      "answerFa": "آرش شب اول کمان می‌دهد؛ شلیک به سپردار کمان را به او می‌رساند.",
+      "remainingFa": "خوداهدایی، مهلت دقیق و برگشت کمان در مرگ دارنده روشن نیست.",
+      "implementationImplicationFa": "مالک آیتم و مصرف آن مستقل ثبت شود.",
+      "ruleProfile": "shahnameh-don-FgFwuBG-OEs",
+      "evidence": [
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "02:06-02:23",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 105,
+      "questionIds": [
+        "EXT-Q-SHAH-06"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "questionFa": "با مرگ عضو انجمن دوئل چه می‌شود؟ نصاب خروج و تساوی دفاع چندنفره چیست؟",
+      "verificationState": "partial",
+      "answerFa": "انجمن از ضحاک، رستم و کاوه تشکیل می‌شود؛ اجرای دوم تایید دو نبرد را نشان می‌دهد.",
+      "remainingFa": "پس از مرگ عضو، نصاب انجمن و تساوی رای خروج تعیین نشده‌اند.",
+      "implementationImplicationFa": "نصاب انجمن با نصاب رای یکی فرض نشود.",
+      "ruleProfile": "shahnameh-don-FgFwuBG-OEs",
+      "evidence": [
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "01:45، 02:06، 02:35 و 03:23-03:42",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SHAH-GAME2",
+          "locator": "38:06-38:41",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 106,
+      "questionIds": [
+        "EXT-Q-SHAH-07"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "questionFa": "نسخه یازده‌نفره شاهنامه معتبر است؟ نقش اضافه و نصاب‌های رای آن چیست؟",
+      "verificationState": "version-dependent",
+      "answerFa": "معرفی دن ده‌نفره است؛ عدد یازده در شرح ثانویه قاعده‌نامه یازده‌نفره نمی‌سازد.",
+      "remainingFa": "کارت افزوده و رای یازده‌نفره احراز نشد.",
+      "implementationImplicationFa": "افزودن نقش فقط با برچسب Custom انجام شود.",
+      "ruleProfile": "shahnameh-don-FgFwuBG-OEs",
+      "evidence": [
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "00:49-00:55",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SHAH-SECONDARY",
+          "locator": "معرفی و بازه تعداد",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 107,
+      "questionIds": [
+        "EXT-Q-HANNI-01"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "نسخه مدنظر ۱۰، ۱۲ یا ۱۳ نفره است و کدام آموزش همان نسخه را پوشش می‌دهد؟",
+      "verificationState": "version-dependent",
+      "answerFa": "رونمایی ده‌نفره قابل شناسایی است؛ سایت لجندری اکنون نسخه‌های ۱۰ و ۱۲ را فهرست می‌کند.",
+      "remainingFa": "چیدمان نسخه ۱۲ و انتساب نسخه ۱۳ روشن نیست.",
+      "implementationImplicationFa": "نسخه رونمایی و افزونه‌های بعدی جدا تثبیت شوند.",
+      "ruleProfile": "hannibal-legendary-l7PQB1GKKSI",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "03:14-04:24",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-TEXT",
+          "locator": "ترکیب ده‌نفره",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-SITE",
+          "locator": "نسخه‌ها",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 108,
+      "questionIds": [
+        "EXT-Q-HANNI-02"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "معمار یک بار کارت می‌دهد یا هر شب؟ اعلان کارت قبل از صحبت هدف است یا بعد آن؟",
+      "verificationState": "partial",
+      "answerFa": "متن مافیاتیوب هرشب می‌گوید؛ طراح فعال شدن کارت با رسیدن نوبت صحبت را توضیح می‌دهد.",
+      "remainingFa": "تعداد هرشب از متن ثانویه است؛ نقل یک‌بار و پس از ترن تعارض دارد.",
+      "implementationImplicationFa": "تعداد و زمان اعلان با اعتبار منبع جدا ثبت شوند.",
+      "ruleProfile": "hannibal-legendary-l7PQB1GKKSI",
+      "evidence": [
+        {
+          "sourceId": "HANN-TEXT",
+          "locator": "معمار",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "06:41-07:09",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-ARCHITECT",
+          "locator": "معرفی و پرسش توانایی شبانه",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 109,
+      "questionIds": [
+        "EXT-Q-HANNI-03"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "هدف معمار می‌تواند خودش، رئیس یا یک بازیکن در آستانه مرگ باشد؟ تساوی رای اجباری چگونه حل می‌شود؟",
+      "verificationState": "unresolved",
+      "answerFa": "ساختار کارت، انتخاب حریف و تعیین شروع رای مشخص است.",
+      "remainingFa": "خودهدف‌گیری، انتخاب رئیس، مرگ گیرنده و تساوی دوئل تعیین نشده‌اند.",
+      "implementationImplicationFa": "آغاز صندلی رای، تساوی را حل نمی‌کند؛ نیازمند داوری بماند.",
+      "ruleProfile": "hannibal-legendary-l7PQB1GKKSI",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "06:41-07:27",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-TEXT",
+          "locator": "معمار",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 110,
+      "questionIds": [
+        "EXT-Q-HANNI-04"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "اگر هانیبال برای پیشنهاد ریاست، خودش، سایه یا طرفدار را انتخاب کند، چه می‌شود؟ طرفدار نقش تازه را با فرصت‌های باقی‌مانده می‌گیرد یا توانایی‌هایش از نو فرصت می‌شوند؟",
+      "verificationState": "partial",
+      "answerFa": "پذیرش ریاست، نقش شهروند را به طرفدار می‌دهد؛ متن مافیاتیوب انتخاب خود طرفدار را اجباری می‌داند.",
+      "remainingFa": "انتخاب هانیبال یا سایه و انتقال مصرف‌های قبلی مشخص نیست.",
+      "implementationImplicationFa": "انتقال ابتدای بازی مجوز بازنشانی عمومی توانایی‌ها نیست.",
+      "ruleProfile": "hannibal-legendary-l7PQB1GKKSI",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "03:14-04:24",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-TEXT",
+          "locator": "طرفدار",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 111,
+      "questionIds": [
+        "EXT-Q-HANNI-05"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "بازتاب سایه روی کارآگاه، معمار، انتقامجو و محافظت از خود چه می‌کند؟",
+      "verificationState": "partial",
+      "answerFa": "سایه اثر را به عامل برمی‌گرداند؛ کارت معمار به خودش برمی‌گردد و حفاظت قهرمان مانع بازتاب است.",
+      "remainingFa": "برخورد انتقامجو، مصرف خودنجات و خودحفاظتی قهرمان کامل شرح داده نشده‌اند.",
+      "implementationImplicationFa": "بازتاب، بلاک و خودهدف‌گیری سه مفهوم جدا باشند.",
+      "ruleProfile": "hannibal-legendary-l7PQB1GKKSI",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "05:11-05:29، 07:31-07:37 و 26:39-27:31",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 112,
+      "questionIds": [
+        "EXT-Q-HANNI-06"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "نجات ذخیره‌شده دکتر می‌تواند بیشتر از دو شود؟ اگر توانایی او بلاک یا بازتاب شود، آن شب را صرف‌نظر از نجات حساب می‌کنیم؟",
+      "verificationState": "partial",
+      "answerFa": "طراح یک نوبت انصراف برای دو نجات شب بعد را بیان می‌کند؛ انباشت نامحدود پشتوانه ندارد.",
+      "remainingFa": "بلاک یا بازتاب به عنوان انصراف داوطلبانه تعریف نشده است.",
+      "implementationImplicationFa": "منبع ذخیره نجات محدود و رویداد انتخاب اختیاری جدا باشد.",
+      "ruleProfile": "hannibal-legendary-l7PQB1GKKSI",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "05:54-06:19 و 26:19-26:29",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-TEXT",
+          "locator": "دکتر",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 113,
+      "questionIds": [
+        "EXT-Q-HANNI-07"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "انتقام به شهروند نقش‌دار چه می‌کند و اگر خود انتقامجو با دو حمله یا ناتویی خارج شود فعال می‌شود؟",
+      "verificationState": "partial",
+      "answerFa": "انتقام فقط هانیبال یا سایه را همراه عامل خارج می‌کند؛ انتخاب رئیس یا شهروند قربانی دوم ندارد.",
+      "remainingFa": "فعال شدن با ناتویی یا دو حمله در یک شب صریح نیست.",
+      "implementationImplicationFa": "نوع حمله دقیق ثبت شود؛ همه علت‌های مرگ یکسان نشوند.",
+      "ruleProfile": "hannibal-legendary-l7PQB1GKKSI",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "07:47-08:34",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-TEXT",
+          "locator": "انتقام‌جو",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 114,
+      "questionIds": [
+        "EXT-Q-HANNI-08"
+      ],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "تیر شب اول اسنایپر الیت چرا تا روز سوم تاخیر دارد و در فاصله آن، تغییر نقش یا مرگ هدف چه می‌کند؟",
+      "verificationState": "partial",
+      "answerFa": "اسنایپر الیت در فهرست فعلی سایت هست؛ منبع ثانویه نتیجه تیر اول را ابتدای روز سوم می‌گذارد.",
+      "remainingFa": "نسخه، دلیل تاخیر و اثر مرگ یا تغییر نقش هدف تثبیت نشده‌اند.",
+      "implementationImplicationFa": "این نقش به رونمایی ده‌نفره افزوده نشود؛ اثر معوق دستی بماند.",
+      "ruleProfile": "hannibal-elite-edition-unresolved",
+      "evidence": [
+        {
+          "sourceId": "HANN-SITE",
+          "locator": "نقش‌ها",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-ELITE",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 115,
+      "questionIds": [
+        "EXT-Q-NIGHTS-01"
+      ],
+      "scenarioId": "fa_nights",
+      "questionFa": "کدام فصل شب‌های مافیا مبناست: نسخه اولیه، فینال سوم یا نسخه دارای محافظ؟",
+      "verificationState": "version-dependent",
+      "answerFa": "شرح مافیا پرشین نسخه اولیه، فینال و فینالیست‌های ۱۳نفره را جدا می‌کند؛ یک عنوان همه را پوشش نمی‌دهد.",
+      "remainingFa": "انطباق هر اصلاح با فصل برنامه و نسخه دارای محافظ لازم است.",
+      "implementationImplicationFa": "هر دک، رای و محدودیت جوکر نسخه جدا داشته باشد.",
+      "ruleProfile": "nights-mafiapersian-observed-2026-12-01",
+      "evidence": [
+        {
+          "sourceId": "NIGHTS-TEXT",
+          "locator": "نسخه‌های ابتدایی و فینال",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 116,
+      "questionIds": [
+        "EXT-Q-NIGHTS-02"
+      ],
+      "scenarioId": "fa_nights",
+      "questionFa": "خوابگرد و محافظ در کدام فصل‌اند و متن دقیق زمان، تعداد و دامنه قابلیتشان چیست؟",
+      "verificationState": "partial",
+      "answerFa": "در شرح ربات، خوابگرد یک شب مانع بیداری مافیاست؛ بادیگارد فدایی رئیس و دارای زره است.",
+      "remainingFa": "انتساب همه جزئیات به فصل تلویزیونی و آثار منفعل یا ازقبل‌ثبت‌شده تایید نشده‌اند.",
+      "implementationImplicationFa": "اصلاحیه ربات فقط به همان پروفایل وصل شود.",
+      "ruleProfile": "nights-mafiapersian-observed-2026-12-01",
+      "evidence": [
+        {
+          "sourceId": "NIGHTS-TEXT",
+          "locator": "خوابگرد و بادیگارد",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "NIGHTS-BOT",
+          "locator": "اصلاحیه ۹۱۶",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 117,
+      "questionIds": [
+        "EXT-Q-NIGHTS-03"
+      ],
+      "scenarioId": "fa_nights",
+      "questionFa": "وارونگی جوکر فقط همان شب است یا استعلام‌های بعدی هدف را هم تغییر می‌دهد؟",
+      "verificationState": "verified",
+      "answerFa": "در شرح بررسی‌شده، وارونگی جوکر به انتخاب و استعلام همان شب وابسته است.",
+      "remainingFa": "وارونگی دائمی در این شرح وجود ندارد؛ محدودیت مصرف فصل‌ها جداست.",
+      "implementationImplicationFa": "شرط استعلام به همان مرحله شب مقید شود.",
+      "ruleProfile": "nights-mafiapersian-observed-2026-12-01",
+      "evidence": [
+        {
+          "sourceId": "NIGHTS-TEXT",
+          "locator": "جوکر و تغییرات فینال",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 118,
+      "questionIds": [
+        "EXT-Q-NIGHTS-04"
+      ],
+      "scenarioId": "fa_nights",
+      "questionFa": "نصاب خروج، تساوی، یک مدافع یا بیش از دو مدافع و سقف مصرف شهردار در فصل منتخب چیست؟",
+      "verificationState": "partial",
+      "answerFa": "یک مدافع به نصف زنده‌ها نیاز دارد؛ چندمدافعه با بیشترین رای و مداخله شهردار حل می‌شود؛ تساوی قرعه دارد.",
+      "remainingFa": "سه مدافع فقط در پاسخ دیدگاه ناقص پشتیبانی شده؛ انطباق فصل لازم است.",
+      "implementationImplicationFa": "نوع رای، حق مدافع و قرعه آشکارا نسخه‌دار باشند.",
+      "ruleProfile": "nights-mafiapersian-observed-2026-12-01",
+      "evidence": [
+        {
+          "sourceId": "NIGHTS-TEXT",
+          "locator": "رای دوم، قرعه و دیدگاه نویسنده",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 119,
+      "questionIds": [
+        "EXT-Q-NIGHTS-05"
+      ],
+      "scenarioId": "fa_nights",
+      "questionFa": "گرفتن توانایی توسط فروشنده پیش از عمل همان شب اثر می‌کند یا بعد از آن؟ از زره و استعلام جان‌سخت دقیقا چه چیزی باقی می‌ماند؟",
+      "verificationState": "partial",
+      "answerFa": "فروشنده یک بار نقش را ساده می‌کند؛ جان‌سخت زره‌دار فقط زره را از دست می‌دهد.",
+      "remainingFa": "زمان اعمال نسبت به اقدام همان شب و حالت بی‌زره صریح نیست.",
+      "implementationImplicationFa": "تعویق اعلام با زمان اعمال یکی فرض نشود.",
+      "ruleProfile": "nights-mafiapersian-observed-2026-12-01",
+      "evidence": [
+        {
+          "sourceId": "NIGHTS-SELLER",
+          "locator": "تعریف نقش و جان‌سخت",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 120,
+      "questionIds": [
+        "EXT-Q-NIGHTS-06"
+      ],
+      "scenarioId": "fa_nights",
+      "questionFa": "فهرست نهایی کارت‌های حرکت آخر چیست و کدام کارت برای قربانی ساکت یا حذف شب مجاز است؟",
+      "verificationState": "partial",
+      "answerFa": "شش کارت شرح داده شده‌اند: مسیر سبز، فرش قرمز، ذهن زیبا، بی‌خوابی، سرگیجه و شلیک نهایی.",
+      "remainingFa": "قاعده قربانی ساکت و دریافت کارت برای مرگ شب کامل نیست.",
+      "implementationImplicationFa": "کارت به علت خروج و نسخه متصل شود؛ به همه مرگ‌ها داده نشود.",
+      "ruleProfile": "nights-mafiapersian-observed-2026-12-01",
+      "evidence": [
+        {
+          "sourceId": "NIGHTS-TEXT",
+          "locator": "کارت‌های حرکت آخر",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 121,
+      "questionIds": [
+        "EXT-Q-TV-02"
+      ],
+      "scenarioId": "fa_citizen_tv",
+      "questionFa": "آیا فصل دیگری از برنامه، افزون بر مذاکره، تکاور و بازپرس مدنظر است؟",
+      "verificationState": "partial",
+      "answerFa": "باشگاه حرفه‌ای‌ها یک دک ده‌نفره دیگر با آموزش داخل برنامه دارد؛ مصاحبه قدیمی نیز تغییر نقش فصل‌ها را تایید می‌کند.",
+      "remainingFa": "ترجیح شخصی کاربر و فهرست کامل همه فصل‌ها از این منابع تعیین نمی‌شود.",
+      "implementationImplicationFa": "پروفایل‌های برنامه با نام آموزش و ترکیب جدا باشند.",
+      "ruleProfile": "citizen-tv-club-86yztUv6BcM",
+      "evidence": [
+        {
+          "sourceId": "TV-CLUB",
+          "locator": "00:06-04:26",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "TV-INTERVIEW",
+          "locator": "تغییر نقش فصل پنجم",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "TV-NEWS",
+          "locator": "اعلان نوروز ۱۴۰۵",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 122,
+      "questionIds": [
+        "EXT-Q-SECRET-01"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "questionFa": "آیا فقط خلبان و کسلر می‌توانند دروغ بگویند یا درخواست‌کننده گفتگو هم آزاد است؟",
+      "verificationState": "verified",
+      "answerFa": "در روایت مکتوب ارتش سری، درخواست‌کننده اتاق می‌تواند دروغ بگوید؛ الزام دعوت‌شونده مربوط به اعلام جناح است.",
+      "remainingFa": "خلبان و کسلر استثنای دعوت‌شونده‌اند؛ قانون به همه گفتار عمومی تعمیم ندارد.",
+      "implementationImplicationFa": "جهت دعوت در ثبت گفتگوی خصوصی نگه داشته شود.",
+      "ruleProfile": "secret-army-aval-text",
+      "evidence": [
+        {
+          "sourceId": "SECRET-AVAL",
+          "locator": "گفتگوی خصوصی",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 123,
+      "questionIds": [
+        "EXT-Q-SECRET-02"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "questionFa": "استثنای آخرین فرد مسلح، بر باخت ناشی از تیر دوم خلبان و برابری تیم‌ها چه اولویتی دارد؟ خلبان جزو تعداد تیم نجات حساب می‌شود؟",
+      "verificationState": "partial",
+      "answerFa": "آخرین عضو مسلح یک جناح می‌تواند با شلیک مجاز به خلبان، جناحش را برنده کند؛ این استثنا در متن آمده است.",
+      "remainingFa": "تقدم بر همه حالت‌های برابری و جایگاه عددی خلبان یکتا نیست.",
+      "implementationImplicationFa": "ارزیابی برد تا تکمیل استثناهای جاری به داوری نیاز دارد.",
+      "ruleProfile": "secret-army-aval-text",
+      "evidence": [
+        {
+          "sourceId": "SECRET-AVAL",
+          "locator": "شرط برد و استثنا",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SECRET-POCKET",
+          "locator": "خلبان و کارت‌های جناح",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 124,
+      "questionIds": [
+        "EXT-Q-SECRET-03"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "questionFa": "با کم شدن بازیکنان، نصاب اضطراری نصف زنده‌هاست یا همیشه پنج رای؟ مشتری بی‌تیم در تعداد مبنای رای حساب می‌شود؟",
+      "verificationState": "unresolved",
+      "answerFa": "منابع پنج رای، نصف و نصف به‌علاوه‌یک را یکسان نمی‌گویند.",
+      "remainingFa": "مخرج زنده‌ها، مشتری بی‌تیم و نصاب اضطراری روشن نشده‌اند.",
+      "implementationImplicationFa": "هیچ عددی پیش‌فرض رسمی نباشد؛ پروفایل منتخب لازم است.",
+      "ruleProfile": "secret-army-vote-conflict",
+      "evidence": [
+        {
+          "sourceId": "SECRET-AVAL",
+          "locator": "رای اضطراری و شلیک",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SECRET-ROO",
+          "locator": "قوانین رای",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 125,
+      "questionIds": [
+        "EXT-Q-SECRET-04"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "questionFa": "در هر دور چند اتاق و تیر مجاز است و دور پس از دومین شلیک چگونه ادامه پیدا می‌کند؟",
+      "verificationState": "partial",
+      "answerFa": "روایت اول‌نیوز هر دور دو اتاق و دو شلیک، و هر بازیکن یک شلیک کل بازی می‌دهد.",
+      "remainingFa": "پایان صحبت پس از دومین شلیک و بازنشانی دور تصریح نشده است.",
+      "implementationImplicationFa": "شمار شلیک، خروج و دور صحبت مستقل باشند.",
+      "ruleProfile": "secret-army-aval-text",
+      "evidence": [
+        {
+          "sourceId": "SECRET-AVAL",
+          "locator": "گفتگو، شلیک و استعلام",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 126,
+      "questionIds": [
+        "EXT-Q-SECRET-05"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "questionFa": "هدف درست راینهارت اگر همان دور با رای خارج شود، توانایی مصرف می‌شود؟ تیم مشتری از لحظه تایید معامله تغییر می‌کند؟",
+      "verificationState": "partial",
+      "answerFa": "در نسخه جیبی، موفقیت راینهارت توانایی را تمام می‌کند؛ مشتری با دریافت معتبر اسلحه به همان جناح می‌پیوندد.",
+      "remainingFa": "برخورد حدس معتبر با خروج هم‌زمان رای و مرگ هدف پیش از حل روشن نیست.",
+      "implementationImplicationFa": "تغییر تیم هنگام معامله کامل ثبت شود؛ بازگشت مصرف حدسی نباشد.",
+      "ruleProfile": "secret-army-pocket-product-edition",
+      "evidence": [
+        {
+          "sourceId": "SECRET-POCKET",
+          "locator": "راینهارت و دو مشتری",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SECRET-AVAL",
+          "locator": "مشتری",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 127,
+      "questionIds": [
+        "EXT-Q-JESTER-02"
+      ],
+      "scenarioId": "fa_jester",
+      "questionFa": "نصاب رای خروج و تساوی، به‌ویژه با یک یا دو مدافع، چیست؟",
+      "verificationState": "unresolved",
+      "answerFa": "شرح دلقک فقط ورود با سه رای در شش نفر و دو رای در پنج نفر یا کمتر را مشخص می‌کند.",
+      "remainingFa": "نصاب خروج و تساوی یک یا دو مدافع تعیین نشده‌اند.",
+      "implementationImplicationFa": "نصاب ورود به خروج کپی نشود.",
+      "ruleProfile": "jester-roundgangs-six-player",
+      "evidence": [
+        {
+          "sourceId": "JESTER-SCENARIO",
+          "locator": "معرفی",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 128,
+      "questionIds": [
+        "EXT-Q-JESTER-03"
+      ],
+      "scenarioId": "fa_jester",
+      "questionFa": "اگر تنها مافیا حذف شود ولی دلقک زنده باشد، شهر می‌برد یا بازی ادامه دارد؟",
+      "verificationState": "partial",
+      "answerFa": "در خوانش این شرح، حذف آخرین مافیا برد شهر است؛ نقش دلقک فقط پایان برابری را متوقف می‌کند.",
+      "remainingFa": "این نتیجه استنتاج از دو بند ثانویه است؛ حکم مستقیم طراح یافت نشد.",
+      "implementationImplicationFa": "استثنای برابری به همه پایان‌ها گسترش نیابد.",
+      "ruleProfile": "jester-roundgangs-six-player",
+      "evidence": [
+        {
+          "sourceId": "JESTER-SCENARIO",
+          "locator": "شرایط برد",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "JESTER-ROLE",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 129,
+      "questionIds": [
+        "EXT-Q-JESTER-04"
+      ],
+      "scenarioId": "fa_jester",
+      "questionFa": "پزشک چند بار خود را نجات می‌دهد و قالب هدف/پوشش دقیقا چه حق صحبت و رایی ایجاد می‌کند؟",
+      "verificationState": "unresolved",
+      "answerFa": "قالب هدف و پوشش فقط نام برده شده است.",
+      "remainingFa": "خودنجات پزشک و حقوق حرف‌زدن یا رای پوشش مشخص نیست.",
+      "implementationImplicationFa": "برچسب قالب، حق تازه تولید نکند.",
+      "ruleProfile": "jester-roundgangs-six-player",
+      "evidence": [
+        {
+          "sourceId": "JESTER-SCENARIO",
+          "locator": "معرفی و نقش پزشک",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 130,
+      "questionIds": [
+        "EXT-Q-OCTO-01"
+      ],
+      "scenarioId": "fa_octopus",
+      "questionFa": "قاضی یک بار بعد از حکم خروج وتو می‌کند یا دو بار می‌تواند کسی را از دفاع کنار بگذارد؟ شهردار در چه مرحله‌ای دخالت می‌کند؟",
+      "verificationState": "unresolved",
+      "answerFa": "صفحه سناریو قاضی دو بار پیش از خروج می‌گوید؛ کارت نقش همان صفحه یک وتوی حکم خروج می‌گوید.",
+      "remainingFa": "تعداد و مرحله دخالت قاضی و شهردار در یک نسخه یکتا تثبیت نشده است.",
+      "implementationImplicationFa": "هیچ‌کدام بی‌انتخاب نسخه خودکار اجرا نشوند.",
+      "ruleProfile": "octopus-roundgangs-conflicting-page",
+      "evidence": [
+        {
+          "sourceId": "OCTO-SCENARIO",
+          "locator": "معرفی در برابر کارت قاضی و شهردار",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 131,
+      "questionIds": [
+        "EXT-Q-OCTO-02"
+      ],
+      "scenarioId": "fa_octopus",
+      "questionFa": "حکم قاتل حرفه‌ای با پزشک یا قهرمان خنثی می‌شود؟",
+      "verificationState": "verified",
+      "answerFa": "در روایت اختصاصی اختاپوس این صفحه، حکم قاتل از نجات پزشک و حفاظت قهرمان عبور می‌کند.",
+      "remainingFa": "این پاسخ قانون همه نقش‌های هم‌نام یا تایید طراح نیست.",
+      "implementationImplicationFa": "حکم تاخیری با آسیب معمول فرق داشته باشد.",
+      "ruleProfile": "octopus-roundgangs-specific-description",
+      "evidence": [
+        {
+          "sourceId": "OCTO-SCENARIO",
+          "locator": "بند قاتل حرفه‌ای",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 132,
+      "questionIds": [
+        "EXT-Q-OCTO-03"
+      ],
+      "scenarioId": "fa_octopus",
+      "questionFa": "سندیکا در معارفه سه نقش می‌بیند یا نصف نقش‌های مهم؟ چه اطلاعاتی برای همه اعلام می‌شود؟",
+      "verificationState": "unresolved",
+      "answerFa": "صفحه سناریو نصف نقش‌های مهم و صفحه سندیکا سه نفر می‌گوید.",
+      "remainingFa": "تعریف نقش مهم و محتوای افشای عمومی تعیین نشده‌اند.",
+      "implementationImplicationFa": "اطلاعات عمومی فقط با فهرست مجاز صریح منتشر شود.",
+      "ruleProfile": "octopus-roundgangs-conflicting-page",
+      "evidence": [
+        {
+          "sourceId": "OCTO-SCENARIO",
+          "locator": "لیست نقره‌ای",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "OCTO-SYNDICATE",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 133,
+      "questionIds": [
+        "EXT-Q-OCTO-04"
+      ],
+      "scenarioId": "fa_octopus",
+      "questionFa": "برد سندیکا با رسیدن به سه نفر آخر، نسبت به برابری مافیا و شهر یا حذف‌های هم‌زمان چه اولویتی دارد؟",
+      "verificationState": "unresolved",
+      "answerFa": "شرط سندیکا ماندن میان سه نفر آخر معرفی شده است.",
+      "remainingFa": "تقدم بر برابری و زمان بررسی حذف‌های هم‌زمان روشن نیست.",
+      "implementationImplicationFa": "برد مستقل با مرحله بررسی و اولویت صریح لازم است.",
+      "ruleProfile": "octopus-roundgangs-conflicting-page",
+      "evidence": [
+        {
+          "sourceId": "OCTO-SYNDICATE",
+          "locator": "برد در سه نفر",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "OCTO-SCENARIO",
+          "locator": "شرایط برد",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 134,
+      "questionIds": [
+        "EXT-Q-OCTO-05"
+      ],
+      "scenarioId": "fa_octopus",
+      "questionFa": "روز انتخاب در سه‌روز تاخیر قاتل حساب می‌شود؟ هدف فوت‌شده یا محافظت‌شده فهرست سندیکا، نوبت بعدی را چگونه تغییر می‌دهد؟",
+      "verificationState": "unresolved",
+      "answerFa": "عبارت سه روز بعد و نفر زنده بعدی، مثال تقویمی یا قانون عبور از حفاظت ندارد.",
+      "remainingFa": "شمارش روز انتخاب، عبور از مرده و نگهداری هدف محافظت‌شده نامعلوم است.",
+      "implementationImplicationFa": "زمان‌بندی و صف قربانیان بدون داوری ساخته نشود.",
+      "ruleProfile": "octopus-roundgangs-conflicting-page",
+      "evidence": [
+        {
+          "sourceId": "OCTO-SCENARIO",
+          "locator": "قاتل حرفه‌ای",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "OCTO-SYNDICATE",
+          "locator": "نفر زنده بعدی و سپر",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 135,
+      "questionIds": [
+        "EXT-Q-OCTO-06"
+      ],
+      "scenarioId": "fa_octopus",
+      "questionFa": "اگر شهردار یا قاضی خروج را لغو کند، فرصت فرشته نجات مصرف می‌شود؟ در حدس غلط محکوم دقیقا چه زمانی فرشته ساده می‌شود؟",
+      "verificationState": "partial",
+      "answerFa": "در شرح فرشته، پس از حل نجات یا حدس، توانایی مصرف و نقش ساده می‌شود.",
+      "remainingFa": "برخورد لغو خروج توسط شهردار یا قاضی با مصرف فرشته تعیین نشده است.",
+      "implementationImplicationFa": "مرحله پیشنهاد، حدس و مصرف جدا ثبت شود.",
+      "ruleProfile": "octopus-roundgangs-angel-description",
+      "evidence": [
+        {
+          "sourceId": "OCTO-ANGEL",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "OCTO-SCENARIO",
+          "locator": "دخالت قاضی و شهردار",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 136,
+      "questionIds": [
+        "EXT-Q-OCTO-07"
+      ],
+      "scenarioId": "fa_octopus",
+      "questionFa": "استعلام سندیکا برای کارآگاه چیست؟ اگر دست‌کج توانایی محافظ مافیا را بدزدد، حفاظت رئیس همان شب از بین می‌رود؟",
+      "verificationState": "partial",
+      "answerFa": "شرح دست‌کج اثر پایان شب را می‌گوید؛ باقی ماندن حفاظت همان شب از این ترتیب استنتاج می‌شود.",
+      "remainingFa": "استعلام اختصاصی سندیکا و اثر ساده شدن محافظ به تایید هم‌نسخه نیاز دارند.",
+      "implementationImplicationFa": "استنتاج از دو صفحه به عنوان حکم طراح ذخیره نشود.",
+      "ruleProfile": "octopus-roundgangs-secondary-combination",
+      "evidence": [
+        {
+          "sourceId": "OCTO-PICKPOCKET",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "OCTO-PROTECTOR",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 137,
+      "questionIds": [
+        "EXT-Q-EL-01"
+      ],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "کدام فصل و قاعده‌نامه الکلاسیکو در نماوا مبناست؟ با ترکیب یازده‌نفره ثبت‌شده یکسان است؟",
+      "verificationState": "version-dependent",
+      "answerFa": "ترکیب یازده‌نفره در شرح الکلاسیکو دیده می‌شود؛ سند قبلی آن را به روایت تسلا نسبت می‌دهد.",
+      "remainingFa": "رونوشت تازه رول‌بوک دریافت نشد؛ فایل قبلی کاربر قابل تطبیق نبود.",
+      "implementationImplicationFa": "دک الکلاسیکو با شناسه ویدیوی مرجع تثبیت شود؛ برچسب فصل حدسی نباشد.",
+      "ruleProfile": "elclasico-tesla-rebroadcast-unrechecked",
+      "evidence": [
+        {
+          "sourceId": "EL-SCENARIO",
+          "locator": "نقش‌ها",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "EL-VIDEO-LEAD",
+          "locator": "01:39-02:01، ادعای پیشین",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 138,
+      "questionIds": [
+        "EXT-Q-EL-02"
+      ],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "پنج کارت خروج دقیقا چه نام، هدف، مدت و استثنایی دارند و چه حذف‌هایی کارت می‌گیرند؟",
+      "verificationState": "partial",
+      "answerFa": "یادداشت قبلی پنج نام حدس نقش، سرگیجه، دال، مانیسا و آینه را نقل می‌کند؛ این نشست تصویر کارت‌ها را بازخوانی نکرد.",
+      "remainingFa": "مدت دال، انتقال مصرف‌ها و دامنه حذف‌های دریافت‌کننده همچنان کامل نیست.",
+      "implementationImplicationFa": "پنج کارت به تایید اجرایی یا افشای عمومی تازه ارتقا نیابند.",
+      "ruleProfile": "elclasico-tesla-rebroadcast-unrechecked",
+      "evidence": [
+        {
+          "sourceId": "EL-VIDEO-LEAD",
+          "locator": "10:35-11:43، ادعای پیشین",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "EL-SCENARIO",
+          "locator": "پنج اثر کارت",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 139,
+      "questionIds": [
+        "EXT-Q-EL-03"
+      ],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "نامیرایی چرچیل رای را هم پوشش می‌دهد؟ در حذف همزمان پیش‌بینی و چرچیل کدام مقدم است؟",
+      "verificationState": "unresolved",
+      "answerFa": "شرح ثانویه نامیرایی پس از پیش‌بینی دارد، ولی مرز همه انواع حذف را ثابت نمی‌کند.",
+      "remainingFa": "مصونیت رای و تقدم مرگ هم‌زمان چرچیل تعیین نشده‌اند.",
+      "implementationImplicationFa": "نامیرایی بدون فهرست آسیب و مرحله بررسی صریح خودکار نشود.",
+      "ruleProfile": "elclasico-tesla-rebroadcast-unrechecked",
+      "evidence": [
+        {
+          "sourceId": "EL-CHURCHILL",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "EL-VIDEO-LEAD",
+          "locator": "04:23-05:42، دسترسی ناموفق",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 140,
+      "questionIds": [
+        "EXT-Q-EL-04"
+      ],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "بلاک ولاسکز جلوی پیش‌بینی، خرید، حدس و توانایی منفعل را می‌گیرد؟ شکست به علت بلاک چه فرصتی مصرف می‌کند؟",
+      "verificationState": "partial",
+      "answerFa": "یادداشت قبلی بلاک روی تیم سفید و استثنای حدس مارتینز را نقل می‌کند؛ ویدیو این نشست باز نشد.",
+      "remainingFa": "پوشش توانایی منفعل و سیاست مصرف در بلاک تایید تازه ندارد.",
+      "implementationImplicationFa": "بلاک همه توانایی‌ها به طور عمومی فرض نشود.",
+      "ruleProfile": "elclasico-tesla-rebroadcast-unrechecked",
+      "evidence": [
+        {
+          "sourceId": "EL-VIDEO-LEAD",
+          "locator": "03:19 و 08:41، ادعای پیشین",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 141,
+      "questionIds": [
+        "EXT-Q-EL-05"
+      ],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "خرید بلانکو با پوشش چاپلین یا تعویض نقش کارت در یک شب چگونه حل می‌شود؟ آیا خرید جای تیر است؟",
+      "verificationState": "partial",
+      "answerFa": "شرح بلانکو خرید پس از خروج هم‌تیمی را می‌گوید؛ یادداشت قبلی پوشش چاپلین را مانع خرید می‌داند.",
+      "remainingFa": "زمان نسبت به تیر، بقای پوشش پس از آینه و انتقال مصرف‌ها تثبیت نشده است.",
+      "implementationImplicationFa": "خرید و انتقال نقش با نسخه و داوری صریح باقی بمانند.",
+      "ruleProfile": "elclasico-tesla-rebroadcast-unrechecked",
+      "evidence": [
+        {
+          "sourceId": "EL-BLANCO",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "EL-VIDEO-LEAD",
+          "locator": "03:44 و 09:36، ادعای پیشین",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 142,
+      "questionIds": [
+        "EXT-Q-EL-06"
+      ],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "حدس موفق مارتینز دقیقا یک بار است؟ حدس غلط یا مسدودشده روی تیر و فرصت بعدی چه اثری دارد؟",
+      "verificationState": "partial",
+      "answerFa": "صفحه ثانویه مارتینز، حدس غلط را هزینه همان شب می‌داند؛ این نقل جای رول‌بوک نیست.",
+      "remainingFa": "یک تلاش یا یک موفقیت و اثر حدس غلط بر تیر ذخیره‌شده هنوز هم‌نسخه تایید نشده است.",
+      "implementationImplicationFa": "مصرف حدس و تیر دو منبع جدا باشند.",
+      "ruleProfile": "elclasico-tesla-rebroadcast-unrechecked",
+      "evidence": [
+        {
+          "sourceId": "EL-MARTINEZ",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "EL-VIDEO-LEAD",
+          "locator": "08:41-09:14، دسترسی ناموفق",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 143,
+      "questionIds": [
+        "EXT-Q-EL-07"
+      ],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "حدنصاب دفاع/خروج، تساوی، مهلت تفنگ مورنو و شلیک در دفاع چگونه‌اند؟",
+      "verificationState": "partial",
+      "answerFa": "نمونه‌های عددی و مهلت شلیک در یادداشت پیشین ثبت شده‌اند، ولی اجرای اصلی این نشست دوباره خوانده نشد.",
+      "remainingFa": "فرمول همه تعدادها، تساوی، حق شلیک دفاع و انقضای تفنگ به بررسی مستقیم نیاز دارند.",
+      "implementationImplicationFa": "نمونه چند رای، فرمول کلی تولید نکند.",
+      "ruleProfile": "elclasico-tesla-rebroadcast-unrechecked",
+      "evidence": [
+        {
+          "sourceId": "EL-GAME-LEAD",
+          "locator": "59:58 و 01:08:47، ادعای پیشین",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "EL-VIDEO-LEAD",
+          "locator": "06:19-07:09، ادعای پیشین",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 144,
+      "questionIds": [
+        "EXT-Q-MASK-01"
+      ],
+      "scenarioId": "fa_masked",
+      "questionFa": "کدام ترتیب بیداری نقاب‌دار مبناست؟ تغییر نقش نقاب‌دار پیش از خرید حل می‌شود یا بعد از آن؟",
+      "verificationState": "partial",
+      "answerFa": "در شرح گرگینه، بتا هدف شهروند را همان شب ساده و قابل یاکوزایی می‌کند؛ نقش خود نقاب‌دار عوض نمی‌شود.",
+      "remainingFa": "ترتیب کامل بیداری در متن موجود نیست.",
+      "implementationImplicationFa": "تقدم ساده شدن بر بررسی خرید از ترتیب بیداری جدا باشد.",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "evidence": [
+        {
+          "sourceId": "MASK-TEXT",
+          "locator": "بتا و نکات تکمیلی",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 145,
+      "questionIds": [
+        "EXT-Q-MASK-02"
+      ],
+      "scenarioId": "fa_masked",
+      "questionFa": "اگر نقاب‌دار نقش هم‌تیمی خود را درست حدس بزند، تیمش هم شهروند می‌شود؟ توانایی‌های مصرف‌شده و حق رای همان دور چگونه منتقل می‌شوند؟",
+      "verificationState": "verified",
+      "answerFa": "بتا فقط حدس نقش شهروند است؛ هم‌تیمی مافیا هدف تصریح‌شده نیست و مبادله نقش یا انتقال حق رای وجود ندارد.",
+      "remainingFa": "برای توسعه‌ای با هدف مافیایی، قاعده جدا لازم است.",
+      "implementationImplicationFa": "انتخاب نامعتبر رد شود؛ انتقال نقش از نام نقاب ساخته نشود.",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "evidence": [
+        {
+          "sourceId": "MASK-TEXT",
+          "locator": "قدرت بتا",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 146,
+      "questionIds": [
+        "EXT-Q-MASK-03"
+      ],
+      "scenarioId": "fa_masked",
+      "questionFa": "اگر رئیس و یاکوزا حذف شده‌اند ولی مافیای خریداری‌شده زنده است، تیر به نقاب‌دار می‌رسد یا عضو تازه؟",
+      "verificationState": "verified",
+      "answerFa": "پس از خروج رئیس و یاکوزا، تیر به نقاب‌دار می‌رسد؛ عضو جذب‌شده با او آشنا می‌شود.",
+      "remainingFa": "این حکم محدود به شرح گرگینه است.",
+      "implementationImplicationFa": "جانشینی تیر به تعریف نسخه متصل باشد.",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "evidence": [
+        {
+          "sourceId": "MASK-TEXT",
+          "locator": "نکات تکمیلی، دو بند اول",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 147,
+      "questionIds": [
+        "EXT-Q-MASK-04"
+      ],
+      "scenarioId": "fa_masked",
+      "questionFa": "اگر کارآگاه شب مصرف نقاب عمل نکند یا هدف استعلام قبل از حل خارج شود، نقاب مصرف می‌شود؟",
+      "verificationState": "unresolved",
+      "answerFa": "آلفا یک بار معرفی شده است.",
+      "remainingFa": "عدم اقدام کارآگاه و مرگ هدف، حکم مصرف یا بازگشت فرصت ندارند.",
+      "implementationImplicationFa": "مصرف هنگام ثبت یا موفقیت بدون منبع انتخاب نشود.",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "evidence": [
+        {
+          "sourceId": "MASK-TEXT",
+          "locator": "کارآگاه و قدرت آلفا",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 148,
+      "questionIds": [
+        "EXT-Q-MASK-05"
+      ],
+      "scenarioId": "fa_masked",
+      "questionFa": "تفنگ اونجر تا چه زمانی معتبر است؟ رونانت در روز مرگ تاخیری حق رای و دفاع دارد و در شمارش پایان زنده است؟",
+      "verificationState": "partial",
+      "answerFa": "تفنگ اونجر تا حضورش در بازی، پیش از رای، با یک دقیقه مشورت قابل استفاده است؛ رونانت تا پایان رای می‌ماند.",
+      "remainingFa": "حق رای و شمارش رونانت در برد صریح نیست.",
+      "implementationImplicationFa": "مهلت آیتم از وضعیت مرگ معوق جدا باشد.",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "evidence": [
+        {
+          "sourceId": "MASK-TEXT",
+          "locator": "اونجر و رونانت",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 149,
+      "questionIds": [
+        "EXT-Q-MASK-06"
+      ],
+      "scenarioId": "fa_masked",
+      "questionFa": "نسخه ۱۱ نفره چه کارت افزوده‌ای دارد؟ در هر تعداد، نصاب دفاع، خروج و تساوی چیست؟",
+      "verificationState": "version-dependent",
+      "answerFa": "صفحه گرگینه بازه ۹ تا ۱۳ دارد؛ فهرست دقیق نسخه یازده‌نفره ارائه نمی‌کند.",
+      "remainingFa": "کارت افزوده، نصاب خروج و تساوی به تفکیک تعداد مشخص نیست.",
+      "implementationImplicationFa": "بازه تعداد با دک استاندارد اشتباه نشود.",
+      "ruleProfile": "masked-edition-unresolved",
+      "evidence": [
+        {
+          "sourceId": "MASK-TEXT",
+          "locator": "تعداد نفرات و نقش‌ها",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 150,
+      "questionIds": [
+        "EXT-Q-COOLLY-01"
+      ],
+      "scenarioId": "unknown_coolly",
+      "questionFa": "لینک، نام کاربری یا تصویر نام کانالی که با عنوان Coolly Teacher می‌شناسید چیست؟",
+      "verificationState": "unresolved",
+      "answerFa": "جستجوی نام‌های Coolly Teacher و Cooly Teacher همراه مافیا، شناسه انتساب‌پذیر نداد.",
+      "remainingFa": "نام یا پیوند مشخص حساب همچنان لازم است؛ نبود نتیجه اثبات نبود حساب نیست.",
+      "implementationImplicationFa": "فهرست نقش، سازنده یا نسخه برای این هویت ساخته نشود.",
+      "ruleProfile": "coolly-identity-unresolved",
+      "evidence": []
+    },
+    {
+      "number": 151,
+      "questionIds": [
+        "EXT-Q-ZEUS-01"
+      ],
+      "scenarioId": "lead_zeus",
+      "questionFa": "نسخه نهایی زئوس همان شرح اولیه پیدا‌شده است؟ ترکیب و تعداد دقیق شهروندان چیست؟",
+      "verificationState": "version-dependent",
+      "answerFa": "شرح قابل خواندن خود را نسخه آزمایشی زئوس می‌نامد؛ سه مافیا و هفت کارت شهروند دارد.",
+      "remainingFa": "اجرای تازه ۱۷ نوامبر فقط شناسایی شد؛ نهایی بودن یا تغییر قواعدش بررسی نشده است.",
+      "implementationImplicationFa": "پلی‌تست به نسخه نهایی تبدیل نشود؛ عنوان‌های نقش با تعداد کارت اشتباه نشوند.",
+      "ruleProfile": "zeus-playtest-unpinned",
+      "evidence": [
+        {
+          "sourceId": "ZEUS-TEXT",
+          "locator": "معرفی و نقش‌ها",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ZEUS-NEW-LEAD",
+          "locator": "متادیتا فقط",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 152,
+      "questionIds": [
+        "EXT-Q-ZEUS-02"
+      ],
+      "scenarioId": "lead_zeus",
+      "questionFa": "پس از روز اول، دفاع، رای خروج، تساوی و حق رای خبیث چگونه ادامه می‌یابد؟",
+      "verificationState": "partial",
+      "answerFa": "متن موجود، رای دوبرابری خبیث را فقط روز اول و تساوی آن روز را بی‌خروج می‌داند.",
+      "remainingFa": "فرمول روزهای بعد، تعداد فرد و تساوی روزهای بعد تایید مستقیم ندارد.",
+      "implementationImplicationFa": "وزن رای با مرحله و دامنه روز مشخص شود.",
+      "ruleProfile": "zeus-playtest-unpinned",
+      "evidence": [
+        {
+          "sourceId": "ZEUS-TEXT",
+          "locator": "دفاع، رای و گان",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ZEUS-VIDEO-LEAD",
+          "locator": "اجرای روزهای بعد دریافت نشد",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 153,
+      "questionIds": [
+        "EXT-Q-ZEUS-03"
+      ],
+      "scenarioId": "lead_zeus",
+      "questionFa": "ترتیب کامل شب، سقف ناتویی/یاکوزا و برخورد آن‌ها با نجات، رابط و هرکول چیست؟",
+      "verificationState": "partial",
+      "answerFa": "متن، ناتویی یا یاکوزا را جایگزین شات و رابطه تیم‌ها را برای رابط شرح می‌دهد.",
+      "remainingFa": "سقف تلاش، مصرف شکست و برخورد با نجات یا تبدیل حل نشده‌اند.",
+      "implementationImplicationFa": "ترتیب فراخوان به ترتیب حل تبدیل نشود.",
+      "ruleProfile": "zeus-playtest-unpinned",
+      "evidence": [
+        {
+          "sourceId": "ZEUS-TEXT",
+          "locator": "رئیس و رابط",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ZEUS-VIDEO-LEAD",
+          "locator": "02:55-04:55، دسترسی ناموفق",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 154,
+      "questionIds": [
+        "EXT-Q-ZEUS-04"
+      ],
+      "scenarioId": "lead_zeus",
+      "questionFa": "گان زئوس مشقی یا واقعی است، چه مهلتی دارد و پایان با تبدیل و مرگ معوق هرکول چگونه بررسی می‌شود؟",
+      "verificationState": "partial",
+      "answerFa": "گان پس از روز اول بی‌خروج فعال می‌شود؛ هرکول پس از رای یا امتناع خارج می‌شود و دفاع ندارد.",
+      "remainingFa": "نوع و مهلت گان و مرحله برد پس از یاکوزا یا مرگ هرکول کامل نیست.",
+      "implementationImplicationFa": "تیر، مرگ معوق و برد با سه زمان مستقل مدل شوند.",
+      "ruleProfile": "zeus-playtest-unpinned",
+      "evidence": [
+        {
+          "sourceId": "ZEUS-TEXT",
+          "locator": "گان زئوس و هرکول",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 155,
+      "questionIds": [
+        "EN-FAMILY-Q01"
+      ],
+      "scenarioId": "fa_werewolf_unspecified",
+      "questionFa": "برای عنوان عمومی گرگینه، کدام نسخه فارسی یا ناشر را می‌خواهی؟",
+      "verificationState": "version-dependent",
+      "answerFa": "گرگینه نام خانواده است؛ ONUW بی‌گرداننده با یک شب، و AYAW چندشبی با گرداننده قواعد یکسان ندارند.",
+      "remainingFa": "نسخه فارسی یا ناشر منتخب کاربر از نام عمومی معلوم نیست.",
+      "implementationImplicationFa": "شناسه خانواده به قاعده‌نامه اجرایی واحد نگاشت نشود.",
+      "ruleProfile": "werewolf-family-unselected",
+      "evidence": [
+        {
+          "sourceId": "ONUW-SITE",
+          "locator": "معرفی بازی پایه",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "AYAW-SITE",
+          "locator": "معرفی و وجود گرداننده",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 156,
+      "questionIds": [
+        "EN-PLOTKIN-Q01"
+      ],
+      "scenarioId": "ww_plotkin",
+      "questionFa": "در گروه زوج، تساوی یا نرسیدن به اکثریت چه نتیجه‌ای دارد؟ اکثریت از همه زنده‌ها حساب می‌شود یا فقط رای‌دهندگان؟ امتناع از رای مجاز است؟",
+      "verificationState": "partial",
+      "answerFa": "در متن پایه پلاتکین، اکثریت جمع زنده شرط حذف است؛ تساوی به خودی خود حذف ایجاد نمی‌کند.",
+      "remainingFa": "امتناع و پایان بن‌بست بدون توافق صریح تعریف نشده‌اند.",
+      "implementationImplicationFa": "مخرج زنده‌ها کم نشود؛ قرعه یا پایان روز از نسخه دیگر وارد نشود.",
+      "ruleProfile": "plotkin-base-page-updated-2010-02-14",
+      "evidence": [
+        {
+          "sourceId": "PLOTKIN",
+          "locator": "The Game: Night and Day؛ بند رای و Technical Notes",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 157,
+      "questionIds": [
+        "EN-PLOTKIN-Q02"
+      ],
+      "scenarioId": "ww_plotkin",
+      "questionFa": "گرگ‌ها می‌توانند آن شب کسی را نکشند؟ اگر توافق نکنند چه می‌شود؟ پیشگو می‌تواند خودش را استعلام کند؟",
+      "verificationState": "partial",
+      "answerFa": "گرگ‌ها بر یک روستایی توافق می‌کنند؛ پیشگو بازیکن دیگری را انتخاب می‌کند.",
+      "remainingFa": "ترک اختیاری حمله و نتیجه عدم توافق در متن پایه تعیین نشده‌اند.",
+      "implementationImplicationFa": "خوداستعلام رد شود؛ انتخاب آلفا فقط گونه جداگانه Adam Cadre است.",
+      "ruleProfile": "plotkin-base-page-updated-2010-02-14",
+      "evidence": [
+        {
+          "sourceId": "PLOTKIN",
+          "locator": "بندهای انتخاب قربانی و پیشگو؛ Possible Variations",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 158,
+      "questionIds": [
+        "EN-ONUW-O01"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "بدون گرگ میان بازیکنان، مرگ دباغ آیا به برد هم‌زمان دستیار می‌انجامد؟",
+      "verificationState": "version-dependent",
+      "answerFa": "دفترچه درباره مرگ دباغ و برد تیم گرگ استثنا دارد؛ RulesPal برد مشترک را به پاسخ ناشر در ۲۰۲۱ نسبت می‌دهد.",
+      "remainingFa": "اصل دو پاسخ ناشر با ۴۰۳ باز نشد؛ اصلاح قطعی قانون احراز نشده است.",
+      "implementationImplicationFa": "پروفایل دفترچه و تفسیر نقل‌شده ۲۰۲۱ مخلوط نشوند؛ این برخورد دستی بماند.",
+      "ruleProfile": "onuw-base-rolebook-3ed5be07",
+      "evidence": [
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۳ دستیار و صفحه ۵ دباغ",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-FAQ158",
+          "locator": "پاسخ و پیوندهای 36959809 و 36959943",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 159,
+      "questionIds": [
+        "EN-ONUW-O02"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "بدون گرگ، اگر دستیار و بازیکن غیرگرگ دیگری با هم بمیرند، آیا دستیار می‌برد؟",
+      "verificationState": "unresolved",
+      "answerFa": "خوانش لفظی شرط مرگ فرد دیگر با FAQ ثانویه‌ای که مرگ دستیار را باخت می‌داند اختلاف دارد.",
+      "remainingFa": "حکم مستقیم ناشر برای مرگ مشترک دستیار و روستایی بازیابی نشد.",
+      "implementationImplicationFa": "زنده‌ماندن یا برد دستیار از استنتاج خاموش ساخته نشود.",
+      "ruleProfile": "onuw-base-rolebook-3ed5be07",
+      "evidence": [
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۳ دستیار",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-FAQ159",
+          "locator": "پاسخ Nobody",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 160,
+      "questionIds": [
+        "EN-ONUW-O03"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "اگر با همزاد دو دستیار داشته باشیم و گرگی بین بازیکنان نباشد، مرگ یکی از دستیارها می‌تواند دستیار دیگر را برنده کند؟",
+      "verificationState": "unresolved",
+      "answerFa": "همزاد می‌تواند دستیار شود، اما شرط برد با دو دستیار و نبود گرگ مثال صریح ندارد.",
+      "remainingFa": "فرد دیگر به معنای شخص یا نقش دستیار و برد فرد مرده حل نشده‌اند.",
+      "implementationImplicationFa": "قاعده تک‌دستیار به دو نسخه نقش تعمیم داده نشود.",
+      "ruleProfile": "onuw-base-rolebook-3ed5be07",
+      "evidence": [
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۲ همزاد و صفحه ۳ دستیار",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 161,
+      "questionIds": [
+        "EN-ONUW-O04"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "اگر کارت همزاد از ابتدا در مرکز بوده و کسی را کپی نکرده، مست با گرفتن آن چه نقش/تیمی دارد؟",
+      "verificationState": "partial",
+      "answerFa": "FAQ ثانویه مست دارنده همزاد کپی‌نشده مرکز را روستایی ساده می‌داند.",
+      "remainingFa": "این حکم به طراح نسبت داده شده، ولی اصل پست در این نشست با ۴۰۳ باز نشد.",
+      "implementationImplicationFa": "این حالت با همزاد قبلا کپی‌کرده یکی نشود؛ انتساب ثانویه حفظ شود.",
+      "ruleProfile": "onuw-base-doppelganger-center-secondary",
+      "evidence": [
+        {
+          "sourceId": "ONUW-FAQ161",
+          "locator": "پاسخ و پیوندهای toulouse",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۲ انتقال هویت کپی‌شده",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 162,
+      "questionIds": [
+        "EN-ONUW-O05"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "اگر هم دباغ اصلی و هم همزادِ دباغ در بازی باشند، برای برد هر کدام باید خودش بمیرد یا مرگ یکی برای برد هر دو کافی است؟",
+      "verificationState": "verified",
+      "answerFa": "شرط دباغ فردی است؛ هر دباغ فقط با مرگ خودش می‌برد، و مرگ هر دو می‌تواند هر دو را برنده کند.",
+      "remainingFa": "این نتیجه ترکیب شرط فردی با کپی همان نقش است؛ نقش افزونه وارد آن نشده است.",
+      "implementationImplicationFa": "برنده فردی از زنده‌ماندن هم‌نقش یا برد تیمی مستقل باشد.",
+      "ruleProfile": "onuw-base-rolebook-3ed5be07",
+      "evidence": [
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۲ همزاد و صفحه ۵ دباغ",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-FAQ162",
+          "locator": "توافق جامعه درباره دو دباغ",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 163,
+      "questionIds": [
+        "EN-ONUW-O06"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "در رای مساوی یا هدف گرفتن متقابل، زنجیره مرگ شکارچی و همزادِ شکارچی چطور حل می‌شود؟",
+      "verificationState": "verified",
+      "answerFa": "رای بیشینه بیش از یک، کشته‌های اولیه را می‌سازد؛ شکارچی مرده هدف رایش را هم می‌کشد.",
+      "remainingFa": "پایان زنجیره پس از بسته‌شدن مجموعه مرگ استنتاج همین دو اثر است؛ افزونه‌ها جدا هستند.",
+      "implementationImplicationFa": "بستن مجموعه مرگ از تکرار trigger و چرخه بی‌پایان جلوگیری کند؛ قبل از تکمیل، برد نسنج.",
+      "ruleProfile": "onuw-base-rolebook-3ed5be07",
+      "evidence": [
+        {
+          "sourceId": "ONUW-START",
+          "locator": "صفحه ۳ تساوی و حداقل رای",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۵ شکارچی و صفحه ۲ همزاد",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 164,
+      "questionIds": [
+        "EN-ONUW-O07"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "برای گرگینه یک‌شب کدام چاپ یا ویرایش قاعده‌نامه را مبنا قرار دهیم؟ شماره یا تصویر مشخصات دو فایل موجود را دارید؟",
+      "verificationState": "partial",
+      "answerFa": "صفحه ناشر دو فایل مکمل شش‌صفحه‌ای نقش و چهارصفحه‌ای شروع را معرفی می‌کند؛ هر دو کامل بازخوانی و هش شدند.",
+      "remainingFa": "شماره چاپ رسمی در آن‌ها نیامده؛ تطبیق دو فایل قدیمی نامعلوم کاربر ممکن نیست.",
+      "implementationImplicationFa": "با hash همین دو artifact نسخه قابل بازبینی تثبیت شود؛ تاریخ metadata ویرایش رسمی نیست.",
+      "ruleProfile": "onuw-base-rolebook-3ed5be07",
+      "evidence": [
+        {
+          "sourceId": "ONUW-SITE",
+          "locator": "پیوند Rulebook و Getting Started",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۶ حق نشر ۲۰۱۵",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-START",
+          "locator": "هر چهار صفحه",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 165,
+      "questionIds": [
+        "EN-AYAW-O01"
+      ],
+      "scenarioId": "ayaw_looney",
+      "questionFa": "بازه هفت تا شانزده نفر و شرط بیشتر از چهارده نفر در نسخه لوونی، گرداننده را هم می‌شمارد؟",
+      "verificationState": "partial",
+      "answerFa": "فایل انگلیسی ۷ تا ۱۶ و گروه بیشتر از ۱۴ می‌گوید؛ سایت در دو محل دو بازه متفاوت دارد.",
+      "remainingFa": "شمردن گرداننده در آستانه افزودن گرگ سوم صریح نیست؛ بازنویسی آلمانی جداست.",
+      "implementationImplicationFa": "تعداد فعال و گرداننده جدا ثبت و پروفایل تعداد آشکار انتخاب شود.",
+      "ruleProfile": "ayaw-english-8bcdfcfd56f8",
+      "evidence": [
+        {
+          "sourceId": "AYAW-RULES",
+          "locator": "صفحه ۱ تعداد و Setup؛ صفحه ۲ Three Werewolves",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "AYAW-SITE",
+          "locator": "متن ۷ تا ۱۵ در برابر Players ۷ تا ۱۶",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "AYAW-GERMAN",
+          "locator": "صفحه ۱ تفکیک گرداننده",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 166,
+      "questionIds": [
+        "EN-AYAW-O02"
+      ],
+      "scenarioId": "ayaw_looney",
+      "questionFa": "اکثریت از همه زنده‌ها حساب می‌شود یا فقط رای‌دهندگان؟ خودرای، امتناع، معرفی نامزد و بن‌بست رای چه حکمی دارند؟",
+      "verificationState": "partial",
+      "answerFa": "متن انگلیسی حذف با اکثریت را می‌گوید؛ پیشنهاد جداگانه روز زمان‌دار، بن‌بست را با شب بدون حذف تمام می‌کند.",
+      "remainingFa": "خودرای، امتناع و مراحل رسمی نامزدی تعریف نشده‌اند؛ مخرج از معنای جمع زنده استنباط می‌شود.",
+      "implementationImplicationFa": "پیشنهاد تایمر باید انتخاب آشکار باشد؛ رای‌دهندگان حاضر جای همه زنده‌ها ننشینند.",
+      "ruleProfile": "ayaw-english-8bcdfcfd56f8",
+      "evidence": [
+        {
+          "sourceId": "AYAW-RULES",
+          "locator": "صفحه ۱ Day و صفحه ۲ Timed Days",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "AYAW-GERMAN",
+          "locator": "صفحه ۱ Tag و صفحه ۲ رای اکثریت",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 167,
+      "questionIds": [
+        "EN-AYAW-O03"
+      ],
+      "scenarioId": "ayaw_looney",
+      "questionFa": "گرگ‌ها می‌توانند از کشتن صرف‌نظر کنند یا خودشان و هم‌گرگ را هدف بگیرند؟ عدم توافق و هدف تکراری چه حکمی دارند؟",
+      "verificationState": "partial",
+      "answerFa": "متن عادی گرگ‌ها را به انتخاب روستایی مشترک هدایت می‌کند؛ قربانی قبلی در بازی پایه دیگر زنده نیست.",
+      "remainingFa": "عدم توافق و انصراف اختیاری قاعده خروجی ندارند؛ حفاظت و احیا افزوده‌اند.",
+      "implementationImplicationFa": "خود گرگ هدف حمله روستایی نیست؛ محدودیت تکرار از افزونه نامعلوم قرض نشود.",
+      "ruleProfile": "ayaw-english-8bcdfcfd56f8",
+      "evidence": [
+        {
+          "sourceId": "AYAW-RULES",
+          "locator": "صفحه ۱ Summary و Moderator Script",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "AYAW-SPANISH",
+          "locator": "Guión del Moderador",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 168,
+      "questionIds": [
+        "EN-AYAW-O04"
+      ],
+      "scenarioId": "ayaw_looney",
+      "questionFa": "مرگ دقیقا چه زمانی اجرا می‌شود؟ اگر پیشگو قربانی همان شب باشد، جواب می‌گیرد؟ برد در کدام مرحله بررسی می‌شود و حذف هم‌زمان آخرین اعضا چه نتیجه‌ای دارد؟",
+      "verificationState": "verified",
+      "answerFa": "پیشگو پیش از اعلام مرگ صبح عمل می‌کند؛ پس قربانی همان شب نیز جواب می‌گیرد. در این نسخه فقط بازماندگان برنده‌اند.",
+      "remainingFa": "حذف هم‌زمان آخرین اعضای دو تیم در مکانیک پایه تک‌قربانی رخ نمی‌دهد؛ حکم افزونه لازم است.",
+      "implementationImplicationFa": "انتخاب قربانی با اجرای مرگ یکی نباشد؛ برد مردگان به لوونی نسبت داده نشود.",
+      "ruleProfile": "ayaw-english-8bcdfcfd56f8",
+      "evidence": [
+        {
+          "sourceId": "AYAW-RULES",
+          "locator": "صفحه ۱ Moderator Script و Game Over",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "AYAW-FAQ",
+          "locator": "پاسخ سوال ۱۰۴۸",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 169,
+      "questionIds": [
+        "EN-AYAW-O05"
+      ],
+      "scenarioId": "ayaw_looney",
+      "questionFa": "شماره و تاریخ ویرایش رسمی قاعده‌نامه لوونی چیست؟ تصویر مشخصات نسخه را دارید؟",
+      "verificationState": "verified",
+      "answerFa": "پایین صفحه دوم حق نشر ۲۰۰۱ تا ۲۰۱۲ دارد و شماره و تاریخ رسمی ویرایش در فایل چاپ نشده است.",
+      "remainingFa": "تاریخ metadata فایل، تاریخ اعلام‌شده ویرایش قواعد نیست.",
+      "implementationImplicationFa": "نسخه با نام artifact و SHA-256 تثبیت شود؛ شماره ویرایش ساخته نشود.",
+      "ruleProfile": "ayaw-english-8bcdfcfd56f8",
+      "evidence": [
+        {
+          "sourceId": "AYAW-RULES",
+          "locator": "صفحه ۲ پایین سمت راست و کل دو صفحه",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 170,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "برای هر سناریویی که ترکیبش کامل مشخص نشده، جدول نقش‌ها برای تعدادهای مجاز چیست؟ کدام نقش‌ها در ترکیب استاندارد می‌توانند تکرار شوند و سقف تکرارشان چقدر است؟",
+      "verificationState": "partial",
+      "answerFa": "برای میتیک لجندری دوازده‌نفره و برای شاهنامه دن ده‌نفره شاهد روشن داریم؛ همه بازه‌های تعداد جدول دک ندارند.",
+      "remainingFa": "نسخه‌های ده‌نفره میتیک، یازده‌نفره شاهنامه و نقاب‌دار جدول کامل تثبیت‌شده ندارند.",
+      "implementationImplicationFa": "پیشنهاد ترکیب باید از preset منبع‌دار بیاید؛ تکرار Custom قاعده رسمی نسازد.",
+      "ruleProfile": "shared-rosters-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "MY-SITE",
+          "locator": "نسخه دوازده‌نفره",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "00:49-00:55",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-SITE",
+          "locator": "نسخه‌های ۱۰ و ۱۲",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-START",
+          "locator": "صفحه ۲، تعداد بازیکن به علاوه سه کارت",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 171,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "در سناریوهایی که ترتیب شب کامل نیست، نقش‌ها دقیقا به چه ترتیبی بیدار می‌شوند؟ در شب معارفه فقط همدیگر را می‌شناسند یا برخی توانایی‌ها هم اجرا می‌شوند؟",
+      "verificationState": "partial",
+      "answerFa": "شناخت اولیه میتیک با شب توانایی فرق دارد؛ در لوونی گرگ سپس پیشگو و در ONUW ترتیب نقش‌ها در دفترچه آمده است.",
+      "remainingFa": "این شواهد ترتیب همه سناریوهای فارسی یا همه اثرهای هم‌زمان را کامل نمی‌کنند.",
+      "implementationImplicationFa": "wakeOrder، collectionOrder و effectOrder سه داده مستقل بمانند.",
+      "ruleProfile": "shared-wake-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "AYAW-RULES",
+          "locator": "صفحه ۱ Moderator Script",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۶ Night Wake Order",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "TV-CLUB",
+          "locator": "00:11-00:24",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 172,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "در هر نسخه، اگر دو توانایی روی هم اثر بگذارند، ترتیب حلشان چیست؟ اگر عامل یا هدف قبل از اجرای توانایی بمیرد، توانایی باقی می‌ماند؟ بلاک، حفاظت، تبدیل و احیا در کدام مرحله اعمال می‌شوند؟",
+      "verificationState": "partial",
+      "answerFa": "حفاظت قهرمان بر بازتاب سایه مقدم است؛ دست‌کجِ شرح RoundGangs در پایان شب عمل می‌کند؛ این دو نسخه یکسان نیستند.",
+      "remainingFa": "جدول برخورد مرگ، بلاک، تبدیل و احیا برای همه سناریوها وجود ندارد.",
+      "implementationImplicationFa": "هر تعامل به نسخه و قاعده خاص وصل شود؛ ترتیب فهرست نقش‌ها تقدم عمومی نباشد.",
+      "ruleProfile": "shared-effects-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "05:11-05:29",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "OCTO-PICKPOCKET",
+          "locator": "بند نخست",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه‌های ۲ تا ۵، ترتیب جابه‌جایی کارت",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 173,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "برای هر نقش فعال که سقف استفاده‌اش مشخص نشده، توانایی چند بار و در چه شب‌ها یا روزهایی قابل استفاده است؟ اگر هدف نامعتبر شود، بازیکن منصرف شود یا توانایی بلاک شود، فرصت مصرف می‌شود؟",
+      "verificationState": "partial",
+      "answerFa": "هرشب بودن، خودنجات و فعال‌شدن تیر دوم محدودیت‌های جدا دارند؛ مصرف در شکست قاعده عمومی ندارد.",
+      "remainingFa": "مصرف در بلاک، مرگ هدف یا لغو در بسیاری از نقش‌های فارسی صریح نشده است.",
+      "implementationImplicationFa": "consumeOn باید از قاعده معلوم بیاید؛ مقدار مجهول با حدس پر نشود.",
+      "ruleProfile": "shared-consumption-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "05:54-06:19",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "TV-CLUB",
+          "locator": "01:29-01:57",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 174,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "برای هر نقش فعال که محدودیت هدفش مشخص نشده، انتخاب خود، هم‌تیمی، بازیکن حذف‌شده و هدف تکراری مجاز است؟ بازیکن می‌تواند از استفاده توانایی صرف‌نظر کند؟",
+      "verificationState": "partial",
+      "answerFa": "هدف هر توانایی جداست؛ بتای نقاب‌دار شهروند، پیشگوی پلاتکین فرد دیگر، و آشوبگر ONUW دو فرد دیگر را انتخاب می‌کند.",
+      "remainingFa": "این موارد مجوز خودانتخابی، هم‌تیمی یا مرده برای نقش‌های دیگر نمی‌سازند.",
+      "implementationImplicationFa": "هدف اولیه، هدف موثر و زمان بازاعتبارسنجی جدا باشند.",
+      "ruleProfile": "shared-target-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "MASK-TEXT",
+          "locator": "قدرت بتا",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "PLOTKIN",
+          "locator": "بند پیشگو",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۴ Troublemaker",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 175,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "در نسخه‌هایی که شرط برد کامل نیست، برد هر تیم با چه شرطی و در کدام مرحله قطعی می‌شود؟ نقش مستقلی که شرط برد جدا دارد، باید زنده باشد؟ پیروزی مشترک یا بازی بدون برنده مجاز است؟",
+      "verificationState": "partial",
+      "answerFa": "لوونی فقط بازماندگان را برنده می‌داند؛ ONUW برد فردی دباغ و برد مشترک معین دارد؛ این‌ها قابل تعمیم به مافیا نیستند.",
+      "remainingFa": "تروریستِ تنها، سندیکا در برابری و بعضی برخوردهای دستیار ONUW باز مانده‌اند.",
+      "implementationImplicationFa": "تیم، فرد، شرط زنده‌ماندن و checkpoint برد مستقل تعریف شوند.",
+      "ruleProfile": "shared-win-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "AYAW-FAQ",
+          "locator": "پاسخ ۱۰۴۸",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-ROLES",
+          "locator": "صفحه ۵ Tanner",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "OCTO-SYNDICATE",
+          "locator": "سه نفر آخر",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 176,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "در هر سناریو، زمان صحبت، تعداد چالش، مدت دفاع و وصیت، حق صحبت حذف‌شده و افشای نقش چه قواعدی دارند؟ کدام مورد قانون ثابت نسخه است و کدام را گرداننده می‌تواند تنظیم کند؟",
+      "verificationState": "partial",
+      "answerFa": "پلاتکین مرده را بی‌صحبت می‌کند؛ میتیک وصیت دارد؛ آموزش باشگاه حرفه‌ای‌ها دو نوبت ۴۰ ثانیه‌ای و دفاع تکراری دارد.",
+      "remainingFa": "زمان و چالش همه سناریوها از یک استاندارد عمومی به دست نمی‌آید.",
+      "implementationImplicationFa": "قواعد منبع و تنظیم اختیاری تایمر در داده جدا نمایش داده شوند.",
+      "ruleProfile": "shared-day-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "PLOTKIN",
+          "locator": "In Case It Is Not Totally Clear و ممنوعیت صحبت مرده",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "MY-README",
+          "locator": "قوانین پایه",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "TV-CLUB",
+          "locator": "02:20-04:26",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 177,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "shared-gap-checklist",
+      "questionFa": "برای سناریوهایی که فقط معرفی کوتاه یا ترکیب نقش‌ها دارند، لینک آموزش کامل یا قاعده‌نامه همان نسخه را دارید؟ به‌ویژه برای کاپو، میتیک ده‌نفره و فصل‌های پدرخوانده، نام و تاریخ منبع کمک می‌کند قواعد را مخلوط نکنیم.",
+      "verificationState": "partial",
+      "answerFa": "برای محدوده این دفتر، منابع اولیه قابل خواندن شامل پلاتکین، دو فایل ONUW، لوونی و معرفی‌های شاهنامه و هانیبال هستند.",
+      "remainingFa": "میتیک ده‌نفره مستقل احراز نشد؛ الکلاسیکو و زئوس در این نشست بازخوانی ویدیویی تازه نداشتند؛ همه نسخه‌ها خودکار نیستند.",
+      "implementationImplicationFa": "پیوند، محتوای خوانده‌شده و نسخه هر آموزش جدا صادر شوند؛ متادیتا حکم قاعده نگیرد.",
+      "ruleProfile": "shared-source-review-091-178",
+      "evidence": [
+        {
+          "sourceId": "PLOTKIN",
+          "locator": "The Rules",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "ONUW-SITE",
+          "locator": "دو فایل ناشر",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "AYAW-RULES",
+          "locator": "هر دو صفحه",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "SHAH-VIDEO",
+          "locator": "00:10-04:05",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "HANN-VIDEO",
+          "locator": "00:00-08:40",
+          "accessedAt": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "number": 178,
+      "questionIds": [],
+      "scenarioId": null,
+      "scope": "site-loading-incident",
+      "questionFa": "وقتی سایت برایت باز نشد، نشانی کامل صفحه چه بود و چه پیام یا تصویری دیدی؟ پس از بارگذاری دوباره، مجموعه و بازی‌های قبلی هنوز دیده می‌شوند؟ نام مرورگر و دستگاه را هم بنویس.",
+      "verificationState": "unresolved",
+      "answerFa": "نشانی، خطای کامل، مرورگر، دستگاه و وضعیت کنونی داده شخصی از منابع عمومی به دست نمی‌آید؛ علت قطعی تعیین نشده است.",
+      "remainingFa": "بازخوانی همان نشست یا بازتولید با داده مصنوعی لازم است؛ Reset یا پاک‌کردن داده شاهد درمان نیست.",
+      "implementationImplicationFa": "بررسی origin، pathname، نسخه پایگاه و چرخه اتصال جدا از بارگذاری سرور انجام شود.",
+      "ruleProfile": "site-loading-incident-2026-11-23",
+      "evidence": []
+    }
+  ],
+  "searchLog": [
+    {
+      "queries": [
+        "\"Coolly Teacher\" mafia",
+        "\"Cooly Teacher\" مافیا"
+      ],
+      "accessedAt": "2026-12-01",
+      "resultFa": "شناسه آموزشی انتساب‌پذیر احراز نشد؛ هیچ قاعده‌ای ساخته نشد."
+    },
+    {
+      "queries": [
+        "\"میتیک\" \"ده نفره\" لجندری",
+        "زئوس سناریو نسخه نهایی لجندری"
+      ],
+      "accessedAt": "2026-12-01",
+      "resultFa": "صفحه فعلی میتیک دوازده‌نفره است؛ اجرای تازه زئوس فقط در متادیتا شناسایی شد."
+    }
+  ],
+  "limitsFa": [
+    "این فایل هیچ مدخل baseline را حل‌شده اعلام نمی‌کند و سطح پشتیبانی سناریو را ارتقا نمی‌دهد.",
+    "اصل پست‌های BoardGameGeek که FAQها به آن‌ها استناد می‌کنند با خطای ۴۰۳ باز نشدند.",
+    "رونوشت ویدیوهای الکلاسیکو، زئوس و کارگاه خالص در تلاش ثبت‌شده مسدود بود. آموزش ویستا مدیا و نقاب‌دار زیرنویس قابل دریافت نداشتند.",
+    "سوال‌های مشترک ۱۷۰ تا ۱۷۷ نتیجه همین محدوده تحقیق را می‌گویند؛ بررسی نیمه نخست در دفتر جداست.",
+    "سوال ۱۷۸ با جستجوی وب قابل تشخیص قطعی نیست؛ تحقیق سناریوها جای شواهد مرورگر را نمی‌گیرد."
+  ]
+}

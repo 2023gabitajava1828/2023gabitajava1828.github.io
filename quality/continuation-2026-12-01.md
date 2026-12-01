@@ -29,3 +29,11 @@ The 25 targeted setup/navigation tests passed on Node 24.23.0, including four ne
 ## Notice language
 
 Existing notices retain their bilingual text or engine codes and render in the current language. Late storage callbacks also use the current language. Switching language leaves the session and database connection intact. All 15 provider integration tests and TypeScript passed on Node 24.23.0; the two new tests cover retained notices and a late closed-connection callback without exposing the original private exception text.
+
+## Source review and offline answers
+
+Both review ledgers cover all 178 original numbers and stable question IDs. Their current states are 17 verified within an explicit source profile, 110 partial, 30 unresolved and 21 version-dependent. These states do not certify complete scenarios. The ledgers contain 90 source records, including repeated publishers, overlapping sources and inaccessible leads; that is not a count of independent verified sources. Actual caption text was reviewed for 11 videos in the first group and relevant excerpts from six in the second group. No continuous full-video viewing is claimed. Twelve pages of primary Looney and Bezier PDFs were visually inspected outside the repository; the ledgers retain their hashes and source locators.
+
+The offline question cards now show the fresh scoped answer, profile, remaining issue and evidence links/locators. Historical text stays in a separate disclosure. The complete export includes all 178 reviews, including shared questions and the unresolved historical loading report. Scenario exports include only related review evidence. No baseline record, scenario support level or release commitment was promoted.
+
+On Node 24.23.0, 23 catalog review tests passed, including independent numbering/source closure checks, escaped markup and collapsed-content checks. The combined catalog/guard/legacy compatibility selection passed 68 tests. TypeScript also passed. Failed caption access and unidentified personal sources remain explicit in the ledgers.

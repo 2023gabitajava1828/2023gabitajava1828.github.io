@@ -21,9 +21,11 @@ import {
   derivePasswordKey,
   fromBase64,
   newPasswordKey,
+  openBytes,
   openText,
   randomIv,
   sealText,
+  sealBytes,
   sha256,
   toBase64,
   validateCipher,
@@ -31,7 +33,15 @@ import {
 } from './crypto';
 import { eventHeader, snapshotHeader } from './schema';
 import { awaitAbortable, checkAbort } from './operation';
-import type { Collection, GameEventHeader, ImportSummary, OpenLocalStoreOptions } from './types';
+import { compressGzip, decompressGzip, validateGzipMetadata } from './compression';
+import type {
+  BackupCompression,
+  BackupEnvelopeVersion,
+  Collection,
+  GameEventHeader,
+  ImportSummary,
+  OpenLocalStoreOptions,
+} from './types';
 
 export interface BackupDocument {
   readonly collection: Collection;
@@ -226,10 +236,16 @@ export async function validateBundleHistories(
   }
 }
 
-export function importSummary(bundle: BackupBundle, encrypted: boolean): ImportSummary {
+export function importSummary(
+  bundle: BackupBundle,
+  encrypted: boolean,
+  version: BackupEnvelopeVersion = 1,
+  compression?: BackupCompression,
+): ImportSummary {
   return Object.freeze({
-    version: 1,
+    version,
     encrypted,
+    ...(compression ? { compression } : {}),
     workspaceCount: bundle.workspaces.length,
     documentCount: bundle.workspaces.reduce((sum, item) => sum + item.documents.length, 0),
     gameCount: bundle.workspaces.reduce(
@@ -246,10 +262,13 @@ export async function serializeBackup(
   bundle: BackupBundle,
   passphrase?: string,
   signal?: AbortSignal,
+  compression?: BackupCompression,
 ): Promise<Blob> {
   checkAbort(signal);
+  if (compression !== undefined && compression !== 'gzip') throw new StorageError('INVALID_DATA');
   validateBundle(bundle);
   try {
+    if (compression === 'gzip') return await serializeCompressedBackup(bundle, passphrase, signal);
     const base = { format: 'mafia-platform-backup', version: 1, createdAt: new Date().toISOString() };
     let envelope: unknown;
     if (passphrase !== undefined) {
@@ -287,10 +306,153 @@ export async function serializeBackup(
     if (
       error instanceof StorageError &&
       error.code === 'LIMIT_EXCEEDED' &&
-      ['fileBytes', 'stringBytes'].includes(error.details.limit ?? '')
+      ['fileBytes', 'stringBytes', 'compressedBytes'].includes(error.details.limit ?? '')
     )
       throw new StorageError('BACKUP_TOO_LARGE');
     throw error;
+  }
+}
+
+const ENVELOPE_JSON_OPTIONS = { ...AGGREGATE_JSON_OPTIONS, maxStringBytes: LIMITS.fileBytes };
+
+async function serializeCompressedBackup(
+  bundle: BackupBundle,
+  passphrase: string | undefined,
+  signal?: AbortSignal,
+): Promise<Blob> {
+  const payload = new TextEncoder().encode(canonicalJson(bundle, AGGREGATE_JSON_OPTIONS));
+  let compressed: Awaited<ReturnType<typeof compressGzip>>;
+  try {
+    compressed = await compressGzip(payload, signal);
+  } finally {
+    payload.fill(0);
+  }
+  try {
+    const base = {
+      format: 'mafia-platform-backup',
+      version: 2,
+      createdAt: new Date().toISOString(),
+      compression: compressed.metadata,
+    };
+    let envelope: unknown;
+    if (passphrase !== undefined) {
+      if (4 * Math.ceil((compressed.bytes.byteLength + 16) / 3) > LIMITS.fileBytes)
+        throw new StorageError('BACKUP_TOO_LARGE');
+      const { key, kdf } = await awaitAbortable(() => newPasswordKey(passphrase), signal);
+      const iv = randomIv();
+      const header = {
+        ...base,
+        mode: 'encrypted',
+        kdf,
+        cipher: { name: 'AES-GCM', iv: toBase64(iv), tagLength: 128 },
+      };
+      const sealed = await awaitAbortable(() => sealBytes(compressed.bytes, key, header, iv), signal);
+      envelope = { ...header, ciphertext: sealed.ciphertext };
+    } else {
+      const header = { ...base, mode: 'plain', payload: toBase64(compressed.bytes) };
+      envelope = {
+        ...header,
+        checksum: {
+          name: 'SHA-256',
+          value: await awaitAbortable(() => sha256(canonicalJson(header, ENVELOPE_JSON_OPTIONS)), signal),
+        },
+      };
+    }
+    const text = canonicalJson(envelope, ENVELOPE_JSON_OPTIONS);
+    checkAbort(signal);
+    return new Blob([text], { type: 'application/json' });
+  } finally {
+    compressed.bytes.fill(0);
+  }
+}
+
+async function parseCompressedBackup(
+  envelope: Record<string, unknown>,
+  passphrase: string | undefined,
+  validate: Validator,
+  validateEvent: EventValidator,
+  signal?: AbortSignal,
+): Promise<{ bundle: BackupBundle; encrypted: boolean; version: 2; compression: 'gzip' }> {
+  const compression = validateGzipMetadata(envelope.compression);
+  let compressed: Uint8Array<ArrayBuffer>;
+  if (envelope.mode === 'plain') {
+    exactKeys(envelope, ['format', 'version', 'createdAt', 'mode', 'compression', 'payload', 'checksum']);
+    const checksum = object(envelope.checksum);
+    exactKeys(checksum, ['name', 'value']);
+    if (checksum.name !== 'SHA-256') throw new StorageError('INVALID_DATA');
+    fromBase64(checksum.value, { length: 32, maxBytes: 32 });
+    const header = {
+      format: envelope.format,
+      version: envelope.version,
+      createdAt: envelope.createdAt,
+      mode: envelope.mode,
+      compression,
+      payload: envelope.payload,
+    };
+    if (
+      (await awaitAbortable(() => sha256(canonicalJson(header, ENVELOPE_JSON_OPTIONS)), signal)) !==
+      checksum.value
+    )
+      throw new StorageError('CORRUPT_BACKUP');
+    compressed = fromBase64(envelope.payload, {
+      length: compression.compressedBytes,
+      maxBytes: LIMITS.fileBytes,
+    });
+  } else if (envelope.mode === 'encrypted') {
+    exactKeys(envelope, [
+      'format',
+      'version',
+      'createdAt',
+      'mode',
+      'compression',
+      'kdf',
+      'cipher',
+      'ciphertext',
+    ]);
+    const kdf = validateKdf(envelope.kdf);
+    const cipher = object(envelope.cipher);
+    exactKeys(cipher, ['name', 'iv', 'tagLength']);
+    if (cipher.name !== 'AES-GCM' || cipher.tagLength !== 128) throw new StorageError('INVALID_DATA');
+    const box = validateCipher(
+      { iv: cipher.iv, ciphertext: envelope.ciphertext },
+      compression.compressedBytes + 16,
+    );
+    if (passphrase === undefined) throw new StorageError('INVALID_PASSPHRASE_OR_CORRUPT');
+    const key = await awaitAbortable(
+      () => derivePasswordKey(passphrase, kdf, ['encrypt', 'decrypt']),
+      signal,
+    );
+    const header = {
+      format: envelope.format,
+      version: envelope.version,
+      createdAt: envelope.createdAt,
+      mode: envelope.mode,
+      compression,
+      kdf,
+      cipher,
+    };
+    compressed = await awaitAbortable(() => openBytes(box, key, header), signal);
+  } else throw new StorageError('INVALID_DATA');
+  let unpacked: Uint8Array<ArrayBuffer> | undefined;
+  try {
+    unpacked = await decompressGzip(compressed, compression, signal);
+    let text: string;
+    try {
+      text = new TextDecoder('utf-8', { fatal: true }).decode(unpacked);
+    } catch {
+      throw new StorageError('CORRUPT_BACKUP');
+    }
+    const payload = parseBoundedJson(text, AGGREGATE_JSON_OPTIONS);
+    checkAbort(signal);
+    return {
+      bundle: validateBundle(payload, validate, validateEvent),
+      encrypted: envelope.mode === 'encrypted',
+      version: 2,
+      compression: 'gzip',
+    };
+  } finally {
+    compressed.fill(0);
+    unpacked?.fill(0);
   }
 }
 
@@ -300,7 +462,12 @@ export async function parseBackup(
   validate?: Validator,
   validateEvent?: EventValidator,
   signal?: AbortSignal,
-): Promise<{ bundle: BackupBundle; encrypted: boolean }> {
+): Promise<{
+  bundle: BackupBundle;
+  encrypted: boolean;
+  version: BackupEnvelopeVersion;
+  compression?: BackupCompression;
+}> {
   checkAbort(signal);
   let text: string;
   if (typeof input === 'string') text = input;
@@ -313,8 +480,10 @@ export async function parseBackup(
     parseBoundedJson(text, { ...AGGREGATE_JSON_OPTIONS, maxStringBytes: LIMITS.fileBytes }),
   );
   if (envelope.format !== 'mafia-platform-backup') throw new StorageError('INVALID_DATA');
-  if (envelope.version !== 1) throw new StorageError('UNSUPPORTED_VERSION');
+  if (envelope.version !== 1 && envelope.version !== 2) throw new StorageError('UNSUPPORTED_VERSION');
   timestamp(envelope.createdAt);
+  if (envelope.version === 2)
+    return parseCompressedBackup(envelope, passphrase, validate, validateEvent, signal);
   let payload: unknown;
   if (envelope.mode === 'plain') {
     exactKeys(envelope, ['format', 'version', 'createdAt', 'mode', 'payload', 'checksum']);
@@ -364,5 +533,6 @@ export async function parseBackup(
   return {
     bundle: validateBundle(payload, validate, validateEvent),
     encrypted: envelope.mode === 'encrypted',
+    version: 1,
   };
 }

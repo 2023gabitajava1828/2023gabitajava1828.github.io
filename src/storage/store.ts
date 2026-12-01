@@ -55,6 +55,7 @@ import { awaitAbortable, checkAbort } from './operation';
 import { STORAGE_DATABASE_VERSION } from './types';
 import type {
   BackupSelection,
+  BackupExportOptions,
   Collection,
   CommitResult,
   GameCommitInput,
@@ -919,10 +920,7 @@ class BrowserLocalStore implements LocalStore {
     }
   }
 
-  async exportBackup(
-    selection: BackupSelection,
-    options: { passphrase?: string; signal?: AbortSignal } = {},
-  ): Promise<Blob> {
+  async exportBackup(selection: BackupSelection, options: BackupExportOptions = {}): Promise<Blob> {
     return this.#withOperation(options.signal, async (operation) => {
       const sessions = selection.kind === 'workspaces' ? [...selection.sessions] : [selection.session];
       if (
@@ -1002,7 +1000,7 @@ class BrowserLocalStore implements LocalStore {
       await validateBundleHistories(bundle, this.#options.validateGameHistory, operation.signal);
       await this.#verifyOperation(operation);
       for (const session of sessions) await this.refreshSession(session);
-      const blob = await serializeBackup(bundle, options.passphrase, operation.signal);
+      const blob = await serializeBackup(bundle, options.passphrase, operation.signal, options.compression);
       for (const session of sessions) await this.refreshSession(session);
       await this.#verifyOperation(operation);
       return blob;
@@ -1024,7 +1022,7 @@ class BrowserLocalStore implements LocalStore {
       await validateBundleHistories(result.bundle, this.#options.validateGameHistory, operation.signal);
       await this.#verifyOperation(operation);
       const token = Object.freeze({
-        summary: importSummary(result.bundle, result.encrypted),
+        summary: importSummary(result.bundle, result.encrypted, result.version, result.compression),
       }) as StagedImport;
       this.#imports.set(token, { bundle: result.bundle, status: 'ready', resetEpoch: operation.resetEpoch });
       return token;

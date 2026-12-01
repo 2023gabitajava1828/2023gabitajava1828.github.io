@@ -172,8 +172,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
           'This workspace no longer exists. Open another workspace from the list.',
         ],
         BACKUP_TOO_LARGE: [
-          'این خروجی از ظرفیت فایل پشتیبان این نسخه بیشتر است. بازی‌ها را جداگانه خروجی بگیر؛ برای یک بازی بزرگ، محدودیت انتقال هنوز باید بررسی شود. هیچ فایل ناقصی دانلود نشده است.',
-          'This export exceeds this build’s backup-file capacity. Export games separately; transfer of a single oversized game remains a limitation. No incomplete file was downloaded.',
+          'این خروجی از ظرفیت فایل پشتیبان بیشتر است. فشرده‌سازی نسخه ۲ یا انتخاب کوچک‌تر را امتحان کن. تاریخچه حذف و رمزگذاری خاموش نشده است.',
+          'This export exceeds backup capacity. Try version 2 compression or a smaller selection. History was not discarded and encryption was not disabled.',
+        ],
+        COMPRESSION_UNAVAILABLE: [
+          'این مرورگر فشرده‌سازی محلی این قالب را پشتیبانی نمی‌کند. برای ساخت فایل، گزینه فشرده‌سازی را بردار؛ برای ورود فایل نسخه ۲ از مرورگر سازگار استفاده کن.',
+          'This browser does not support local compression for this format. Export with compression off, or use a compatible browser to import a version 2 file.',
         ],
         REVISION_CONFLICT: [
           'این داده در تب دیگری تغییر کرده است. وضعیت تازه را بارگذاری کنید و تصمیم خود را دوباره بررسی کنید.',

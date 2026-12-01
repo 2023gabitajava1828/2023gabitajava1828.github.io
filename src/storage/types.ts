@@ -1,8 +1,10 @@
 /** Public storage contract. No domain, UI, browser I/O or secrets in these types. */
 export const STORAGE_SCHEMA_VERSION = 1 as const;
-/** Database layout version; serialized document/event/envelope versions stay 1. */
+/** Database layout version; serialized document/event versions stay 1. */
 export const STORAGE_DATABASE_VERSION = 2 as const;
 export const BACKUP_VERSION = 1 as const;
+export type BackupEnvelopeVersion = 1 | 2;
+export type BackupCompression = 'gzip';
 export const COLLECTIONS = ['games', 'groups', 'presets', 'scenarios', 'settings', 'history'] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 export type WritableCollection = Exclude<Collection, 'games'>;
@@ -115,9 +117,16 @@ export type BackupSelection =
       readonly collections: readonly Collection[];
     };
 
+export interface BackupExportOptions {
+  readonly passphrase?: string;
+  readonly compression?: BackupCompression;
+  readonly signal?: AbortSignal;
+}
+
 export interface ImportSummary {
-  readonly version: typeof BACKUP_VERSION;
+  readonly version: BackupEnvelopeVersion;
   readonly encrypted: boolean;
+  readonly compression?: BackupCompression;
   readonly workspaceCount: number;
   readonly documentCount: number;
   readonly gameCount: number;
@@ -184,10 +193,7 @@ export interface LocalStore {
   subscribe(listener: (change: StorageChange) => void): () => void;
   storageStatus(): Promise<StorageStatus>;
   requestPersistence(): Promise<boolean | undefined>;
-  exportBackup(
-    selection: BackupSelection,
-    options?: { passphrase?: string; signal?: AbortSignal },
-  ): Promise<Blob>;
+  exportBackup(selection: BackupSelection, options?: BackupExportOptions): Promise<Blob>;
   stageImport(
     input: Blob | string,
     options?: { passphrase?: string; signal?: AbortSignal },

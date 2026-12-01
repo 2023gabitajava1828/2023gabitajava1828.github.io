@@ -1,0 +1,41 @@
+{
+  "plain": {
+    "format": "mafia-platform-backup",
+    "version": 1,
+    "createdAt": "2026-11-23T10:00:00.000Z",
+    "mode": "plain",
+    "payload": {
+      "version": 1,
+      "workspaces": [
+        {
+          "sourceId": "legacy-fixture",
+          "label": "Synthetic legacy backup",
+          "documents": [
+            {
+              "collection": "settings",
+              "id": "preserved",
+              "revision": 3,
+              "value": { "text": "synthetic v1 value", "count": 7 }
+            }
+          ],
+          "events": []
+        }
+      ]
+    },
+    "checksum": { "name": "SHA-256", "value": "s5zuzPrldFl3gB+RXfNv07yQ/uBA8HY0AsynFDNcLg4=" }
+  },
+  "encrypted": {
+    "format": "mafia-platform-backup",
+    "version": 1,
+    "createdAt": "2026-11-23T10:00:00.000Z",
+    "mode": "encrypted",
+    "kdf": {
+      "name": "PBKDF2",
+      "hash": "SHA-256",
+      "iterations": 600000,
+      "salt": "AAECAwQFBgcICQoLDA0ODw=="
+    },
+    "cipher": { "name": "AES-GCM", "iv": "FBUWFxgZGhscHR4f", "tagLength": 128 },
+    "ciphertext": "coHkQ1keQwJaJ5G7c4GIf3RBTbj4dBVSCuaHR/mnHfrzF1T/jX1h9kxCr7twXUd0k+rmnEexFxQ/lby3Rt4EJwMdTXXAx6GgwlFm/tUF+kbCXAGbjeYfsO7IX6ZciVOXWtZE0cSnyQgerHQyGtKcjA3PUOvHjo7lMVxp4UQwS7I+LE98F/9qyiD2u8f2ITyoGJYQIBFCBQCMfhaJxq5UyYwc8xlMikdoOXoBB4mrAvkPZMRuuztxD3kChxQ4WUJEGwmmCXT3W+QUovjW/zt/GcRUZKf4oEBFwO2cOdmGIkmyDRf5NmTWKHPXpo7QtA=="
+  }
+}

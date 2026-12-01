@@ -277,6 +277,45 @@ export async function openText(cipher: CipherBox, key: CryptoKey, aad: unknown):
   }
 }
 
+/** Binary backup payloads use their own versioned authenticated header. */
+export async function sealBytes(
+  bytes: Uint8Array<ArrayBuffer>,
+  key: CryptoKey,
+  aad: unknown,
+  iv: Uint8Array<ArrayBuffer>,
+): Promise<CipherBox> {
+  const encrypted = await webCrypto().subtle.encrypt(
+    { name: 'AES-GCM', iv, additionalData: encoder.encode(canonicalJson(aad)), tagLength: 128 },
+    key,
+    bytes,
+  );
+  return { iv: toBase64(iv), ciphertext: toBase64(new Uint8Array(encrypted)) };
+}
+
+export async function openBytes(
+  cipher: CipherBox,
+  key: CryptoKey,
+  aad: unknown,
+): Promise<Uint8Array<ArrayBuffer>> {
+  validateCipher(cipher);
+  try {
+    return new Uint8Array(
+      await webCrypto().subtle.decrypt(
+        {
+          name: 'AES-GCM',
+          iv: fromBase64(cipher.iv, { length: 12 }),
+          additionalData: encoder.encode(canonicalJson(aad)),
+          tagLength: 128,
+        },
+        key,
+        fromBase64(cipher.ciphertext),
+      ),
+    );
+  } catch {
+    throw new StorageError('INVALID_PASSPHRASE_OR_CORRUPT');
+  }
+}
+
 export async function encodeValue(
   value: unknown,
   key: CryptoKey | undefined,

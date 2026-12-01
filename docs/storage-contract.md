@@ -17,7 +17,7 @@
 ## ۲. مدل داده و نسخه‌ها
 
 - نام DB پیش‌فرض: `mafia-platform-local`؛ نسخه ساختار IndexedDB: `2`.
-- نسخه wire schema ذخیره: `1`؛ نسخه envelope پشتیبان: `1`. این‌ها با نسخه قواعد سناریو و `engineContract` تفاوت دارند.
+- نسخه wire schema ذخیره: `1`؛ envelope پیش‌فرض پشتیبان نسخه `1` و خروجی فشرده اختیاری نسخه `2` است. این‌ها با نسخه قواعد سناریو و `engineContract` تفاوت دارند.
 - collectionها: `games`, `groups`, `presets`, `scenarios`, `settings`, `history`.
 - همه payloadها JSON-safe هستند: null، boolean، رشته، عدد finite، آرایه و plain object. Date، Map، Set، bigint، undefined، function، cycle و prototype سفارشی پذیرفته نیستند.
 - کلیدهای `__proto__`، `prototype` و `constructor` در هر عمق رد می‌شوند؛ هیچ import با merge ناامن وارد object موجود نمی‌شود.
@@ -66,7 +66,7 @@ store.storageStatus(): Promise<{ usage?: number; quota?: number; persisted?: boo
 store.requestPersistence(): Promise<boolean | undefined>;
 store.close(): void;
 
-store.exportBackup(selection, { passphrase?, signal? }?): Promise<Blob>;
+store.exportBackup(selection, { passphrase?, compression?: 'gzip', signal? }?): Promise<Blob>;
 store.stageImport(fileOrText, { passphrase?, signal? }?): Promise<StagedImport>;
 store.releaseImport(stage): void;
 store.restoreImport(stage, { protection, labelSuffix?, signal? }): Promise<WorkspaceInfo[]>;
@@ -154,7 +154,30 @@ payload شامل workspaceها، documentها، snapshot و eventهای بازی
 
 export پس از بررسی ساختار و تاریخچه، متن نهایی envelope را با همان حدود قابل‌ورود می‌سازد. گسترش base64 در حالت encrypted نیز محاسبه می‌شود؛ اگر حتی ciphertext بدون header از ۶۴ MiB عبور کند، پیش از KDF و ساخت Blob خطای `BACKUP_TOO_LARGE` داده می‌شود. کنترل اندازه دقیق envelope پس از serialize نیز پیش از Blob اجرا می‌شود. هیچ خروجی ناقص یا fallback بی‌صدای plaintext ارائه نمی‌شود. این تضمین فقط سازگاری همان نسخه و حدود است، نه پذیرش توسط نسخه‌های آینده یا اثبات معتبر بودن ناشر.
 
-برای مجموع چند بازی، انتخاب workspace/collection/game می‌تواند خروجی را کوچک کند؛ تقسیم تاریخچه یک بازی به چند فایل در نسخه ۱ وجود ندارد. نمونه تاریخچه حدود ۵۴٫۷ MB که پس از رمزگذاری بزرگ‌تر از سقف می‌شود، مسئله باز P1 است. compression نسخه‌دار یا multipart هنوز تصمیم/پیاده‌سازی نشده‌اند؛ [مسائل باز](open-issues.md) محدوده و معیار تصمیم را ثبت می‌کند. هیچ archive فشرده، URL قابل fetch، executable، eval، dynamic import یا script در بسته نسخه ۱ پذیرفته/اجرا نمی‌شود.
+برای مجموع چند بازی، انتخاب workspace/collection/game می‌تواند خروجی را کوچک کند؛ تقسیم تاریخچه یک بازی به چند فایل در نسخه ۱ وجود ندارد. قالب فشرده نسخه ۲ مسیر اختیاری برای یک بازی بزرگ است و تاریخچه را حذف نمی‌کند. هیچ archive عمومی، URL قابل fetch، executable، eval، dynamic import یا script در فایل پذیرفته یا اجرا نمی‌شود.
+
+### ۶.۱. envelope فشرده نسخه ۲
+
+تصمیم فنی ثبت‌شده در ۲۰۲۶-۱۲-۰۱: گزینه `compression:'gzip'` خروجی نسخه ۲ می‌سازد. حذف این گزینه همان مسیر نسخه ۱ را نگه می‌دارد. import هر دو نسخه را می‌خواند؛ نسخه payload داخلی همچنان ۱ است. DB، شناسه‌ها، قالب رکورد و AAD داده محلی و فایل نسخه ۱ تغییر نمی‌کنند.
+
+متن canonical bundle ابتدا به UTF-8 و سپس یک stream استاندارد gzip با یک member تبدیل می‌شود. metadata دقیق فشرده‌سازی شامل `{name:'gzip',compressedBytes,uncompressedBytes}` است. اعداد صحیح مثبت و طول واقعی داده‌اند؛ ورودی نمی‌تواند بودجه‌های برنامه را افزایش دهد.
+
+- حالت plain شامل header مشترک نسخه ۲، metadata فشرده‌سازی، `payload` به صورت base64 بایت‌های gzip و checksum با SHA-256 از canonical header و payload است. checksum امضا یا گواهی ناشر نیست.
+- حالت encrypted شامل header مشترک نسخه ۲، metadata فشرده‌سازی، KDF و cipher قبلی و ciphertext است. بایت‌های خام gzip با AES-GCM رمز می‌شوند؛ metadata فشرده‌سازی در AAD canonical احراز می‌شود. رمز مستقل فایل و salt/nonce تازه حفظ می‌شوند. ciphertext باید دقیقا `compressedBytes+16` بایت باشد.
+- import رمزگذاری‌شده ابتدا AES-GCM را احراز می‌کند، سپس داده احرازشده را باز می‌کند. هیچ ciphertext احرازنشده وارد decoder نمی‌شود. در plain، checksum پیش از باز کردن gzip تطبیق می‌یابد.
+- روش‌های native `CompressionStream` و `DecompressionStream` تنها decoder هستند. نبود روش یا پشتیبانی gzip خطای `COMPRESSION_UNAVAILABLE` می‌دهد؛ خروجی به نسخه ساده یا حفاظت plain تنزل نمی‌کند.
+
+سقف فایل و سقف متن بازشده هر دو ۶۴ MiB هستند. حدود depth، string، node، شمار رکورد و تاریخچه بدون افزایش می‌مانند. نسبت `uncompressedBytes/compressedBytes` حداکثر ۲۰۴۸ است. هر عملیات stream حداکثر ۳۰ ثانیه دارد. این بودجه‌های محافظتی محصول‌اند، نه ادعای سرعت روی دستگاه واقعی.
+
+پیش از decode، اعداد، نسبت، طول بایت‌های gzip و سقف‌ها بررسی می‌شوند. هنگام خواندن خروجی، مقدار جاری باید از طول اعلام‌شده و سقف ۶۴ MiB بیشتر نشود؛ پایان stream باید دقیقا با طول اعلام‌شده برابر باشد. سپس تمام متن UTF-8 معتبر به عنوان یک سند JSON محدود خوانده می‌شود و همه بررسی‌های bundle، تاریخچه و epoch قبلی اعمال می‌شوند. هیچ متن بازشده‌ای پس از یک JSON کامل نادیده گرفته نمی‌شود. خطای native برای gzip ناقص، trailer خراب یا داده اضافی، import را رد می‌کند.
+
+تولیدکننده فقط یک member می‌سازد. در ورودی، اعتبارسنجی gzip به روش native واگذار شده است: WHATWG یک member می‌خواهد، اما پیاده‌سازی Node در بررسی محلی، memberهای متصل سازگار با RFC 1952 را نیز باز می‌کند. در محیطی که این گسترش را می‌پذیرد، فقط مجموع کامل خروجی با همان طول دقیق، سقف، نسبت، زمان، checksum یا AAD و یک سند JSON معتبر قابل قبول است. محیط‌های دیگر می‌توانند چنین فایل غیرقابل‌حملی را رد کنند؛ سازگاری آن میان مرورگرها تعهد نشده و برنامه چنین فایلی تولید نمی‌کند. هیچ decoder اختصاصی DEFLATE برای تفاوت محیط‌ها اضافه نشده است.
+
+لغو، timeout یا عبور از بودجه، reader و writer stream را لغو می‌کند و هیچ Blob، token یا write پذیرفته‌شده نمی‌دهد. timeout و نسبت بیش‌ازحد با `LIMIT_EXCEEDED` و جزئیات غیرخصوصی `compressionTime` یا `compressionRatio` گزارش می‌شوند. طول بازشده بیش‌ازحد `decompressedBytes` است؛ خرابی stream یا اختلاف طول دقیق `CORRUPT_BACKUP` است. export بزرگ‌تر از سقف، همچنان `BACKUP_TOO_LARGE` می‌دهد.
+
+`ImportSummary.version` نسخه واقعی envelope، یعنی ۱ یا ۲، و فیلد اختیاری `compression:'gzip'` را نشان می‌دهد. token فقط پس از پایان همه بررسی‌ها ساخته می‌شود. restore همان تراکنش اتمیک namespace تازه، quota، abort و resetEpoch را نگه می‌دارد. خروجی فشرده تضمین کوچک شدن همه داده‌ها نیست؛ داده غیرقابل‌فشرده‌سازی ممکن است باز هم در سقف جا نشود. پذیرش RAM، دستگاه و آفلاین واقعی جدا باقی می‌ماند.
+
+مرجع روش native: [Compression Standard، قالب gzip و streamها](https://compression.spec.whatwg.org/) و [RFC 1952، بخش 2.2 و memberهای متصل](https://www.rfc-editor.org/rfc/rfc1952#section-2.2)، بازخوانی ۲۰۲۶-۱۲-۰۱.
 
 `stageImport` هیچ تراکنش write باز نمی‌کند:
 
@@ -189,6 +212,7 @@ export پس از بررسی ساختار و تاریخچه، متن نهایی e
 | `INVALID_IMPORT_TOKEN`                                                               | stage جعلی، آزادشده، مصرف‌شده یا متعلق به instance دیگر رد شود.                                       |
 | `OPERATION_ABORTED`                                                                  | لغو caller، reset یا ابطال عملیات؛ فایل/توکن تازه تحویل نشود و write ناتمام rollback شود.             |
 | `BACKUP_TOO_LARGE`                                                                   | خروجی نهایی در سقف قابل‌ورود جا نمی‌شود؛ Blob/download ساخته نشود و حفاظت به plaintext تنزل نکند.     |
+| `COMPRESSION_UNAVAILABLE`                                                            | روش native فشرده‌سازی موجود نیست؛ فایل فشرده خوانده یا ساخته نشود و روش حفاظت تغییر نکند.             |
 | `QUOTA_EXCEEDED`                                                                     | snapshot قبلی معتبر بماند؛ UI ذخیره‌نشدن را نشان دهد و export/آزادسازی فضا پیشنهاد کند.               |
 | `STORAGE_UNAVAILABLE` / `STORAGE_BLOCKED` / `DATABASE_CLOSED` / `CRYPTO_UNAVAILABLE` | حالت خطای واقعی؛ موفقیت ساختگی یا fallback بی‌صدا به حافظه موقت ممنوع.                                |
 
@@ -211,6 +235,7 @@ export پس از بررسی ساختار و تاریخچه، متن نهایی e
 - رد async callback، لغو حین await/crypto/write، reset بدون notification، آزادسازی token و عدم نگهداری تراکنش write هنگام Worker validation بررسی شوند.
 - مهاجرت v1 واقعیِ populated plain/encrypted، حفظ بایت رکوردهای قبلی، unlock و replay، versionchange و blocked upgrade بررسی شوند.
 - round-trip چند رکورد با مجموع بیش از ۵۰۰٬۰۰۰ node، رد رکورد منفرد بزرگ و جلوگیری از Blob برای encrypted oversized بررسی شوند.
+- round-trip نسخه ۲ plain/encrypted با journal بزرگ، سازگاری فایل نسخه ۱، metadata احرازشده، gzip خراب و ناقص، طول و نسبت جعلی، timeout، abort و quota بدون صدور token یا تغییر داده قبلی بررسی شوند.
 - تست fake محدود است؛ gate مستقل مرورگر واقعی برای چند تب، persistence، crash recovery، Safari و quota به برنامه تست انتشار متصل می‌شود.
 
 ## ۹. حدود پایداری و منابع تصمیم

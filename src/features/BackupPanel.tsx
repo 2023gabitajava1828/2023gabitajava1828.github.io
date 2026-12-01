@@ -11,6 +11,7 @@ export function BackupPanel() {
   const { t, n } = usePrefs();
   const [scope, setScope] = useState('workspace'),
     [encrypted, setEncrypted] = useState(true),
+    [compressed, setCompressed] = useState(false),
     [exportPass, setExportPass] = useState(''),
     [workspacePasses, setWorkspacePasses] = useState<Record<string, string>>({});
   const [file, setFile] = useState<File | null>(null),
@@ -19,25 +20,53 @@ export function BackupPanel() {
     [protectRestore, setProtectRestore] = useState(true),
     [restorePass, setRestorePass] = useState(''),
     [busy, setBusy] = useState(false),
-    [result, setResult] = useState('');
+    [result, setResult] = useState<{ fa: string; en: string; tone: 'good' | 'warn' } | null>(null);
+  const success = (fa: string, en: string) => setResult({ fa, en, tone: 'good' });
+  const cancelled = () => setResult({ fa: 'عملیات لغو شد.', en: 'Operation cancelled.', tone: 'warn' });
   const stageRef = useRef<StagedImport | null>(null);
+  const operationRef = useRef<AbortController | null>(null),
+    mounted = useRef(true);
   stageRef.current = stage;
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      operationRef.current?.abort();
       if (stageRef.current) app.store?.releaseImport(stageRef.current);
-    },
-    [app.store],
-  );
+    };
+  }, [app.store]);
+  const begin = () => {
+    if (operationRef.current) return null;
+    const controller = new AbortController();
+    operationRef.current = controller;
+    setBusy(true);
+    setResult(null);
+    return controller;
+  };
+  const current = (controller: AbortController) =>
+    mounted.current && operationRef.current === controller && !controller.signal.aborted;
+  const finish = (controller: AbortController) => {
+    if (operationRef.current === controller) operationRef.current = null;
+    if (mounted.current) setBusy(false);
+  };
+  const failed = (controller: AbortController, error: unknown) => {
+    if (!mounted.current) return;
+    if (controller.signal.aborted) cancelled();
+    else app.report(error);
+  };
   const exportData = async () => {
     if (!app.store || !app.session) return;
-    setBusy(true);
-    setResult('');
+    const store = app.store,
+      controller = begin();
+    if (!controller) return;
     const temporary: WorkspaceSession[] = [];
     try {
       let selection: BackupSelection = { kind: 'workspaces', sessions: [app.session] };
       if (scope === 'all') {
-        for (const workspace of app.workspaces.filter((w) => w.id !== app.session!.workspaceId))
-          temporary.push(await app.store.unlockWorkspace(workspace.id, workspacePasses[workspace.id]));
+        for (const workspace of app.workspaces.filter((w) => w.id !== app.session!.workspaceId)) {
+          temporary.push(await store.unlockWorkspace(workspace.id, workspacePasses[workspace.id]));
+          if (!current(controller)) return;
+        }
         selection = { kind: 'workspaces', sessions: [app.session, ...temporary] };
       } else if (scope === 'presets')
         selection = { kind: 'collections', session: app.session, collections: ['presets'] };
@@ -45,30 +74,27 @@ export function BackupPanel() {
         selection = { kind: 'collections', session: app.session, collections: ['scenarios'] };
       else if (scope === 'groups')
         selection = { kind: 'collections', session: app.session, collections: ['groups'] };
-      const blob = await app.store.exportBackup(selection, encrypted ? { passphrase: exportPass } : {});
+      const blob = await store.exportBackup(selection, {
+        ...(encrypted ? { passphrase: exportPass } : {}),
+        ...(compressed ? { compression: 'gzip' as const } : {}),
+        signal: controller.signal,
+      });
+      if (!current(controller)) return;
       downloadBlob(
         blob,
         `mafia-backup-${scope}-${new Date().toISOString().slice(0, 10)}${encrypted ? '.encrypted' : ''}.json`,
       );
       setExportPass('');
       setWorkspacePasses({});
-      setResult(
-        t(
-          'فایل پشتیبان آماده و به مرورگر تحویل داده شد. محل ذخیره آن را بررسی کن.',
-          'The backup file was handed to your browser. Check where the download was saved.',
-        ),
+      success(
+        'فایل پشتیبان آماده و به مرورگر تحویل داده شد. محل ذخیره آن را بررسی کن.',
+        'The backup file was handed to your browser. Check where the download was saved.',
       );
     } catch (error) {
-      app.report(error);
+      failed(controller, error);
     } finally {
-      for (const session of temporary) {
-        try {
-          await app.store.lock(session);
-        } catch {
-          /* No operation can make a completed backup invalid. */
-        }
-      }
-      setBusy(false);
+      for (const session of temporary) store.discardSession(session);
+      finish(controller);
     }
   };
   const clearStage = () => {
@@ -79,42 +105,52 @@ export function BackupPanel() {
   };
   const stageFile = async () => {
     if (!app.store || !file) return;
-    setBusy(true);
-    setResult('');
+    const store = app.store,
+      controller = begin();
+    if (!controller) return;
     clearStage();
     try {
       if (file.size > 64 * 1024 * 1024) throw { code: 'FILE_TOO_LARGE' };
-      const staged = await app.store.stageImport(file, importPass ? { passphrase: importPass } : {});
+      const staged = await store.stageImport(file, {
+        ...(importPass ? { passphrase: importPass } : {}),
+        signal: controller.signal,
+      });
+      if (!current(controller)) {
+        store.releaseImport(staged);
+        return;
+      }
       setStage(staged);
       setImportPass('');
     } catch (error) {
-      app.report(error);
+      failed(controller, error);
     } finally {
-      setBusy(false);
+      finish(controller);
     }
   };
   const restore = async () => {
     if (!app.store || !stage) return;
-    setBusy(true);
+    const store = app.store,
+      controller = begin();
+    if (!controller) return;
     try {
-      const restored = await app.store.restoreImport(stage, {
+      const restored = await store.restoreImport(stage, {
         protection: protectRestore ? { mode: 'encrypted', passphrase: restorePass } : { mode: 'plain' },
         labelSuffix: t('بازیابی', 'restored'),
+        signal: controller.signal,
       });
+      if (!current(controller)) return;
       setStage(null);
       setFile(null);
       setRestorePass('');
       await app.refreshWorkspaces();
-      setResult(
-        t(
-          `${restored.length} فضای جدید بازیابی شد. از بخش فضاهای محلی می‌توانی آنها را باز کنی.`,
-          `${restored.length} new workspaces were restored. Open them from the workspace section.`,
-        ),
+      success(
+        `${restored.length} فضای جدید بازیابی شد. از بخش فضاهای محلی می‌توانی آنها را باز کنی.`,
+        `${restored.length} new workspaces were restored. Open them from the workspace section.`,
       );
     } catch (error) {
-      app.report(error);
+      failed(controller, error);
     } finally {
-      setBusy(false);
+      finish(controller);
     }
   };
   return (
@@ -150,6 +186,7 @@ export function BackupPanel() {
                   <input
                     type="password"
                     autoComplete="current-password"
+                    disabled={busy}
                     value={workspacePasses[workspace.id] || ''}
                     onChange={(e) =>
                       setWorkspacePasses((current) => ({ ...current, [workspace.id]: e.target.value }))
@@ -159,21 +196,42 @@ export function BackupPanel() {
               ))}
             <p className="help-text">
               {t(
-                'پس از گرفتن پشتیبان، فضاهای دیگر دوباره قفل می‌شوند. این قفل در تب‌های باز همان فضاها هم اعمال می‌شود.',
-                'Other workspaces are locked again after the backup is created. This also locks their other open tabs.',
+                'عبارت‌های عبور فقط برای خواندن پشتیبان همین بار استفاده می‌شوند. نشست‌های موقت پس از پایان کنار گذاشته می‌شوند.',
+                'Passphrases are used for this backup read. Temporary sessions are discarded when the operation ends.',
               )}
             </p>
           </div>
         )}
         <label className="check-field">
-          <input type="checkbox" checked={encrypted} onChange={(e) => setEncrypted(e.target.checked)} />
+          <input
+            type="checkbox"
+            disabled={busy}
+            checked={encrypted}
+            onChange={(e) => setEncrypted(e.target.checked)}
+          />
           {t('رمزگذاری فایل', 'Encrypt the file')}
         </label>
+        <label className="check-field">
+          <input
+            type="checkbox"
+            disabled={busy}
+            checked={compressed}
+            onChange={(e) => setCompressed(e.target.checked)}
+          />
+          {t('فشرده‌سازی فایل (نسخه ۲)', 'Compress the file (version 2)')}
+        </label>
+        <p className="help-text">
+          {t(
+            'برای تاریخچه بزرگ، فشرده‌سازی را فعال کن. سقف اندازه و اعتبارسنجی حفظ می‌شود. فایل نسخه ۲ به نسخه‌ای از برنامه نیاز دارد که این قالب را می‌خواند؛ بدون این گزینه، قالب نسخه ۱ حفظ می‌شود.',
+            'Enable compression for a large history. Size and validation bounds still apply. A version 2 file needs a build that reads this format; leaving this off keeps version 1.',
+          )}
+        </p>
         {encrypted && (
           <Field label={t('عبارت عبور فایل: حداقل ۱۲ نویسه', 'File passphrase: at least 12 characters')}>
             <input
               type="password"
               autoComplete="new-password"
+              disabled={busy}
               value={exportPass}
               onChange={(e) => setExportPass(e.target.value)}
             />
@@ -212,7 +270,7 @@ export function BackupPanel() {
             onChange={(e) => {
               clearStage();
               setFile(e.target.files?.[0] || null);
-              setResult('');
+              setResult(null);
             }}
           />
         </Field>
@@ -235,6 +293,13 @@ export function BackupPanel() {
           <div className="import-preview">
             <Badge tone="good">{t('بررسی فایل موفق بود', 'File check passed')}</Badge>
             <dl>
+              <div>
+                <dt>{t('قالب فایل', 'File format')}</dt>
+                <dd>
+                  {n(stage.summary.version)}
+                  {stage.summary.compression === 'gzip' ? t('، فشرده', ', compressed') : ''}
+                </dd>
+              </div>
               <div>
                 <dt>{t('فضای محلی', 'Workspaces')}</dt>
                 <dd>{n(stage.summary.workspaceCount)}</dd>
@@ -262,6 +327,7 @@ export function BackupPanel() {
             <label className="check-field">
               <input
                 type="checkbox"
+                disabled={busy}
                 checked={protectRestore}
                 onChange={(e) => setProtectRestore(e.target.checked)}
               />
@@ -272,6 +338,7 @@ export function BackupPanel() {
                 <input
                   type="password"
                   autoComplete="new-password"
+                  disabled={busy}
                   value={restorePass}
                   onChange={(e) => setRestorePass(e.target.value)}
                 />
@@ -287,10 +354,23 @@ export function BackupPanel() {
           </div>
         )}
       </section>
+      {busy && (
+        <div className="backup-result" role="status">
+          <Button
+            variant="secondary"
+            onClick={() => {
+              operationRef.current?.abort();
+              cancelled();
+            }}
+          >
+            {t('لغو عملیات', 'Cancel operation')}
+          </Button>
+        </div>
+      )}
       {result && (
-        <div className="notice notice-good backup-result" role="status">
-          <Icon name="check" />
-          {result}
+        <div className={`notice notice-${result.tone} backup-result`} role="status">
+          <Icon name={result.tone === 'good' ? 'check' : 'close'} />
+          {t(result.fa, result.en)}
         </div>
       )}
     </div>

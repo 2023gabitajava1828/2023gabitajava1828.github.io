@@ -25,3 +25,7 @@ On Node 24.23.0, all 467 tests in 45 files and TypeScript passed after integrati
 Groups now opens the selected favorite in its own persisted setup draft. Setup retains the exact scenario version, counts and source revision, and offers updating that same favorite or saving a new copy. Missing versions block game creation. A newer/deleted source preserves local edits and prevents an old-revision overwrite; replacing the draft with the stored version requires an explicit action. Failed durable saves keep the text and revision.
 
 The 25 targeted setup/navigation tests passed on Node 24.23.0, including four new cases for selected-favorite routing, revision conflicts, failed saves and missing scenario versions. This is hook/adapter coverage, not a real-browser multi-tab acceptance claim.
+
+## Notice language
+
+Existing notices retain their bilingual text or engine codes and render in the current language. Late storage callbacks also use the current language. Switching language leaves the session and database connection intact. All 15 provider integration tests and TypeScript passed on Node 24.23.0; the two new tests cover retained notices and a late closed-connection callback without exposing the original private exception text.

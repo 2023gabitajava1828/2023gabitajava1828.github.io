@@ -12,7 +12,7 @@ import type {
 import { makeGame } from '../domain/fixtures';
 import { HookHarness } from './hookHarness';
 
-const bridge = vi.hoisted(() => ({ open: vi.fn() }));
+const bridge = vi.hoisted(() => ({ open: vi.fn(), language: 'en' as 'fa' | 'en' }));
 vi.mock('react', async () => ({
   ...(await vi.importActual<typeof import('react')>('react')),
   ...(await import('./hookHarness')).mockReactHooks,
@@ -21,7 +21,14 @@ vi.mock('../../src/storage', () => ({
   openLocalStore: (options: OpenLocalStoreOptions) => bridge.open(options),
 }));
 vi.mock('../../src/ui/preferences', () => {
-  const value = { prefs: { language: 'en' }, t: (_fa: string, en: string) => en };
+  const value = {
+    prefs: {
+      get language() {
+        return bridge.language;
+      },
+    },
+    t: (fa: string, en: string) => (bridge.language === 'fa' ? fa : en),
+  };
   return { usePrefs: () => value };
 });
 import { AppProvider, type useApp } from '../../src/app/AppProvider';
@@ -156,6 +163,7 @@ async function unlock(runner: HookHarness<App>, id: string) {
 
 beforeEach(() => {
   bridge.open.mockReset();
+  bridge.language = 'en';
   workers.splice(0);
   vi.stubGlobal(
     'window',
@@ -173,6 +181,48 @@ afterEach(async () => {
 });
 
 describe('AppProvider session and async lifecycle', () => {
+  it('translates an existing notice without reopening storage or changing the session', async () => {
+    setup();
+    const runner = mount();
+    await runner.settle();
+    await unlock(runner, 'A');
+    const session = runner.value.session;
+    runner.value.notify('پیام فارسی', 'English notice', 'warn');
+    runner.render();
+    expect(runner.value.notice?.text).toBe('English notice');
+    bridge.language = 'fa';
+    runner.render();
+    expect(runner.value.notice?.text).toBe('پیام فارسی');
+    expect(runner.value.session).toBe(session);
+    expect(bridge.open).toHaveBeenCalledOnce();
+    expect(workers.every((worker) => worker.terminate.mock.calls.length === 0)).toBe(true);
+    runner.value.report(
+      Object.assign(new Error('private data must not appear'), { code: 'REVISION_CONFLICT' }),
+    );
+    runner.render();
+    expect(runner.value.notice?.text).toContain('تب دیگری');
+    bridge.language = 'en';
+    runner.render();
+    expect(runner.value.notice?.text).toContain('another tab');
+    expect(runner.value.notice?.text).not.toContain('private data');
+  });
+
+  it('translates a late storage lifecycle callback using the current language', async () => {
+    const fixture = setup();
+    const runner = mount();
+    await runner.settle();
+    bridge.language = 'fa';
+    runner.render();
+    fixture.emit({ type: 'closed' });
+    runner.render();
+    expect(runner.value.notice?.code).toBe('DATABASE_CLOSED');
+    expect(runner.value.notice?.text).toContain('ارتباط نسخه فعلی');
+    bridge.language = 'en';
+    runner.render();
+    expect(runner.value.notice?.text).toContain('storage connection closed');
+    expect(bridge.open).toHaveBeenCalledOnce();
+  });
+
   it('refreshes one changed game without decoding all other games and collections', async () => {
     const fixture = setup(),
       runner = mount();

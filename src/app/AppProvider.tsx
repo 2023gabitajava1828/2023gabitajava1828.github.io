@@ -46,6 +46,9 @@ export interface Preset {
   playerCount: number;
 }
 type Notice = AppNotice;
+function translatedNotice(tone: Notice['tone'], fa: string, en: string, code?: string): Notice {
+  return { tone, text: fa, translations: [fa, en], ...(code ? { code } : {}) };
+}
 interface DataContext {
   store: LocalStore | null;
   session: WorkspaceSession | null;
@@ -103,7 +106,7 @@ function replaceRecord<T extends { id: string; revision: number }>(
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const { t, prefs } = usePrefs();
+  const { prefs } = usePrefs();
   const [engine] = useState(() => new EngineClient());
   const [refreshQueue] = useState(() => new SessionRefreshQueue());
   const [store, setStore] = useState<LocalStore | null>(null),
@@ -115,7 +118,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [scenarios, setScenarios] = useState<StoredDocument<ScenarioDefinition>[]>([]);
   const [loading, setLoading] = useState(true),
     [pending, setPending] = useState(0),
-    [notice, setNotice] = useState<Notice | null>(null);
+    [noticeValue, setNotice] = useState<Notice | null>(null);
+  const notice = noticeValue && {
+    ...noticeValue,
+    text: noticeValue.translations
+      ? noticeValue.translations[prefs.language === 'fa' ? 0 : 1]
+      : noticeValue.issueCodes
+        ? noticeValue.issueCodes.map((code) => engineMessage(code, prefs.language)).join(' · ')
+        : noticeValue.text,
+  };
   const storeRef = useRef<LocalStore | null>(null),
     sessionRef = useRef<WorkspaceSession | null>(null),
     authenticationEpoch = useRef(0),
@@ -192,9 +203,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         'عملیات کامل نشد. آخرین داده ذخیره‌شده حفظ شده است.',
         'The operation did not complete. The last saved data has been preserved.',
       ];
-      setNotice({ tone: 'danger', text: t(fa, en), code });
+      setNotice(translatedNotice('danger', fa, en, code));
     },
-    [t, clearSession],
+    [clearSession],
   );
   const refreshWorkspaces = useCallback(async () => {
     const db = storeRef.current;
@@ -309,13 +320,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
           throw new Error('HISTORY_SNAPSHOT_MISMATCH');
       },
       onBlocked: () =>
-        setNotice({
-          tone: 'warn',
-          text: t(
+        setNotice(
+          translatedNotice(
+            'warn',
             'یک تب قدیمی مانع باز شدن داده‌ها شده است. آن تب را ببندید.',
             'An older tab is blocking storage. Close that tab.',
           ),
-        }),
+        ),
     })
       .then(async (db) => {
         if (disposed) {
@@ -341,14 +352,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
             clearSession();
             storeRef.current = null;
             setStore(null);
-            setNotice({
-              tone: 'warn',
-              code: 'DATABASE_CLOSED',
-              text: t(
+            setNotice(
+              translatedNotice(
+                'warn',
                 'ارتباط نسخه فعلی با داده محلی بسته شد. برای ادامه صفحه را دوباره بارگذاری کن.',
                 'The current storage connection closed. Reload the page to continue.',
+                'DATABASE_CLOSED',
               ),
-            });
+            );
           } else if (
             change.type === 'document-changed' &&
             sessionRef.current?.workspaceId === change.workspaceId &&
@@ -444,14 +455,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       await store.lock(s);
     } catch (error) {
-      setNotice({
-        tone: 'danger',
-        code: plainError(error),
-        text: t(
+      setNotice(
+        translatedNotice(
+          'danger',
           'داده در این تب پنهان شد، اما ثبت قفل در تب‌های دیگر کامل نشد. تب‌های دیگر این فضا را ببند.',
           'Data is hidden in this tab, but locking the other tabs could not be confirmed. Close the other tabs of this workspace.',
+          plainError(error),
         ),
-      });
+      );
     }
   };
   const compute = async <K extends EngineOperation>(
@@ -467,19 +478,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const showEngineFailure = (result: Exclude<EngineResult, { status: 'accepted' }>) =>
     setNotice({
       tone: 'warn',
-      text: result.issues.map((issue) => engineMessage(issue.code, prefs.language)).join(' · '),
+      text: '',
+      issueCodes: result.issues.map((issue) => issue.code),
       code: result.issues.map((issue) => issue.code).join(', '),
     });
   const showWarnings = (result: Extract<EngineResult, { status: 'accepted' }>) => {
     if (result.warnings.some((issue) => issue.code === 'HISTORY_TRIMMED'))
-      setNotice({
-        tone: 'warn',
-        text: t(
+      setNotice(
+        translatedNotice(
+          'warn',
           'برای کنترل حجم داده، قدیمی‌ترین نقاط Undo کنار گذاشته شدند. تاریخچه رویدادها و بازپخش کامل حفظ شده است.',
           'To bound memory use, the oldest Undo checkpoints were removed. The complete event history and replay are retained.',
+          'HISTORY_TRIMMED',
         ),
-        code: 'HISTORY_TRIMMED',
-      });
+      );
   };
   const create: DataContext['create'] = async (input) => {
     if (!store || !session || sessionRef.current !== session) return null;
@@ -611,7 +623,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           saving: pending > 0,
           notice,
           clearNotice: () => setNotice(null),
-          notify: (fa, en, tone = 'good') => setNotice({ tone, text: t(fa, en) }),
+          notify: (fa, en, tone = 'good') => setNotice(translatedNotice(tone, fa, en)),
           report: (error) => report(error, session),
           compute,
           refresh,

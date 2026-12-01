@@ -4,6 +4,8 @@ export interface AppNotice {
   tone: 'good' | 'warn' | 'danger';
   text: string;
   code?: string;
+  translations?: readonly [string, string];
+  issueCodes?: readonly string[];
 }
 
 // A dialog is in the browser's top layer: the page's alert is inert behind it.

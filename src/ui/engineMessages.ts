@@ -213,6 +213,21 @@ const messages: Record<string, [string, string]> = {
   ACTION_PASSED: ['بازیکن از این توانایی صرف‌نظر کرد.', 'The player passed on this ability.'],
   NO_EFFECT_TARGETS: ['برای این اثر هدفی تعیین نشده بود.', 'This effect had no selected targets.'],
   NO_STATE_CHANGE: ['وضعیت تغییری نکرد.', 'No state changed.'],
+  PROTECTION_APPLIED: [
+    'حفاظت تا پایان این مرحله برقرار شد.',
+    'Protection was applied for the rest of this phase.',
+  ],
+  EFFECT_PROTECTED: ['حفاظت مانع این اثر شد.', 'Protection prevented this effect.'],
+  BLOCK_APPLIED: [
+    'بلاک توانایی تا پایان این مرحله برقرار شد.',
+    'An ability block was applied for the rest of this phase.',
+  ],
+  BLOCK_NOOP: ['این دامنه توانایی از قبل بلاک بود.', 'This ability scope was already blocked.'],
+  INTENT_BLOCKED: ['تصمیم این بازیکن به دلیل بلاک اجرا نشد.', 'An ability block prevented this intent.'],
+  MECHANIC_CAPABILITY_REQUIRED: [
+    'تعریف نسخه، پشتیبانی لازم برای این اثر را اعلام نکرده است.',
+    'This version does not declare the capability required for this effect.',
+  ],
 };
 
 export function engineMessage(code: string, language: Language): string {

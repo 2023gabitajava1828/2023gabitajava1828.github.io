@@ -109,6 +109,20 @@ export type EffectDefinition =
       readonly kind: 'observe';
       readonly observation: 'team' | 'role' | 'status';
       readonly target: 'selected';
+    }
+  | {
+      readonly kind: 'protect';
+      readonly target: 'selected' | 'actor';
+      readonly against: readonly ('eliminate' | 'revive' | 'change-team' | 'observe')[];
+      readonly limit: 'one-effect' | 'all-effects';
+      readonly duration: 'phase';
+      readonly stacking: 'queue';
+    }
+  | {
+      readonly kind: 'block';
+      readonly target: 'selected' | 'actor';
+      readonly abilityIds: readonly string[] | null;
+      readonly duration: 'phase';
     };
 
 export interface AbilityDefinition {
@@ -536,12 +550,14 @@ export interface ResolvedEffect {
   readonly explanationKey: string;
   readonly ruleRefs: readonly string[];
   readonly disclosure: Disclosure;
-  readonly effectKind: 'eliminate' | 'revive' | 'change-team' | 'observe' | 'intent';
+  readonly effectKind: 'eliminate' | 'revive' | 'change-team' | 'observe' | 'protect' | 'block' | 'intent';
   readonly effectIndex: number | null;
   readonly targetId: PlayerId | null;
   readonly beforeValue: string | null;
   readonly afterValue: string | null;
   readonly observationId: string | null;
+  /** Present only for a prevention caused by an earlier applied phase guard. */
+  readonly preventedByEffectId?: string;
 }
 
 export interface PhaseResolution {

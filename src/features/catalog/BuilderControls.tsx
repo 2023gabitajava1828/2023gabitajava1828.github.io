@@ -453,7 +453,18 @@ export function AbilityEditor({
         ? { kind: 'change-team', target: 'selected', teamId: scenario.teams[0]?.id ?? 'team' }
         : kind === 'observe'
           ? { kind: 'observe', target: 'selected', observation: 'team' }
-          : { kind: kind as 'eliminate' | 'revive', target: 'selected' };
+          : kind === 'protect'
+            ? {
+                kind: 'protect',
+                target: 'selected',
+                against: ['eliminate'],
+                limit: 'one-effect',
+                duration: 'phase',
+                stacking: 'queue',
+              }
+            : kind === 'block'
+              ? { kind: 'block', target: 'selected', abilityIds: null, duration: 'phase' }
+              : { kind: kind as 'eliminate' | 'revive', target: 'selected' };
   const effectChange = (i: number, e: EffectDefinition) =>
     patch({ effects: value.effects.map((old, k) => (k === i ? e : old)) });
   return (
@@ -601,8 +612,8 @@ export function AbilityEditor({
       <h4>{t('اثرها و ترتیب اجرای آن‌ها', 'Effects and their execution order')}</h4>
       <p>
         {t(
-          'حذف، احیا، تغییر تیم و مشاهده در مرحله ترتیبیِ سازگار قابل محاسبه‌اند. دستور دستی، اجرای هم‌زمان یا قواعد مجهول به داوری نیاز دارند؛ این توانایی موتور، اعتبار منبع یا آزمون سناریو نیست.',
-          'Elimination, revival, team changes and observations can be calculated in compatible sequential phases. Manual instructions, simultaneous resolution or unresolved rules require a ruling. Engine support does not establish source authority or scenario testing.',
+          'اثرها طبق ترتیب اجرای همین نسخه حل می‌شوند. حفاظت و بلاک از جای خود در ترتیب تا پایان همین مرحله اعمال می‌شوند. اجرای هم‌زمان و قواعد مجهول به داوری نیاز دارند.',
+          'Effects follow this version’s execution order. Protection and blocking apply from their position in that order until this phase ends. Simultaneous resolution and unresolved rules need a ruling.',
         )}
       </p>
       {value.effects.map((effect, i) => (
@@ -614,6 +625,8 @@ export function AbilityEditor({
               <option value="revive">{t('احیا', 'Revive')}</option>
               <option value="change-team">{t('تغییر تیم', 'Change team')}</option>
               <option value="observe">{t('مشاهده خصوصی', 'Private observation')}</option>
+              <option value="protect">{t('حفاظت', 'Protection')}</option>
+              <option value="block">{t('بلاک توانایی', 'Ability block')}</option>
             </select>
           </Field>
           {effect.kind === 'manual' ? (
@@ -665,6 +678,81 @@ export function AbilityEditor({
                     <option value="status">{t('وضعیت', 'Status')}</option>
                   </select>
                 </Field>
+              )}
+              {effect.kind === 'protect' && (
+                <>
+                  <Choices
+                    label={t('جلوگیری از این اثرها', 'Prevent these effects')}
+                    options={[
+                      { id: 'eliminate', label: t('حذف', 'Elimination') },
+                      { id: 'revive', label: t('احیا', 'Revival') },
+                      { id: 'change-team', label: t('تغییر تیم', 'Team change') },
+                      { id: 'observe', label: t('مشاهده', 'Observation') },
+                    ]}
+                    value={effect.against}
+                    onChange={(against) =>
+                      effectChange(i, { ...effect, against: against as typeof effect.against })
+                    }
+                  />
+                  <Field label={t('ظرفیت حفاظت در این مرحله', 'Protection capacity in this phase')}>
+                    <select
+                      value={effect.limit}
+                      onChange={(e) =>
+                        effectChange(i, { ...effect, limit: e.target.value as typeof effect.limit })
+                      }
+                    >
+                      <option value="one-effect">
+                        {t('یک اثر روی یک بازیکن', 'One effect on one player')}
+                      </option>
+                      <option value="all-effects">
+                        {t('همه اثرهای انتخاب‌شده', 'All selected effects')}
+                      </option>
+                    </select>
+                  </Field>
+                  <p className="help-text">
+                    {t(
+                      'حفاظت‌های هم‌پوشان به ترتیب ایجاد مصرف می‌شوند. حفاظت بعد از مرگ سازنده تا پایان مرحله باقی می‌ماند.',
+                      'Overlapping protections are used in creation order. They remain until the phase ends even if their creator dies.',
+                    )}
+                  </p>
+                </>
+              )}
+              {effect.kind === 'block' && (
+                <>
+                  <Field label={t('دامنه بلاک', 'Block scope')}>
+                    <select
+                      value={effect.abilityIds === null ? 'all' : 'selected'}
+                      onChange={(e) =>
+                        effectChange(i, {
+                          ...effect,
+                          abilityIds: e.target.value === 'all' ? null : [value.id],
+                        })
+                      }
+                    >
+                      <option value="all">{t('تمام توانایی‌های هدف', 'All target abilities')}</option>
+                      <option value="selected">{t('توانایی‌های مشخص', 'Selected abilities')}</option>
+                    </select>
+                  </Field>
+                  {effect.abilityIds !== null && (
+                    <Choices
+                      label={t('توانایی‌های مسدودشده', 'Blocked abilities')}
+                      options={scenario.roles.flatMap((role) =>
+                        role.abilities.map((ability) => ({
+                          id: ability.id,
+                          label: `${label(role.name)}: ${label(ability.name)}`,
+                        })),
+                      )}
+                      value={effect.abilityIds}
+                      onChange={(abilityIds) => effectChange(i, { ...effect, abilityIds })}
+                    />
+                  )}
+                  <p className="help-text">
+                    {t(
+                      'بلاک فقط تصمیم‌های بعدی در همین ترتیب را متوقف می‌کند. مصرف هنگام ثبت پس داده نمی‌شود؛ مصرف هنگام تلاش یا موفقیت برای تصمیم مسدودشده انجام نمی‌شود.',
+                      'A block stops later intents in this order. Submission usage stays spent; a blocked intent spends no attempt or success usage.',
+                    )}
+                  </p>
+                </>
               )}
             </div>
           )}

@@ -3,6 +3,7 @@ import { validateTarget } from './targets';
 import { extractPosition, findAbility, SUPPORTED_CAPABILITIES, validateGameState } from './validation';
 import type {
   ActionIntent,
+  EffectDefinition,
   EngineIssue,
   GamePosition,
   GameState,
@@ -88,6 +89,15 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
     errors.push(issue('MANUAL_EFFECT_UNSUPPORTED'));
   if (phaseAbilities.some((ability) => ability.consumeOn === 'manual'))
     errors.push(issue('MANUAL_CONSUMPTION_REQUIRED'));
+  for (const [kind, capability] of [
+    ['protect', 'phase-protection.v1'],
+    ['block', 'phase-block.v1'],
+  ] as const)
+    if (
+      phaseAbilities.some((ability) => ability.effects.some((effect) => effect.kind === kind)) &&
+      !state.scenario.requiredCapabilities.includes(capability)
+    )
+      errors.push({ ...issue('MECHANIC_CAPABILITY_REQUIRED'), params: { capability } });
   const grouped = new Map<string, ActionIntent[]>();
   for (const intent of state.intents) {
     if (!abilityMap.has(intent.abilityId)) errors.push(issue('ABILITY_PHASE'));
@@ -129,6 +139,10 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
   const observationIds: string[] = [];
   const effects: ResolvedEffect[] = [];
   const warnings: EngineIssue[] = [];
+  const abilityIds = state.scenario.roles.flatMap((role) => role.abilities.map((ability) => ability.id));
+  const blocks = new Map<string, Map<string, string>>();
+  type Shield = { id: string; definition: Extract<EffectDefinition, { kind: 'protect' }>; spent: boolean };
+  const protections = new Map<string, Shield[]>();
   let budget = LIMITS.evaluationSteps;
   const charge = (amount = 1): void => {
     budget -= amount;
@@ -164,6 +178,15 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
       ) {
         append(intentEffect(state, intent, effects.length, 'blocked', 'engine.actor_cannot_act'));
         warnings.push(issue('ACTOR_CANNOT_ACT', undefined, 'warning'));
+        continue;
+      }
+      const blocker = blocks.get(actor.id)?.get(abilityId);
+      if (blocker) {
+        append({
+          ...intentEffect(state, intent, effects.length, 'blocked', 'engine.intent_blocked'),
+          preventedByEffectId: blocker,
+        });
+        warnings.push(issue('INTENT_BLOCKED', undefined, 'warning'));
         continue;
       }
       const key = `${actor.id}/${abilityId}`;
@@ -227,6 +250,72 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
             afterValue: null,
             observationId: null,
           };
+          if (definition.kind === 'protect') {
+            const queue = protections.get(targetId) ?? [];
+            queue.push({ id: record.id, definition, spent: false });
+            protections.set(targetId, queue);
+            append({
+              ...record,
+              status: 'applied',
+              effectiveTargets: [targetId],
+              explanationKey: 'engine.protection_applied',
+            });
+            succeeded = true;
+            continue;
+          }
+          if (definition.kind === 'block') {
+            const scope = definition.abilityIds ?? abilityIds;
+            charge(scope.length);
+            const coverage = blocks.get(targetId) ?? new Map<string, string>();
+            let applies = false;
+            for (const id of scope)
+              if (!coverage.has(id)) {
+                coverage.set(id, record.id);
+                applies = true;
+              }
+            blocks.set(targetId, coverage);
+            append({
+              ...record,
+              status: applies ? 'applied' : 'no-op',
+              effectiveTargets: applies ? [targetId] : [],
+              explanationKey: applies ? 'engine.block_applied' : 'engine.block_noop',
+            });
+            succeeded ||= applies;
+            continue;
+          }
+          const applicable =
+            definition.kind === 'observe' ||
+            (definition.kind === 'eliminate' && target.status === 'alive') ||
+            (definition.kind === 'revive' && target.status === 'eliminated') ||
+            (definition.kind === 'change-team' && target.teamId !== definition.teamId);
+          let shield: Shield | undefined;
+          if (applicable)
+            for (const candidate of protections.get(targetId) ?? []) {
+              charge();
+              if (!candidate.spent && candidate.definition.against.includes(definition.kind)) {
+                shield = candidate;
+                break;
+              }
+            }
+          if (shield) {
+            if (shield.definition.limit === 'one-effect') shield.spent = true;
+            const unchanged =
+              definition.kind === 'observe'
+                ? null
+                : definition.kind === 'change-team'
+                  ? target.teamId
+                  : target.status;
+            append({
+              ...record,
+              status: 'blocked',
+              beforeValue: unchanged,
+              afterValue: unchanged,
+              preventedByEffectId: shield.id,
+              explanationKey: 'engine.effect_protected',
+            });
+            warnings.push(issue('EFFECT_PROTECTED', undefined, 'warning'));
+            continue;
+          }
           if (definition.kind === 'eliminate') {
             const applies = target.status === 'alive';
             if (applies) players.set(targetId, { ...target, status: 'eliminated' });

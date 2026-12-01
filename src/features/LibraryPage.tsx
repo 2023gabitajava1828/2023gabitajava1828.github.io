@@ -160,6 +160,8 @@ function PersonalRole({ role, scenario }: { role: RoleDefinition; scenario: Scen
                     revive: t('احیا', 'Revive'),
                     'change-team': t('تغییر تیم', 'Change team'),
                     observe: t('استعلام', 'Investigation'),
+                    protect: t('حفاظت', 'Protection'),
+                    block: t('بلاک توانایی', 'Ability block'),
                   })[e.kind],
               )
               .join('، ')}

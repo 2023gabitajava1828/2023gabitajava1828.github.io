@@ -555,6 +555,95 @@
             "observation",
             "target"
           ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "protect"
+            },
+            "target": {
+              "enum": [
+                "selected",
+                "actor"
+              ]
+            },
+            "against": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "eliminate",
+                  "revive",
+                  "change-team",
+                  "observe"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 4,
+              "uniqueItems": true
+            },
+            "limit": {
+              "enum": [
+                "one-effect",
+                "all-effects"
+              ]
+            },
+            "duration": {
+              "const": "phase"
+            },
+            "stacking": {
+              "const": "queue"
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "against",
+            "limit",
+            "duration",
+            "stacking"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "block"
+            },
+            "target": {
+              "enum": [
+                "selected",
+                "actor"
+              ]
+            },
+            "abilityIds": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "minItems": 1,
+                  "maxItems": 1000,
+                  "uniqueItems": true
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "duration": {
+              "const": "phase"
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "abilityIds",
+            "duration"
+          ]
         }
       ]
     },
@@ -3304,7 +3393,9 @@
             "revive",
             "change-team",
             "observe",
-            "intent"
+            "intent",
+            "protect",
+            "block"
           ]
         },
         "effectIndex": {
@@ -3360,6 +3451,9 @@
               "type": "null"
             }
           ]
+        },
+        "preventedByEffectId": {
+          "$ref": "#/$defs/id"
         }
       },
       "required": [

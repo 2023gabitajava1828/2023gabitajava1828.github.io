@@ -185,8 +185,17 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
     persisted.update({ ...draft, ...value });
     setDirty(true);
   };
-  const rolePatch = (id: string, value: Partial<RoleDefinition>) =>
-    patch({ roles: draft.roles.map((r) => (r.id === id ? { ...r, ...value } : r)) });
+  const rolePatch = (id: string, value: Partial<RoleDefinition>) => {
+    const roles = draft.roles.map((r) => (r.id === id ? { ...r, ...value } : r));
+    const effects = roles.flatMap((role) => role.abilities.flatMap((ability) => ability.effects));
+    const declared = value.abilities
+      ? [
+          ...(effects.some((effect) => effect.kind === 'protect') ? ['phase-protection.v1'] : []),
+          ...(effects.some((effect) => effect.kind === 'block') ? ['phase-block.v1'] : []),
+        ]
+      : [];
+    patch({ roles, requiredCapabilities: [...new Set([...draft.requiredCapabilities, ...declared])] });
+  };
   const phasePatch = (id: string, value: Partial<PhaseDefinition>) =>
     patch({ phases: draft.phases.map((p) => (p.id === id ? { ...p, ...value } : p)) });
   const result = useMemo(() => validateScenario(draft), [draft]);

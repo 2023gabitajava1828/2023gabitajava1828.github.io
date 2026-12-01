@@ -43,3 +43,11 @@ On Node 24.23.0, 23 catalog review tests passed, including independent numbering
 Workspace entry and storage settings now offer read-only recovery details: current origin/base path, unchanged database name and the storage version configured by this build. Query parameters and hash-route content are excluded. The helper reproduces the original `new URL('.', href).pathname` database naming, including encoded subdirectories. It does not move, delete or reset data.
 
 The 38 relevant location/provider/migration/repository tests and TypeScript passed on Node 24.23.0. Root routes, subdirectories, encoded paths and distinct localhost ports have explicit compatibility expectations. These checks do not establish the cause of the historical `DATABASE_CLOSED` observation or prove that the user's old workspace was deleted. That incident remains open pending its original URL/profile/device evidence or a matching reproduction.
+
+## Phase protection and blocking
+
+The engine and Builder now support explicit `phase-protection.v1` and `phase-block.v1`. Protection declares effect kinds, one-effect/all-effects capacity, phase duration and queued stacking. Blocking declares all or named abilities. Both apply only to later steps in the declared sequential order; resource spending and source death have explicit contract semantics. The Builder writes the required capability when the user edits these effects. No named scenario was promoted to automatic support.
+
+Independent review found two invalid-snapshot acceptances: relabelling a blocked act as a pass, and moving a later shield ahead of an earlier attack. Both were fixed and retained as regressions. Canonical intent/effect/recipient ordering and guard proof links are now checked. The independent retest passed 97 existing/probe tests. The integration run on Node 24.23.0 passed 199 tests in 14 files, including domain, Builder, legacy fixture, repository and domain-storage cases; TypeScript passed. Validators were regenerated explicitly.
+
+Redirects, deferred effects, transfers, simultaneous resolution, shared-ability actor ordering and source-pinned scenario acceptance remain open. This feature is a declared custom-engine operation, not a claim that every Mafia protection or blocking variant behaves this way.

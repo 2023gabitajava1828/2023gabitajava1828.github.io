@@ -12,12 +12,14 @@ import type {
   AbilityDefinition,
   CommandEnvelope,
   CreateGameInput,
+  EffectDefinition,
   EngineIssue,
   GameEvent,
   GameOutcome,
   GamePosition,
   GameState,
   Predicate,
+  PhaseResolution,
   ScenarioDefinition,
   ScenarioValidationResult,
   SetupInput,
@@ -41,6 +43,8 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'observe.v1',
   'explicit-pass.v1',
   'phase-resolved.v1',
+  'phase-protection.v1',
+  'phase-block.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -222,8 +226,11 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
         (ability.targets.self === 'only' && ability.targets.max > 1)
       )
         issues.push(issue('TARGET_RANGE', abilityPath));
-      for (const effect of ability.effects)
+      for (const effect of ability.effects) {
         if (effect.kind === 'change-team') reference(effect.teamId, teams, abilityPath, issues);
+        if (effect.kind === 'block' && effect.abilityIds)
+          for (const id of effect.abilityIds) reference(id, abilityIds, abilityPath, issues);
+      }
     }
   }
   for (const [index, phase] of scenario.phases.entries()) {
@@ -291,12 +298,28 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     (ability) =>
       ability.consumeOn !== 'manual' && ability.effects.every((effect) => effect.kind !== 'manual'),
   );
+  const missingGuardCapabilities = (
+    [
+      ['protect', 'phase-protection.v1'],
+      ['block', 'phase-block.v1'],
+    ] as const
+  ).filter(
+    ([kind, capability]) =>
+      abilities.some((ability) => ability.effects.some((effect) => effect.kind === kind)) &&
+      !scenario.requiredCapabilities.includes(capability),
+  );
+  for (const [, capability] of missingGuardCapabilities)
+    issues.push({
+      ...issue('MECHANIC_CAPABILITY_REQUIRED', ['requiredCapabilities'], 'warning'),
+      params: { capability },
+    });
   const executable =
     scenario.execution !== 'manual' &&
     unsupported.length === 0 &&
     scenario.provenance.unresolved.length === 0 &&
     completeSequentialOrder &&
-    supportedEffects;
+    supportedEffects &&
+    missingGuardCapabilities.length === 0;
   if (
     scenario.execution !== 'manual' &&
     !executable &&
@@ -393,6 +416,180 @@ export function validateOutcome(
   if (outcome.kind !== 'winners' && outcome.winnerTeamIds.length + outcome.winnerPlayerIds.length > 0)
     issues.push(issue('NONWINNER_OUTCOME', ['outcome']));
   return done(issues);
+}
+
+function guardTraceIssues(
+  result: PhaseResolution,
+  position: GamePosition,
+  scenario: ScenarioDefinition,
+): EngineIssue[] {
+  const issues: EngineIssue[] = [];
+  const abilities = new Map(
+    scenario.roles.flatMap((role) => role.abilities).map((ability) => [ability.id, ability]),
+  );
+  const intents = new Map(position.intents.map((intent) => [intent.id, intent]));
+  const intentsByAbility = new Map<string, GamePosition['intents'][number][]>();
+  for (const intent of position.intents) {
+    const group = intentsByAbility.get(intent.abilityId) ?? [];
+    group.push(intent);
+    intentsByAbility.set(intent.abilityId, group);
+  }
+  const blocks = new Map<string, Map<string, string>>();
+  type Shield = { id: string; definition: Extract<EffectDefinition, { kind: 'protect' }>; spent: boolean };
+  const protections = new Map<string, Shield[]>();
+  const startedIntents = new Set<string>();
+  const fail = (code: string) => issues.push(issue(code, ['phaseResolution', 'effects']));
+  const actualOrder: string[] = [];
+  const recordsByIntent = new Map<string, PhaseResolution['effects'][number][]>();
+  for (const effect of result.effects) {
+    if (actualOrder.at(-1) !== effect.intentId) actualOrder.push(effect.intentId);
+    const records = recordsByIntent.get(effect.intentId) ?? [];
+    records.push(effect);
+    recordsByIntent.set(effect.intentId, records);
+  }
+  const phase = scenario.phases.find((entry) => entry.id === position.phase?.phaseId);
+  const expectedOrder: string[] = [];
+  for (const abilityId of phase?.effectOrder ?? []) {
+    const group = intentsByAbility.get(abilityId) ?? [];
+    const passes = group
+      .filter((intent) => intent.decision === 'pass')
+      .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    const actions = group.filter((intent) => intent.decision !== 'pass');
+    if (actions.length > 1) fail('RESOLUTION_EFFECT_ORDER');
+    expectedOrder.push(...passes.map((intent) => intent.id), ...actions.map((intent) => intent.id));
+  }
+  if (expectedOrder.length !== position.intents.length || !sameJson(actualOrder, expectedOrder))
+    fail('RESOLUTION_EFFECT_ORDER');
+  let expectedEffectCount = 0;
+  for (const intent of position.intents) {
+    const records = recordsByIntent.get(intent.id) ?? [];
+    const ability = abilities.get(intent.abilityId);
+    if (intent.decision === 'pass') {
+      if (
+        records.length !== 1 ||
+        records[0]!.effectKind !== 'intent' ||
+        records[0]!.status !== 'no-op' ||
+        records[0]!.explanationKey !== 'engine.explicit_pass'
+      )
+        fail('RESOLUTION_PASS_DECISION');
+    } else if (records[0]?.effectKind === 'intent') {
+      if (records.length !== 1 || records[0]!.explanationKey === 'engine.explicit_pass')
+        fail('RESOLUTION_PASS_DECISION');
+      if (
+        records[0]!.status === 'no-op' &&
+        (records[0]!.explanationKey !== 'engine.no_effect_targets' ||
+          ability?.effects.some(
+            (definition) =>
+              definition.kind !== 'manual' &&
+              (definition.target === 'actor' || intent.declaredTargets.length > 0),
+          ))
+      )
+        fail('RESOLUTION_INTENT_SHAPE');
+    } else {
+      const expected: [number, string][] = [];
+      for (const [effectIndex, definition] of ability?.effects.entries() ?? []) {
+        if (definition.kind === 'manual') continue;
+        for (const targetId of definition.target === 'actor'
+          ? [intent.actorPlayerId]
+          : intent.declaredTargets) {
+          expectedEffectCount += 1;
+          if (expectedEffectCount > LIMITS.resolvedEffects) {
+            fail('RESOLUTION_EFFECT_ORDER');
+            return issues;
+          }
+          expected.push([effectIndex, targetId]);
+        }
+      }
+      if (
+        !sameJson(
+          records.map((effect) => [effect.effectIndex, effect.targetId]),
+          expected,
+        )
+      )
+        fail('RESOLUTION_EFFECT_ORDER');
+    }
+  }
+  let steps = 0;
+  for (const effect of result.effects) {
+    steps += 1;
+    const intent = intents.get(effect.intentId);
+    const ability = intent ? abilities.get(intent.abilityId) : undefined;
+    const definition = effect.effectIndex === null ? undefined : ability?.effects[effect.effectIndex];
+    const blocker = intent ? blocks.get(intent.actorPlayerId)?.get(intent.abilityId) : undefined;
+    if (effect.preventedByEffectId !== undefined && effect.status !== 'blocked')
+      fail('RESOLUTION_GUARD_PROOF');
+    if (effect.effectKind === 'intent') {
+      if (
+        blocker &&
+        intent?.decision !== 'pass' &&
+        effect.explanationKey !== 'engine.actor_cannot_act' &&
+        effect.explanationKey !== 'engine.intent_blocked'
+      )
+        fail('RESOLUTION_GUARD_BYPASS');
+      if (effect.preventedByEffectId !== undefined || effect.explanationKey === 'engine.intent_blocked') {
+        if (
+          effect.status !== 'blocked' ||
+          !blocker ||
+          effect.preventedByEffectId !== blocker ||
+          effect.explanationKey !== 'engine.intent_blocked'
+        )
+          fail('RESOLUTION_GUARD_PROOF');
+      }
+      continue;
+    }
+    if (blocker && !startedIntents.has(effect.intentId)) fail('RESOLUTION_GUARD_BYPASS');
+    startedIntents.add(effect.intentId);
+    if (!definition || definition.kind !== effect.effectKind || effect.targetId === null) continue;
+    if (definition.kind === 'protect') {
+      if (!scenario.requiredCapabilities.includes('phase-protection.v1')) fail('RESOLUTION_CAPABILITY');
+      if (effect.status === 'applied') {
+        const queue = protections.get(effect.targetId) ?? [];
+        queue.push({ id: effect.id, definition, spent: false });
+        protections.set(effect.targetId, queue);
+      }
+      continue;
+    }
+    if (definition.kind === 'block') {
+      if (!scenario.requiredCapabilities.includes('phase-block.v1')) fail('RESOLUTION_CAPABILITY');
+      const coverage = blocks.get(effect.targetId) ?? new Map<string, string>();
+      const scope = definition.abilityIds ?? [...abilities.keys()];
+      steps += scope.length;
+      if (steps > LIMITS.evaluationSteps) {
+        fail('RESOLUTION_GUARD_BUDGET');
+        return issues;
+      }
+      const uncovered = scope.filter((id) => !coverage.has(id));
+      if ((effect.status === 'applied') !== uncovered.length > 0) fail('RESOLUTION_GUARD_SCOPE');
+      if (effect.status === 'applied') {
+        for (const id of uncovered) coverage.set(id, effect.id);
+        blocks.set(effect.targetId, coverage);
+      }
+      continue;
+    }
+    let shield: Shield | undefined;
+    for (const candidate of protections.get(effect.targetId) ?? []) {
+      steps += 1;
+      if (steps > LIMITS.evaluationSteps) {
+        fail('RESOLUTION_GUARD_BUDGET');
+        return issues;
+      }
+      if (!candidate.spent && candidate.definition.against.includes(definition.kind)) {
+        shield = candidate;
+        break;
+      }
+    }
+    if (effect.status === 'blocked') {
+      if (
+        !shield ||
+        effect.preventedByEffectId !== shield.id ||
+        effect.explanationKey !== 'engine.effect_protected'
+      )
+        fail('RESOLUTION_GUARD_PROOF');
+      if (shield?.definition.limit === 'one-effect') shield.spent = true;
+    } else if (effect.preventedByEffectId !== undefined) fail('RESOLUTION_GUARD_PROOF');
+    else if (effect.status === 'applied' && shield) fail('RESOLUTION_GUARD_BYPASS');
+  }
+  return issues;
 }
 
 function positionIssues(
@@ -619,6 +816,7 @@ function positionIssues(
     issues.push(issue('CORRECTION_RULING_REQUIRED', ['phase']));
   if (position.phaseResolution) {
     const result = position.phaseResolution;
+    issues.push(...guardTraceIssues(result, position, scenario));
     if (
       !position.phase?.resolved ||
       result.phaseInstanceId !== position.phase.id ||
@@ -632,6 +830,19 @@ function positionIssues(
       scenario.requiredCapabilities.some((capability) => !SUPPORTED_CAPABILITIES.includes(capability))
     )
       issues.push(issue('RESOLUTION_CAPABILITY', ['phaseResolution']));
+    for (const [kind, capability] of [
+      ['protect', 'phase-protection.v1'],
+      ['block', 'phase-block.v1'],
+    ] as const)
+      if (
+        !scenario.requiredCapabilities.includes(capability) &&
+        [...abilities.values()].some(
+          (ability) =>
+            ability.phaseIds.includes(position.phase?.phaseId ?? '') &&
+            ability.effects.some((effect) => effect.kind === kind),
+        )
+      )
+        issues.push(issue('RESOLUTION_CAPABILITY', ['phaseResolution']));
     checkUnique(
       result.effects.map((effect) => effect.id),
       ['phaseResolution', 'effects'],
@@ -682,7 +893,7 @@ function positionIssues(
               : intent.declaredTargets.includes(effect.targetId ?? '');
           if (!targetMatches) issues.push(issue('RESOLUTION_EFFECT_TARGET', ['phaseResolution', 'effects']));
         }
-        if (effect.status !== 'applied' && effect.status !== 'no-op')
+        if (effect.status !== 'applied' && effect.status !== 'no-op' && effect.status !== 'blocked')
           issues.push(issue('RESOLUTION_EFFECT_STATUS', ['phaseResolution', 'effects']));
         if (effect.status === 'applied' && !sameJson(effect.effectiveTargets, [effect.targetId]))
           issues.push(issue('RESOLUTION_EFFECT_TARGET', ['phaseResolution', 'effects']));
@@ -691,20 +902,23 @@ function positionIssues(
         if (effect.effectKind === 'eliminate' || effect.effectKind === 'revive') {
           const from = effect.effectKind === 'eliminate' ? 'alive' : 'eliminated';
           const to = effect.effectKind === 'eliminate' ? 'eliminated' : 'alive';
-          const applied = effect.beforeValue === from;
+          const applied = effect.beforeValue === from && effect.status !== 'blocked';
           if (
             !['alive', 'eliminated', 'inactive'].includes(effect.beforeValue ?? '') ||
             effect.afterValue !== (applied ? to : effect.beforeValue) ||
             (effect.status === 'applied') !== applied ||
+            (effect.status === 'blocked' && effect.beforeValue !== from) ||
             effect.observationId !== null
           )
             issues.push(issue('RESOLUTION_STATUS_TRANSITION', ['phaseResolution', 'effects']));
         }
         if (effect.effectKind === 'change-team' && definition?.kind === 'change-team') {
+          const blocked = effect.status === 'blocked';
           if (
             !teams.has(effect.beforeValue ?? '') ||
-            effect.afterValue !== definition.teamId ||
-            (effect.status === 'applied') !== (effect.beforeValue !== definition.teamId) ||
+            effect.afterValue !== (blocked ? effect.beforeValue : definition.teamId) ||
+            (effect.status === 'applied') !== (!blocked && effect.beforeValue !== definition.teamId) ||
+            (blocked && effect.beforeValue === definition.teamId) ||
             effect.observationId !== null
           )
             issues.push(issue('RESOLUTION_TEAM_TRANSITION', ['phaseResolution', 'effects']));
@@ -720,7 +934,10 @@ function positionIssues(
                 : fact?.kind === 'status'
                   ? fact.status
                   : null;
-          if (
+          if (effect.status === 'blocked') {
+            if (effect.beforeValue !== null || effect.afterValue !== null || effect.observationId !== null)
+              issues.push(issue('RESOLUTION_OBSERVATION_FACT', ['phaseResolution', 'effects']));
+          } else if (
             effect.status !== 'applied' ||
             effect.beforeValue !== null ||
             !observation ||
@@ -732,6 +949,17 @@ function positionIssues(
             definition.observation !== fact?.kind
           )
             issues.push(issue('RESOLUTION_OBSERVATION_FACT', ['phaseResolution', 'effects']));
+        }
+        if (effect.effectKind === 'protect' || effect.effectKind === 'block') {
+          if (
+            effect.beforeValue !== null ||
+            effect.afterValue !== null ||
+            effect.observationId !== null ||
+            (effect.effectKind === 'protect'
+              ? effect.status !== 'applied'
+              : !['applied', 'no-op'].includes(effect.status))
+          )
+            issues.push(issue('RESOLUTION_GUARD_SHAPE', ['phaseResolution', 'effects']));
         }
       }
       if (

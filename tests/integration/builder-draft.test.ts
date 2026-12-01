@@ -3,6 +3,8 @@ import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { HookHarness } from './hookHarness';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { validateScenario } from '../../src/domain/validation';
+import { workshopScenario } from '../../src/data/workshop-scenario';
+import { AbilityEditor, Choices } from '../../src/features/catalog/BuilderControls';
 
 const bridge = vi.hoisted(() => ({ draft: null as any }));
 vi.mock('react', async () => ({
@@ -22,7 +24,16 @@ vi.mock('../../src/app/AppProvider', () => ({
 vi.mock('../../src/app/useDraft', () => ({
   useDraft: (_key: string, initial: () => unknown) => {
     if (!bridge.draft) bridge.draft = { value: initial() };
-    return { ...bridge.draft, ready: true, pending: false, conflict: false, flush: vi.fn(async () => true) };
+    return {
+      ...bridge.draft,
+      ready: true,
+      pending: false,
+      conflict: false,
+      flush: vi.fn(async () => true),
+      update: (value: unknown) => {
+        bridge.draft.value = value;
+      },
+    };
   },
 }));
 vi.mock('../../src/ui/preferences', () => ({
@@ -58,6 +69,59 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('creates explicit bounded protection from the editor and declares its capability', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    const editor = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+    const tree = AbilityEditor(editor.props as Parameters<typeof AbilityEditor>[0]);
+    const effect = elements(tree).find((element) => element.props.label === 'Effect 1')!;
+    (effect.props.children as ReactElement<Props>).props.onChange({ target: { value: 'protect' } });
+    runner.render();
+    const definition = bridge.draft.value;
+    expect(definition.requiredCapabilities).toContain('phase-protection.v1');
+    expect(definition.roles[0].abilities[0].effects).toEqual([
+      {
+        kind: 'protect',
+        target: 'selected',
+        against: ['eliminate'],
+        limit: 'one-effect',
+        duration: 'phase',
+        stacking: 'queue',
+      },
+    ]);
+    expect(validateScenario(definition).valid).toBe(true);
+  });
+
+  it('lets a block name particular versioned abilities and keeps a valid explicit scope', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    let editor = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+    let tree = AbilityEditor(editor.props as Parameters<typeof AbilityEditor>[0]);
+    const effect = elements(tree).find((element) => element.props.label === 'Effect 1')!;
+    (effect.props.children as ReactElement<Props>).props.onChange({ target: { value: 'block' } });
+    runner.render();
+    editor = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+    tree = AbilityEditor(editor.props as Parameters<typeof AbilityEditor>[0]);
+    const scope = elements(tree).find((element) => element.props.label === 'Block scope')!;
+    (scope.props.children as ReactElement<Props>).props.onChange({ target: { value: 'selected' } });
+    runner.render();
+    editor = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+    tree = AbilityEditor(editor.props as Parameters<typeof AbilityEditor>[0]);
+    const blocked = elements(tree).find(
+      (element) => element.type === Choices && element.props.label === 'Blocked abilities',
+    )!;
+    const abilityId = bridge.draft.value.roles[1].abilities[0].id;
+    blocked.props.onChange([abilityId]);
+    expect(bridge.draft.value.requiredCapabilities).toContain('phase-block.v1');
+    expect(bridge.draft.value.roles[0].abilities[0].effects[0]).toEqual({
+      kind: 'block',
+      target: 'selected',
+      abilityIds: [abilityId],
+      duration: 'phase',
+    });
+    expect(validateScenario(bridge.draft.value).valid).toBe(true);
+  });
+
   it('starts a plain manual draft without claiming incomplete automation', () => {
     const runner = mount();
     expect(bridge.draft.value.execution).toBe('manual');

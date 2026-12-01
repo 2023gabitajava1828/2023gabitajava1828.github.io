@@ -8,6 +8,7 @@ import { Badge, Button, Confirm, Empty, Field, Modal, PageTitle } from '../ui/co
 import { Icon } from '../ui/Icons';
 import { usePrefs } from '../ui/preferences';
 import { projectScenarios } from './catalog/builtins';
+import { manualScenario } from '../data/manual-scenario';
 
 type GroupSelection = { kind: 'closed' | 'new' | 'existing'; id: string | null };
 interface GroupFormDraft {
@@ -348,7 +349,7 @@ function GroupEditor({
 export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
   const app = useApp();
   const { t, n, prefs } = usePrefs();
-  const scenarios = [...projectScenarios, ...app.scenarios.map((record) => record.value)];
+  const scenarios = [manualScenario, ...projectScenarios, ...app.scenarios.map((record) => record.value)];
   const scenarioName = (id: string, version: string) => {
     const scenario = scenarios.find((item) => item.id === id && item.version === version);
     return scenario

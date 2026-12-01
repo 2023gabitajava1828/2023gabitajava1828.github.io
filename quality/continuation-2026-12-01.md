@@ -51,3 +51,9 @@ The engine and Builder now support explicit `phase-protection.v1` and `phase-blo
 Independent review found two invalid-snapshot acceptances: relabelling a blocked act as a pass, and moving a later shield ahead of an earlier attack. Both were fixed and retained as regressions. Canonical intent/effect/recipient ordering and guard proof links are now checked. The independent retest passed 97 existing/probe tests. The integration run on Node 24.23.0 passed 199 tests in 14 files, including domain, Builder, legacy fixture, repository and domain-storage cases; TypeScript passed. Validators were regenerated explicitly.
 
 Redirects, deferred effects, transfers, simultaneous resolution, shared-ability actor ordering and source-pinned scenario acceptance remain open. This feature is a declared custom-engine operation, not a claim that every Mafia protection or blocking variant behaves this way.
+
+## Browser favorite conflict recovery
+
+Real Chromium tabs on `http://127.0.0.1:5173/` used a newly created synthetic collection. A favorite created in Setup appeared in Groups and opened its exact saved selection. Switching language translated the still-visible success notice without losing the collection. A second tab saved a newer favorite while the first retained its edited name and disabled the stale update button.
+
+The first recovery attempt exposed an actual bug: selecting the stored favorite did not refresh the draft's own CAS revision. The fix explicitly reloads that revision before applying the chosen stored favorite and offers a separate stored-draft recovery action. Repeating the two-tab sequence retained the first edit, blocked the stale save, and then restored an editable form after explicit replacement. A browser refresh retained the recovered name and allowed game creation. The 20 setup/draft tests passed; the later complete local run passed 571 tests in 50 files. Base manual-scenario names also render correctly in Groups.

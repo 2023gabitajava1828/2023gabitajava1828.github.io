@@ -17,6 +17,7 @@ vi.mock('../../src/app/useDraft', () => ({
         pending: false,
         conflict: false,
         flush: vi.fn(async () => true),
+        reload: vi.fn(async () => ({ ready: true, conflict: false, value: bridge.draft.value })),
         update: (next: unknown) => {
           bridge.draft.value = next;
         },
@@ -110,7 +111,7 @@ describe('game setup interaction flow', () => {
     expect(bridge.draft.value.favoriteId).toBe('favorite-seven');
   });
 
-  it('retains edited favorite data after refresh and refuses to overwrite a newer revision', () => {
+  it('retains edited favorite data after refresh and refuses to overwrite a newer revision', async () => {
     bridge.app.presets = [favorite()];
     const { runner } = mount({ favoriteId: 'favorite-seven' });
     bridge.draft.value.name = 'Unsaved local name';
@@ -129,7 +130,8 @@ describe('game setup interaction flow', () => {
     elements(runner.value)
       .find((element) => element.props.children === 'Replace with stored version')!
       .props.onClick();
-    runner.render();
+    await runner.settle();
+    expect(bridge.draft.reload).toHaveBeenCalledOnce();
     expect(bridge.draft.value.name).toBe('Other tab name');
     expect(bridge.draft.value.favoriteRevision).toBe(5);
   });

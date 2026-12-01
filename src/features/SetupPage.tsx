@@ -264,6 +264,20 @@ export function SetupPage({
       if (isCurrent()) setBusy(false);
     }
   };
+  const replaceFavorite = async (record: StoredDocument<Preset>) => {
+    if (inFlight.current || draft.pending || app.saving) return;
+    inFlight.current = true;
+    setBusy(true);
+    try {
+      const reloaded = await draft.reload();
+      if (!isCurrent() || !reloaded?.ready || reloaded.conflict) return;
+      applyFavorite(record);
+      await draft.flush();
+    } finally {
+      inFlight.current = false;
+      if (isCurrent()) setBusy(false);
+    }
+  };
   if (!draft.ready)
     return (
       <div className="loading-state" role="status">
@@ -277,6 +291,23 @@ export function SetupPage({
     );
   return (
     <div className="setup-page">
+      {draft.conflict && (
+        <div className="notice notice-warn" role="alert">
+          <p>
+            {t(
+              'پیش‌نویس در تب دیگری تغییر کرده است. متن فعلی را پیش از جایگزینی نگه دار؛ با انتخاب زیر، نسخه ذخیره‌شده دوباره باز می‌شود.',
+              'Another tab changed this draft. Preserve your current text before replacing it; the action below opens the stored draft again.',
+            )}
+          </p>
+          <Button
+            variant="secondary"
+            disabled={busy || app.saving || draft.pending}
+            onClick={() => void draft.reload()}
+          >
+            {t('جایگزینی پیش‌نویس با نسخه ذخیره‌شده', 'Replace draft with stored version')}
+          </Button>
+        </div>
+      )}
       {requestedMissing && (
         <div className="notice notice-warn" role="alert">
           <p>
@@ -310,7 +341,7 @@ export function SetupPage({
             <Button
               variant="secondary"
               disabled={busy || app.saving || draft.conflict}
-              onClick={() => applyFavorite(favorite)}
+              onClick={() => void replaceFavorite(favorite)}
             >
               {t('جایگزینی با نسخه ذخیره‌شده', 'Replace with stored version')}
             </Button>

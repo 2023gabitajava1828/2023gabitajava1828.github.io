@@ -41,6 +41,7 @@ export function BackupPanel() {
     operationRef.current = controller;
     setBusy(true);
     setResult(null);
+    app.clearNotice();
     return controller;
   };
   const current = (controller: AbortController) =>
@@ -135,7 +136,7 @@ export function BackupPanel() {
     try {
       const restored = await store.restoreImport(stage, {
         protection: protectRestore ? { mode: 'encrypted', passphrase: restorePass } : { mode: 'plain' },
-        labelSuffix: t('بازیابی', 'restored'),
+        labelSuffix: t(' (بازیابی)', ' (restored)'),
         signal: controller.signal,
       });
       if (!current(controller)) return;

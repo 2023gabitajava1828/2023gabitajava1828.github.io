@@ -58,12 +58,40 @@ beforeEach(() => {
       lock: vi.fn(),
       releaseImport: vi.fn(),
     },
+    clearNotice: vi.fn(),
     report: vi.fn(),
   };
 });
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('backup operations in the interface', () => {
+  it('clears an earlier failed file check before retrying with a valid passphrase', async () => {
+    const staged = { summary: { version: 2, workspaceCount: 1, labels: ['Synthetic collection'] } };
+    bridge.app.store.stageImport = vi
+      .fn()
+      .mockRejectedValueOnce({ code: 'INVALID_PASSPHRASE_OR_CORRUPT' })
+      .mockResolvedValueOnce(staged);
+    const runner = mount();
+    const fileInput = elements(runner.value).find((element) => element.props.type === 'file')!;
+    fileInput.props.onChange({ target: { files: [new Blob(['synthetic file'])] } });
+    runner.render();
+    const checkFile = () =>
+      elements(runner.value)
+        .find((element) => element.props.children === 'Check file')!
+        .props.onClick();
+    checkFile();
+    await runner.settle();
+    expect(bridge.app.report).toHaveBeenCalledExactlyOnceWith({ code: 'INVALID_PASSPHRASE_OR_CORRUPT' });
+    bridge.app.clearNotice.mockClear();
+    checkFile();
+    expect(bridge.app.clearNotice).toHaveBeenCalledOnce();
+    await runner.settle();
+    expect(elements(runner.value).some((element) => element.props.children === 'File check passed')).toBe(
+      true,
+    );
+    expect(bridge.app.report).toHaveBeenCalledOnce();
+  });
+
   it('passes explicit compression and a cancellation signal without changing legacy defaults', async () => {
     const runner = mount();
     check(runner, 'Encrypt the file', false);

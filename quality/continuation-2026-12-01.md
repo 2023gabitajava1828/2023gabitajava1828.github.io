@@ -8,4 +8,8 @@ The fresh baseline passed `npm ci` (zero audit vulnerabilities), 446 tests in 43
 
 The visible brand now uses مافیابازی in Persian and Mafia Play in English, including the startup page, document title, app shell, workspace gate, public view, guide and manifest. Existing database names, AAD, backup format, preference keys, PWA ID, scope and cache namespace are unchanged.
 
-Public deployment remains disabled. Baseline tests do not establish physical-device acceptance, source-rule correctness, cold offline behavior or the cause of the historical missing-workspace observation.
+After the first push GitHub automatically configured a legacy Pages source on `main` and deployed commit `7f1b148`. This was discovered before the brand push, but that push was mistakenly allowed to continue. Run `46727714215` for the second push was cancelled. Deleting Pages returned 422 for this organization-site repository. The source was changed to `workflow`, and the published deployment was removed using the signed-in browser's Unpublish site control. The settings page showed “GitHub Pages unpublished.” A fresh HTTPS HEAD request returned 404. Disabling GitHub's dynamic Pages workflow also returned 422; it is no longer the configured publishing source.
+
+CI has read permissions only and runs installation, source-configuration checking, typecheck, tests, build and asset/theme checks. It has no Pages upload/deploy step. `npm run check:pages-source` refuses a direct branch source; run it and inspect remote workflows before every push. The build continues to generate unmodified license notices from the lockfile.
+
+Baseline tests do not establish physical-device acceptance, source-rule correctness, cold offline behavior or the cause of the historical missing-workspace observation. Public release remains blocked.

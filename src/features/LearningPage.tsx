@@ -188,7 +188,7 @@ export function LearningPage({ navigate }: { navigate: (path: string) => void })
           ))}
         </nav>
         <article className="panel lesson">
-          <span className="eyebrow">{t('راهنمای میز مافیا', 'MAFIA TABLE GUIDE')}</span>
+          <span className="eyebrow">{t('راهنمای مافیابازی', 'MAFIA PLAY GUIDE')}</span>
           <h2>{t(lessons[selected].fa, lessons[selected].en)}</h2>
           <ol>
             {lessons[selected].items.map(([fa, en], index) => (

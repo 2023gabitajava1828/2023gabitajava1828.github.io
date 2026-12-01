@@ -67,6 +67,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.lang = prefs.language;
     root.dir = prefs.language === 'fa' ? 'rtl' : 'ltr';
+    document.title = prefs.language === 'fa' ? 'مافیابازی | همراه گرداننده' : 'Mafia Play | Moderator companion';
     root.dataset.style = prefs.style;
     root.dataset.accent = prefs.accent;
     root.dataset.dense = String(prefs.dense);

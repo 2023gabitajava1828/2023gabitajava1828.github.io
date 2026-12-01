@@ -140,7 +140,7 @@ export function PublicDisplay({ gameId, workspaceId }: { gameId: string; workspa
       <header className="public-header">
         <div className="brand">
           <Icon name="mask" size={32} />
-          <strong>{t('میز مافیا', 'Mafia Table')}</strong>
+          <strong>{t('مافیابازی', 'Mafia Play')}</strong>
         </div>
         <button
           className="button button-ghost"

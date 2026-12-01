@@ -25,7 +25,7 @@ export function WorkspaceGate() {
       <header className="welcome-topbar">
         <strong className="welcome-brand">
           <Icon name="mask" size={24} />
-          {t('میز مافیا', 'Mafia Table')}
+          {t('مافیابازی', 'Mafia Play')}
         </strong>
         <div className="welcome-language">
           <ThemePicker />
@@ -46,7 +46,7 @@ export function WorkspaceGate() {
         <div className="orb orb-one" />
         <div className="orb orb-two" />
         <img src="./icon.svg" width="112" height="112" />
-        <h1>{t('میز مافیا', 'Mafia Table')}</h1>
+        <h1>{t('مافیابازی', 'Mafia Play')}</h1>
         <p>{t('بازی‌ها، نقش‌ها و روایت هر جلسه', 'Your games, roles and every session’s story')}</p>
         <div className="welcome-pill">
           <Icon name="shield" />

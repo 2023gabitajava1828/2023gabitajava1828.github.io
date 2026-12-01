@@ -234,7 +234,7 @@ function Shell({
       : path.startsWith('/game/')
         ? t('مدیریت بازی', 'Manage game')
         : (nav.find((item) => path === item.path || (item.path !== '/' && path.startsWith(`${item.path}/`)))
-            ?.label ?? t('میز مافیا', 'Mafia Table'));
+            ?.label ?? t('مافیابازی', 'Mafia Play'));
   let content: ReactNode;
   if (path === '/') content = <Dashboard navigate={go} />;
   else if (path === '/new')
@@ -325,7 +325,7 @@ function Shell({
             <Icon name="mask" size={29} />
           </span>
           <span>
-            <strong>{t('میز مافیا', 'Mafia Table')}</strong>
+            <strong>{t('مافیابازی', 'Mafia Play')}</strong>
             <small>{t('همراه گرداننده', 'Moderator companion')}</small>
           </span>
         </button>
@@ -486,7 +486,7 @@ function Shell({
           </PageErrorBoundary>
         </main>
         <footer className="app-footer">
-          <span>{t('میز مافیا', 'Mafia Table')}</span>
+          <span>{t('مافیابازی', 'Mafia Play')}</span>
         </footer>
       </div>
       <nav

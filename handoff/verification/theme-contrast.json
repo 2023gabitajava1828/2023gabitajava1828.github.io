@@ -1,0 +1,2710 @@
+{
+  "recordedAt": "2026-12-01T18:33:15.453Z",
+  "scope": "Computed opaque design-token pairs only; not a WCAG conformance assessment.",
+  "references": [
+    "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+    "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+  ],
+  "checks": [
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 13.70527068632028,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.02650622285667,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.613883679152071,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 12.643401605091263,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 5.933421442506792,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.505423808787074,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 5.460927376638487,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.837788970357555,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 5.753360811949179,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 6.837788970357555,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 5.639107574605555,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 5.758878760476661,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 5.736938049877652,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 3.787860257030935,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 6.236562734199548,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 13.70527068632028,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.02650622285667,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.613883679152071,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 12.37901917909543,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 5.933421442506792,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.505423808787074,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 5.460927376638487,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.602310291511728,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 5.4390637792199445,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 6.602310291511728,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 5.639107574605555,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 5.758878760476661,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 5.736938049877652,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 3.787860257030935,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 6.021788987955719,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 13.70527068632028,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.02650622285667,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.613883679152071,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 13.03197399313629,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 5.933421442506792,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.505423808787074,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 5.460927376638487,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 5.812175718558616,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 5.040700857833506,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 5.812175718558616,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 5.639107574605555,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 5.758878760476661,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 5.736938049877652,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 3.787860257030935,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 5.301128573596021,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 13.70527068632028,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.02650622285667,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.613883679152071,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 13.0391184040266,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 5.933421442506792,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.505423808787074,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 5.460927376638487,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 6.635798094022016,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 5.758155340298256,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 6.635798094022016,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 5.639107574605555,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 5.758878760476661,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 5.736938049877652,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 3.787860257030935,
+      "passed": true
+    },
+    {
+      "theme": "light",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 6.052332308624326,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 16.976803668029,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.40099741727543,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 13.229400095318919,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 11.968879461209909,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 9.52722344345404,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 8.64289571321153,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 7.424215605927936,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 8.713604981168304,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 6.77177489655419,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 8.769390860844034,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 7.9584664031102355,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.64372491851638,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 7.771520806751593,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.451964949173477,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 9.605167574414397,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 16.976803668029,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.40099741727543,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 13.229400095318919,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 12.502884997956224,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 9.52722344345404,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 8.64289571321153,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 7.424215605927936,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 7.1535806041272965,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 5.807441764563102,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 7.725025117841455,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 7.9584664031102355,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.64372491851638,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 7.771520806751593,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.451964949173477,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 7.885523914409827,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 16.976803668029,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.40099741727543,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 13.229400095318919,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 11.49205926868673,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 9.52722344345404,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 8.64289571321153,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 7.424215605927936,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 10.506058595310877,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 7.839508363411409,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.470693306680158,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 7.9584664031102355,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.64372491851638,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 7.771520806751593,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.451964949173477,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 11.581022271800016,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 16.976803668029,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.40099741727543,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 13.229400095318919,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 12.49797782662716,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 9.52722344345404,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 8.64289571321153,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 7.424215605927936,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 10.317439706794952,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 8.372648159686387,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.541947336207699,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 7.9584664031102355,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.64372491851638,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 7.771520806751593,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.451964949173477,
+      "passed": true
+    },
+    {
+      "theme": "dark",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 11.373104190155198,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 19.349113582013995,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 18.08003095259775,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 16.556607076289662,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 12.244149173097151,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 10.630259677957305,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 9.933035081786667,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 9.096077288546525,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 9.999379948974813,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 6.77177489655419,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 8.769390860844034,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 10.69689090120384,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.79464237935213,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 9.648191149400965,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.996316737471413,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 10.701261457443895,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 19.349113582013995,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 18.08003095259775,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 16.556607076289662,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 14.327637877898276,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 10.630259677957305,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 9.933035081786667,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 9.096077288546525,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 9.93329241299927,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 7.871702045304253,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 9.831484288287605,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 10.69689090120384,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.79464237935213,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 9.648191149400965,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.996316737471413,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 10.630535071891858,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 19.349113582013995,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 18.08003095259775,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 16.556607076289662,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 11.756362694428034,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 10.630259677957305,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 9.933035081786667,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 9.096077288546525,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 12.056327075618777,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 7.839508363411409,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.470693306680158,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 10.69689090120384,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.79464237935213,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 9.648191149400965,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.996316737471413,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 12.902590851734168,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 19.349113582013995,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 18.08003095259775,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 16.556607076289662,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 12.785416159234533,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 10.630259677957305,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 9.933035081786667,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 9.096077288546525,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 11.839875683123912,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 8.372648159686387,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.541947336207699,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 10.69689090120384,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.79464237935213,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 9.648191149400965,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 4.996316737471413,
+      "passed": true
+    },
+    {
+      "theme": "amoled",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 12.670946194191893,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 18.263144269082044,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 17.24880813907022,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 10.988024527753357,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 8.887954246873141,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 9.319995223842662,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.791347714459825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 8.688838911762797,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 18.263144269082044,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 17.24880813907022,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 10.988024527753357,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 8.887954246873141,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 9.319995223842662,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.791347714459825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 8.688838911762797,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 18.263144269082044,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 17.24880813907022,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 10.988024527753357,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 8.887954246873141,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 9.319995223842662,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.791347714459825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 8.688838911762797,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 18.263144269082044,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 17.24880813907022,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 12.63465434445799,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 10.988024527753357,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 8.887954246873141,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 9.319995223842662,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 8.791347714459825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 8.688838911762797,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-light",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 10.820865863860027,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 17.581691183046004,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 14.908301453653692,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.944396708738934,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 9.805139949361825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 11.781813389533816,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.677873664788049,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 10.05296696242622,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "garnet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 17.581691183046004,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 14.908301453653692,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.944396708738934,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 9.805139949361825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 11.781813389533816,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.677873664788049,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 10.05296696242622,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "violet",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 17.581691183046004,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 14.908301453653692,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.944396708738934,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 9.805139949361825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 11.781813389533816,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.677873664788049,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 10.05296696242622,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "teal",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 17.581691183046004,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "text",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 14.908301453653692,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "bg",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 15.461102578439387,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "muted",
+      "background": "surface-2",
+      "minimum": 4.5,
+      "ratio": 12.944396708738934,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "surface",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "accent-soft",
+      "minimum": 4.5,
+      "ratio": 9.805139949361825,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "accent-ink",
+      "background": "accent",
+      "minimum": 4.5,
+      "ratio": 13.811629686769908,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "good",
+      "background": "good-bg",
+      "minimum": 4.5,
+      "ratio": 11.781813389533816,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "warn",
+      "background": "warn-bg",
+      "minimum": 4.5,
+      "ratio": 10.677873664788049,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "danger",
+      "background": "danger-bg",
+      "minimum": 4.5,
+      "ratio": 10.05296696242622,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "control-border",
+      "background": "surface",
+      "minimum": 3,
+      "ratio": 21,
+      "passed": true
+    },
+    {
+      "theme": "contrast-dark",
+      "accent": "amber",
+      "foreground": "accent",
+      "background": "bg",
+      "minimum": 3,
+      "ratio": 13.811629686769908,
+      "passed": true
+    }
+  ]
+}

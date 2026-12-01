@@ -1,0 +1,1344 @@
+{
+  "artifact_type": "research_delta_not_runtime_scenario_package",
+  "revision": "2026-11-23-r1",
+  "created_at_utc": "2026-11-23",
+  "scope": "این گذر فقط پژوهش موازی توسعه است؛ پژوهشگر کد محصول یا فایل XLSX را تغییر نداده است.",
+  "baseline": {
+    "register": "Mafia_Research_Register.xlsx",
+    "register_sha256": "0a5e51cd47355f70270f7deb548bb71fff6ce9bdab1c2a3244f6e564112d2e97",
+    "repo_snapshot": "research/baseline/questions.json",
+    "question_count": 34,
+    "baseline_changed": false,
+    "source_workspace_path": "/workspace/scratch/98886a21df6b/outputs/mafia_research/Mafia_Research_Register.xlsx"
+  },
+  "priority_definitions": {
+    "P0": "ابهام مشخص در حذف، برد، تغییر نقش/تیم، اثر اکشن یا اطلاعات خصوصی؛ اجرای خودکار نسخه وابسته مسدود است.",
+    "P1": "نسخه، ترکیب، دسترسی، کامل بودن راهنما و تعهد انتشار؛ هنگام ورود مکانیک مبهم به اجرا، موضوع به P0 ارتقا می‌یابد.",
+    "P2": "کشف نام یا ادعای رقبا؛ تا احراز، بیرون از کاتالوگ قابل اجرا باقی می‌ماند."
+  },
+  "priority_counts": {
+    "P0": 20,
+    "P1": 11,
+    "P2": 3
+  },
+  "support_levels": {
+    "L1": "هویت سناریو/نسخه با منبع اولیه قابل انتساب شناسایی شده؛ این سطح به معنای خواندن یا کامل بودن قواعد نیست.",
+    "L2": "قواعد و راهنمای کامل همان نسخه؛ همه موارد لازم برای اجرای گرداننده مشخص.",
+    "L3": "اعتبارسنجی مستقل قواعد/استثناها و مثال‌های همان نسخه انجام شده.",
+    "L4": "اجرای خودکار همان نسخه با Golden Test مستقل انجام و قبول شده.",
+    "L0": "سرنخ پژوهشی بدون هویت اولیه کافی؛ خارج از کاتالوگ آماده اجرا."
+  },
+  "level_warning": "وجود داده یا قبولی schema معادل L2/L3/L4 نیست. هیچ رکورد در این delta با پژوهش به L4 ارتقا نیافته است.",
+  "question_triage": [
+    {
+      "question_id": "Q01",
+      "workbook_sheet": "Questions",
+      "workbook_row": 6,
+      "research_id": "fa_classic_mp10",
+      "title": "کلاسیک / Classic؛ مافیا پرشین ۱۰",
+      "baseline_question": "حدنصاب/تساوی/اولویت اثر نامعلوم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P01",
+      "baseline_url": "https://t.me/s/mafia_persian_ch",
+      "priority": "P0",
+      "priority_reason": "رأی و تقدم اثر تعیین می‌کند چه کسی حذف و چه زمانی برد بررسی شود.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q02",
+      "workbook_sheet": "Questions",
+      "workbook_row": 7,
+      "research_id": "fa_advanced",
+      "title": "کلاسیک پیشرفته / Advanced Classic",
+      "baseline_question": "هیچ ترکیب واحد و رول‌بوک جهانی تایید نشده",
+      "baseline_status": "باز",
+      "baseline_source_ids": "S01، P03",
+      "baseline_url": "https://gorgine.com/scenarios/",
+      "priority": "P1",
+      "priority_reason": "عنوان خانواده است؛ ابتدا نسخه و ترکیب مشخص لازم است.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q03",
+      "workbook_sheet": "Questions",
+      "workbook_row": 8,
+      "research_id": "fa_zodiac",
+      "title": "زودیاک / Zodiac",
+      "baseline_question": "تعداد تحویل تفنگ، بازگشت/سوختن، تقدم بلاک/بمب و حالت ۲ مافیا+زودیاک",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P06، P22، S03a",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/zodiac/",
+      "priority": "P0",
+      "priority_reason": "ابهام هم بر مصرف و اثر اکشن و هم بر برنده مستقل اثر مستقیم دارد.",
+      "status": "unresolved",
+      "findings": [
+        "F08"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q04",
+      "workbook_sheet": "Questions",
+      "workbook_row": 9,
+      "research_id": "fa_negotiation",
+      "title": "مذاکره / Negotiator",
+      "baseline_question": "گردکردن تیر، شکست جذب و نصاب نامعلوم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P04",
+      "baseline_url": "https://tgmafia.com/mafia-scenario/salamat-mozakere/",
+      "priority": "P0",
+      "priority_reason": "موفقیت جذب، مصرف و شمار تیر می‌تواند تیم یا حذف را عوض کند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q05",
+      "workbook_sheet": "Questions",
+      "workbook_row": 10,
+      "research_id": "fa_capo",
+      "title": "کاپو / Capo",
+      "baseline_question": "PDF رفقا و ویدیوی سازنده یافت شدند ولی محتوا استخراج نشد",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P14، P16، S03b",
+      "baseline_url": "https://t.me/s/Doncafe_mafia?after=2209",
+      "priority": "P1",
+      "priority_reason": "دسترسی به آموزش اصلی شرط استخراج راهنمای معتبر این نسخه است.",
+      "status": "partially_resolved_provenance",
+      "findings": [
+        "F01",
+        "F02",
+        "F03"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q06",
+      "workbook_sheet": "Questions",
+      "workbook_row": 11,
+      "research_id": "fa_godfather_nost",
+      "title": "پدرخوانده / Godfather؛ نوستراداموس",
+      "baseline_question": "تعداد استاندارد، تقدم حس ششم/بلاک/کین، تساوی و نسخه کارت‌ها",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P07، P03، P21",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/godfather/",
+      "priority": "P0",
+      "priority_reason": "حس ششم، بلاک، افشا و رأی می‌توانند نتیجه حذف را عوض کنند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q07",
+      "workbook_sheet": "Questions",
+      "workbook_row": 12,
+      "research_id": "fa_godfather_jack",
+      "title": "پدرخوانده ۲ / Godfather؛ جک اسپارو",
+      "baseline_question": "متن کامل نسخه و شرایط نفرین/برد استخراج نشده",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P12a، P21",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/jack/",
+      "priority": "P0",
+      "priority_reason": "نفرین و برد مستقل نتیجه نهایی را عوض می‌کنند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q08",
+      "workbook_sheet": "Questions",
+      "workbook_row": 13,
+      "research_id": "fa_godfather_sherlock",
+      "title": "پدرخوانده ۳ / Godfather؛ شرلوک",
+      "baseline_question": "مصونیت، حدس، ارث نقش و پایان مستقل باید از نسخه اصلی استخراج شود",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P12b",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/sherlock/",
+      "priority": "P0",
+      "priority_reason": "ارث نقش، مصونیت و برد مستقل نیازمند معنای دقیق هستند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q09",
+      "workbook_sheet": "Questions",
+      "workbook_row": 14,
+      "research_id": "fa_bazpors",
+      "title": "بازپرس / Interrogator",
+      "baseline_question": "خرید:متن ملاقات همان‌شب، شرح نقش شب‌بعد؛ هزینه شکست/تقدم نامعلوم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P08",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/bazpors/",
+      "priority": "P0",
+      "priority_reason": "زمان پیوستن و دانسته عضو جدید با تقدم اکشن مرتبط است.",
+      "status": "partially_resolved_historical_variant",
+      "findings": [
+        "F05"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q10",
+      "workbook_sheet": "Questions",
+      "workbook_row": 15,
+      "research_id": "fa_representative",
+      "title": "نماینده / Representative",
+      "baseline_question": "P11 اشاره‌های ناسازگار کارآگاه/معامله؛ ناتوی تیمی در برابر نقش ناتو",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P11، P17، S03c",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/namayande/",
+      "priority": "P0",
+      "priority_reason": "مالک توانایی تیمی و تغییر طرف/هدف می‌تواند داوری را عوض کند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q11",
+      "workbook_sheet": "Questions",
+      "workbook_row": 16,
+      "research_id": "fa_commando",
+      "title": "تکاور / Ranger؛ ناتو سلامت",
+      "baseline_question": "نسخه اصلاح نگهبان، تعداد تیر واقعی هر اندازه، اولویت نجات/زره",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P05، P02، S07",
+      "baseline_url": "https://tgmafia.com/mafia-scenario/salamat-takavar/",
+      "priority": "P0",
+      "priority_reason": "تیر واقعی، زره و نجات در حذف شب اثر مستقیم دارند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q12",
+      "workbook_sheet": "Questions",
+      "workbook_row": 17,
+      "research_id": "fa_nato_alias",
+      "title": "ناتو / NATO",
+      "baseline_question": "نام سناریو، نقش و عنوان برنامه تلویزیونی با هم خلط نشوند",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P02، S01",
+      "baseline_url": "https://t.me/s/mafia_persian_ch?before=929",
+      "priority": "P1",
+      "priority_reason": "تفکیک نام‌های همسان، پیش‌نیاز انتخاب نسخه صحیح است.",
+      "status": "resolved_scoped_identity",
+      "findings": [
+        "F04"
+      ],
+      "automatic_support_blocked": false,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q13",
+      "workbook_sheet": "Questions",
+      "workbook_row": 18,
+      "research_id": "fa_mythic12",
+      "title": "میتیک / Mythic؛۱۲ نفره",
+      "baseline_question": "شرح اصلی توانایی، اصلاح نسخه و ترتیب رسمی اثرها لازم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P18a، P10، S08",
+      "baseline_url": "https://mafialegendary.com/scenarios/%D9%85%DB%8C%D8%AA%DB%8C%DA%A9",
+      "priority": "P0",
+      "priority_reason": "تقدم اثرها و شمارش اعضا برای اجرای همان نسخه ضروری است.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q14",
+      "workbook_sheet": "Questions",
+      "workbook_row": 19,
+      "research_id": "fa_mythic10",
+      "title": "میتیک / Mythic؛۱۰ نفره لجندری ۲۰۲۶",
+      "baseline_question": "ویدیو/رونوشت و تاریخ نسخه لازم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P19",
+      "baseline_url": "https://www.youtube.com/watch?v=65isyU7BgIA",
+      "priority": "P1",
+      "priority_reason": "ده‌نفره بودن یک نسخه جدید، مجوز انتقال قواعد دوازده‌نفره نیست.",
+      "status": "partially_resolved_metadata",
+      "findings": [
+        "F06"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q15",
+      "workbook_sheet": "Questions",
+      "workbook_row": 20,
+      "research_id": "fa_shahnameh",
+      "title": "شاهنامه / Shahnameh",
+      "baseline_question": "آغاز، تقدم اثرها، تعدادهای مجاز و متن آموزش سازنده استخراج نشده",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P15، S09",
+      "baseline_url": "https://www.youtube.com/watch?v=FgFwuBG-OEs",
+      "priority": "P0",
+      "priority_reason": "آغاز و تقدم اجرا بر زنده‌ماندن و دانسته نقش‌ها اثر دارد.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q16",
+      "workbook_sheet": "Questions",
+      "workbook_row": 21,
+      "research_id": "fa_hannibal",
+      "title": "هانیبال / Hannibal",
+      "baseline_question": "فن/معمار/انتخاب رئیس و تفاوت نسخه‌ها استخراج نشده",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P18b، S04",
+      "baseline_url": "https://mafialegendary.com/scenarios/%D9%87%D8%A7%D9%86%DB%8C%D8%A8%D8%A7%D9%84",
+      "priority": "P1",
+      "priority_reason": "پرونده نسخه ناقص است؛ هر مکانیک وابسته هنگام انتخاب برای اجرا به P0 ارتقا می‌یابد.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q17",
+      "workbook_sheet": "Questions",
+      "workbook_row": 22,
+      "research_id": "fa_nights",
+      "title": "شب‌های مافیا / Mafia Nights",
+      "baseline_question": "تعیین فصل، ترکیب، قواعد خوابگرد/فروشنده/جوکر/محافظ",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P09، P03",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/shabhaye-mafia/",
+      "priority": "P1",
+      "priority_reason": "ابتدا فصل و دک باید تثبیت شود؛ اجرای نقش مبهم همچنان مسدود است.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q18",
+      "workbook_sheet": "Questions",
+      "workbook_row": 23,
+      "research_id": "fa_citizen_tv",
+      "title": "شهروند و مافیا / Citizen and Mafia",
+      "baseline_question": "نسخه برنامه/فصل/رول‌بوک باید مشخص شود",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P04",
+      "baseline_url": "https://tgmafia.com/mafia-scenario/salamat-mozakere/",
+      "priority": "P1",
+      "priority_reason": "عنوان برنامه به‌تنهایی نسخه اجرایی مشخص نمی‌کند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q19",
+      "workbook_sheet": "Questions",
+      "workbook_row": 24,
+      "research_id": "fa_secretarmy",
+      "title": "ارتش سری / Secret Army",
+      "baseline_question": "ارزیابی همزمان پایان و استثنای تیر آخر نیازمند تثبیت",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P13",
+      "baseline_url": "https://tgmafia.com/mafia-game/mafia-scenario/secretarmy/",
+      "priority": "P0",
+      "priority_reason": "دو شرط پایان ممکن است همزمان برقرار شوند؛ برنده نباید حدس زده شود.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q20",
+      "workbook_sheet": "Questions",
+      "workbook_row": 25,
+      "research_id": "fa_jester",
+      "title": "دلقک / Jester؛ نسخه RoundGangs",
+      "baseline_question": "با جوکر مافیایی ادغام نشود؛ شرط پایان عام صفحه کافی نیست",
+      "baseline_status": "باز",
+      "baseline_source_ids": "S05a",
+      "baseline_url": "https://roundgangs.com/fa/games/mafia/scenarios/jester/",
+      "priority": "P0",
+      "priority_reason": "شرط مستقل می‌تواند نتیجه عمومی تیم‌ها را کنار بزند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q21",
+      "workbook_sheet": "Questions",
+      "workbook_row": 26,
+      "research_id": "fa_octopus",
+      "title": "اختاپوس مخوف / Dread Octopus",
+      "baseline_question": "قاضی/شهردار، شمارش مستقل، زمان حذف، ترکیب ۱۴",
+      "baseline_status": "باز",
+      "baseline_source_ids": "S05d",
+      "baseline_url": "https://roundgangs.com/fa/games/mafia/scenarios/dread-octopus/",
+      "priority": "P0",
+      "priority_reason": "تعداد استفاده، شمارش مستقل و زمان حذف نتیجه را عوض می‌کنند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q22",
+      "workbook_sheet": "Questions",
+      "workbook_row": 27,
+      "research_id": "fa_elclasico",
+      "title": "الکلاسیکو / El Clasico",
+      "baseline_question": "رول‌بوک اصلی، شرایط برد مستقل، کارت‌ها و اولویت اثر",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P20، S05b",
+      "baseline_url": "https://t.me/s/namava_ir/9845",
+      "priority": "P0",
+      "priority_reason": "شرط برد و تقدم کارت‌ها برای پایان و حذف لازم است.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q23",
+      "workbook_sheet": "Questions",
+      "workbook_row": 28,
+      "research_id": "fa_masked",
+      "title": "نقاب‌دار / Masked",
+      "baseline_question": "ترتیب بیداری/اثر، اندازه ۱۱، حذف یاکوزا و محدودیت‌ها",
+      "baseline_status": "باز",
+      "baseline_source_ids": "S05c، S06، S01",
+      "baseline_url": "https://roundgangs.com/fa/games/mafia/scenarios/masked/",
+      "priority": "P0",
+      "priority_reason": "تقدم و حذف یاکوزا می‌تواند وضعیت نهایی را عوض کند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q24",
+      "workbook_sheet": "Questions",
+      "workbook_row": 29,
+      "research_id": "unknown_coolly",
+      "title": "Coolly Teacher / نام احتمالی",
+      "baseline_question": "نیاز به لینک/تصویر/شناسه؛ عدم یافتن به معنای عدم وجود نیست",
+      "baseline_status": "باز",
+      "baseline_source_ids": "تایید نشده",
+      "baseline_url": "منبع تاییدشده یافت نشد",
+      "priority": "P2",
+      "priority_reason": "نام ناشناس تا احراز هویت در کاتالوگ قابل اجرا وارد نمی‌شود.",
+      "status": "unresolved",
+      "findings": [
+        "F12"
+      ],
+      "automatic_support_blocked": false,
+      "release_gate": "discovery-only",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q25",
+      "workbook_sheet": "Questions",
+      "workbook_row": 30,
+      "research_id": "unknown_panahban",
+      "title": "پناهبان / نام احتمالی",
+      "baseline_question": "نباید به نگهبان/پدرخوانده حدس زده یا جایگزین شود؛ لینک لازم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "تایید نشده",
+      "baseline_url": "منبع تاییدشده یافت نشد",
+      "priority": "P2",
+      "priority_reason": "نام ناشناس تا احراز هویت در کاتالوگ قابل اجرا وارد نمی‌شود.",
+      "status": "unresolved",
+      "findings": [
+        "F12"
+      ],
+      "automatic_support_blocked": false,
+      "release_gate": "discovery-only",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q26",
+      "workbook_sheet": "Questions",
+      "workbook_row": 31,
+      "research_id": "lead_zeus",
+      "title": "زئوس / Zeus؛ لید تازه",
+      "baseline_question": "سایت شرح کامل توانایی ندارد",
+      "baseline_status": "باز",
+      "baseline_source_ids": "P18c",
+      "baseline_url": "https://mafialegendary.com/scenarios/%D8%B2%D8%A6%D9%88%D8%B3",
+      "priority": "P1",
+      "priority_reason": "فهرست نام‌ها برای راهنمای کامل یا تعریف اجرایی کافی نیست.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q27",
+      "workbook_sheet": "Questions",
+      "workbook_row": 32,
+      "research_id": "fa_werewolf_unspecified",
+      "title": "گرگینه / عنوان عام فارسی",
+      "baseline_question": "انتخاب ناشر، ویرایش و رول‌بوک لازم است",
+      "baseline_status": "باز",
+      "baseline_source_ids": "تایید نشده",
+      "baseline_url": "منبع تاییدشده یافت نشد",
+      "priority": "P1",
+      "priority_reason": "ابتدا ناشر و ویرایش باید انتخاب شود.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q28",
+      "workbook_sheet": "Questions",
+      "workbook_row": 33,
+      "research_id": "ww_plotkin",
+      "title": "Werewolf / گرگینه؛ گونه Plotkin",
+      "baseline_question": "شمارش افراد شامل گرداننده است؛ روش حل تساوی باید مشخص شود",
+      "baseline_status": "باز",
+      "baseline_source_ids": "C21",
+      "baseline_url": "https://eblong.com/zarf/werewolf.html",
+      "priority": "P0",
+      "priority_reason": "اکثریت و تساوی تعیین می‌کند آیا حذف مجاز است.",
+      "status": "partially_resolved_vote_semantics",
+      "findings": [
+        "F07"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q29",
+      "workbook_sheet": "Questions",
+      "workbook_row": 34,
+      "research_id": "onuw_base_2015",
+      "title": "One Night Ultimate Werewolf / گرگینه یک‌شب؛ پایه",
+      "baseline_question": "تقدم حالت بدون گرگ+Minion+Tanner باید روشن شود؛ تحلیل مستقل نقش/برد لازم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "C23، C24، C25، C26، C27",
+      "baseline_url": "https://beziergames.com/products/one-night-ultimate-werewolf",
+      "priority": "P0",
+      "priority_reason": "همپوشانی شروط برد چند نقش نیازمند حکم نسخه‌دار است.",
+      "status": "unresolved",
+      "findings": [
+        "F10"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q30",
+      "workbook_sheet": "Questions",
+      "workbook_row": 35,
+      "research_id": "ayaw_looney",
+      "title": "Are You A Werewolf? / نسخه Looney Labs",
+      "baseline_question": "باید برد تیم و امتیاز/برد فردی جدا ثبت شوند؛ رول‌بوک کامل لازم",
+      "baseline_status": "باز",
+      "baseline_source_ids": "C22",
+      "baseline_url": "https://faq.looneylabs.com/other-card-board-games/ayaw",
+      "priority": "P0",
+      "priority_reason": "برد تیم با برد فرد بازمانده یک خروجی واحد نیست.",
+      "status": "partially_resolved_individual_result",
+      "findings": [
+        "F09"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q31",
+      "workbook_sheet": "Questions",
+      "workbook_row": 36,
+      "research_id": "onuw_base_2015",
+      "title": "ONUW — جابه‌جایی کارت",
+      "baseline_question": "هویت اولیه، کارت فعلی، نقش کپی‌شده و دانسته فرد چگونه جدا ثبت و تست شوند؟",
+      "baseline_status": "باز",
+      "baseline_source_ids": "C24، C26، C27",
+      "baseline_url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_rules-updated_for_BGG.pdf?337=",
+      "priority": "P0",
+      "priority_reason": "جابه‌جایی کارت نباید دانسته قبلی یا نوبت شب را بی‌دلیل تغییر دهد.",
+      "status": "partially_resolved_model_requirement",
+      "findings": [
+        "F11"
+      ],
+      "automatic_support_blocked": true,
+      "release_gate": "scenario-specific",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q32",
+      "workbook_sheet": "Questions",
+      "workbook_row": 37,
+      "research_id": "کاتالوگ",
+      "title": "کامل بودن داده نقش‌ها",
+      "baseline_question": "بخشی از نقش‌ها فعلا فقط نام/تیم دارند؛ چه پرونده‌هایی پیش از انتشار کامل خواهند شد؟",
+      "baseline_status": "باز",
+      "baseline_source_ids": "تایید نشده",
+      "baseline_url": "منبع تاییدشده یافت نشد",
+      "priority": "P1",
+      "priority_reason": "تعهد انتشار باید روی پرونده‌های نسخه‌دار قابل احراز بسته شود.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": false,
+      "release_gate": "candidate-scope",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q33",
+      "workbook_sheet": "Questions",
+      "workbook_row": 38,
+      "research_id": "رقبا",
+      "title": "ادعا در برابر آزمون",
+      "baseline_question": "آفلاین، حریم خصوصی، صحت قواعد و Backup رقبا در این مطالعه عملی آزمایش نشده‌اند.",
+      "baseline_status": "باز",
+      "baseline_source_ids": "C04، C06، C16، C29",
+      "baseline_url": "https://play.google.com/store/apps/details?hl=en&id=org.topjow.godmafia",
+      "priority": "P2",
+      "priority_reason": "ادعاهای رقبا تا آزمون عملی صرفاً ادعای ناشر باقی می‌مانند.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": false,
+      "release_gate": "discovery-only",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    },
+    {
+      "question_id": "Q34",
+      "workbook_sheet": "Questions",
+      "workbook_row": 39,
+      "research_id": "حقوق محتوا",
+      "title": "منابع و دارایی‌های ناشران",
+      "baseline_question": "مجوز بازنشر متن، تصویر و نریشن هر بسته باید جدا مشخص شود.",
+      "baseline_status": "باز",
+      "baseline_source_ids": "C24، C26",
+      "baseline_url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_rules-updated_for_BGG.pdf?337=",
+      "priority": "P1",
+      "priority_reason": "مجوز محتوا دروازه انتشار مستقل است، هرچند خود نتیجه بازی را تغییر نمی‌دهد.",
+      "status": "unresolved",
+      "findings": [],
+      "automatic_support_blocked": false,
+      "release_gate": "content-rights",
+      "scope_note": "این اولویت پژوهشی است؛ P0 اجرای خودکار نسخه وابسته را متوقف می‌کند، نه توسعه مستقل پلتفرم."
+    }
+  ],
+  "sources": [
+    {
+      "id": "D01",
+      "url": "https://www.youtube.com/watch?v=LhuB7gyFAaI",
+      "title": "ایونت دعوتی / آموزشی سناریو کاپو",
+      "publisher": "Don Complex",
+      "source_date": "2024-10-21T11:30:12-07:00",
+      "date_kind": "YouTube publishDate؛ تاریخ ویرایش قوانین نیست",
+      "accessed_at": "2026-11-23",
+      "access_type": "metadata عمومی صفحه و توضیحات؛ محتوای صوتی/تصویری و رونوشت خوانده نشده",
+      "evidence_locator": "videoDetails.author/channelId/title؛ playerMicroformatRenderer.publishDate؛ description",
+      "tool_refs": [
+        "turn796860461youtube8"
+      ],
+      "authority_scope": "کانال اصلی با پیوند متقاطع D02؛ فقط شناسایی آموزش",
+      "access_result": "HTML 200؛ track فارسی ASR موجود؛ پاسخ عمومی timedtext در قالب پیش‌فرض و json3 هر دو 200 با صفر بایت",
+      "channel_id": "UClWziVDx2oGx_aqs1HMI9gQ"
+    },
+    {
+      "id": "D02",
+      "url": "https://t.me/s/Doncafe_mafia?before=2146",
+      "title": "اعلان آموزش کاپو در کانال دن‌کامپلکس",
+      "publisher": "Donclub Complex",
+      "source_date": null,
+      "date_kind": "تاریخ دقیق پست استخراج نشد",
+      "accessed_at": "2026-11-23",
+      "access_type": "متن صفحه عمومی خوانده شد",
+      "evidence_locator": "خطوط 117–121؛ پیوند مستقیم LhuB7gyFAaI",
+      "tool_refs": [
+        "turn595794468view1"
+      ],
+      "authority_scope": "اولیه برای انتساب آموزش به دن‌کلاب"
+    },
+    {
+      "id": "D03",
+      "url": "https://www.youtube.com/watch?v=96U_uQMmnMQ",
+      "title": "روایت قوانین سناریوی کاپو؛ قصه مهیج مسابقه مافیا",
+      "publisher": "NetFilma",
+      "source_date": "2025-01-27T08:30:02-08:00",
+      "date_kind": "YouTube publishDate",
+      "accessed_at": "2026-11-23",
+      "access_type": "metadata عمومی HTML؛ متن رونوشت دریافت نشد",
+      "evidence_locator": "videoDetails.author=NetFilma؛ channelId=UCcZOERILmVmAWsFuxiG6n0g",
+      "tool_refs": [],
+      "authority_scope": "بازنشر/ناشر تاییدنشده؛ نام ویدیو انتساب به سازنده را ثابت نمی‌کند",
+      "access_result": "captionTracks شامل fa/asr؛ timedtext پاسخ خالی"
+    },
+    {
+      "id": "D04",
+      "url": "https://www.youtube.com/watch?v=c56p8hgRDXQ",
+      "title": "لیگ سراسری دن، قسمت چهارم مرحله یک‌چهارم‌نهایی",
+      "publisher": "Don Complex",
+      "source_date": "2025-02-23T12:30:04-08:00",
+      "date_kind": "YouTube publishDate",
+      "accessed_at": "2026-11-23",
+      "access_type": "metadata و description عمومی؛ ویدیو مشاهده نشد",
+      "evidence_locator": "videoDetails.title/author؛ description آموزش جداگانه را معرفی می‌کند",
+      "tool_refs": [],
+      "authority_scope": "شاهد منبع رقابت؛ آموزش قواعد نیست",
+      "access_result": "HTML 200؛ نتیجه جست‌وجوی ترکیبی تلگرام ابتدا لینک را کنار متن آموزش نشان داده بود؛ با metadata رد شد"
+    },
+    {
+      "id": "D05",
+      "url": "https://t.me/mafia_persian_ch/907",
+      "retrieval_url": "https://t.me/s/mafia_persian_ch?before=929",
+      "title": "اعلان تغییر نام ناتو به تکاور",
+      "publisher": "Mafia Persian",
+      "source_date": null,
+      "date_kind": "تاریخ دقیق پست استخراج نشد",
+      "accessed_at": "2026-11-23",
+      "access_type": "متن عمومی پست در نمای کانال؛ مقصد پایدار پست با click تعیین شد",
+      "evidence_locator": "turn138815994view2 خط 87؛ مقصد پیوند 16 برابر پست 907",
+      "tool_refs": [
+        "turn138815994view2",
+        "turn370417795view0"
+      ],
+      "authority_scope": "اولیه برای نام‌گذاری نسخه بات؛ معادل‌سازی عمومی سناریوها نیست",
+      "baseline_source_ids": [
+        "P02"
+      ]
+    },
+    {
+      "id": "D06",
+      "url": "https://t.me/mafia_persian_ch/919",
+      "retrieval_url": "https://t.me/s/mafia_persian_ch?before=929",
+      "title": "افزودن و اصلاح بازپرس در مافیاپرشین",
+      "publisher": "Mafia Persian",
+      "source_date": null,
+      "date_kind": "پست تاریخی؛ زمان دقیق استخراج نشد؛ اعتبار جاری قواعد اثبات نشد",
+      "accessed_at": "2026-11-23",
+      "access_type": "متن عمومی پست در نمای کانال؛ مقصد پایدار پست با click تعیین شد",
+      "evidence_locator": "turn138815994view2 خط 226؛ مقصد پیوند 29 برابر پست 919",
+      "tool_refs": [
+        "turn138815994view2",
+        "turn370417795view1"
+      ],
+      "authority_scope": "اولیه فقط برای اصلاح تاریخی نسخه بات"
+    },
+    {
+      "id": "D07",
+      "url": "https://www.youtube.com/watch?v=65isyU7BgIA",
+      "title": "تورنمنت میتیک، گروه دوم، نیمه‌نهایی اول",
+      "publisher": "Mafia Legendary",
+      "source_date": "2026-07-22T09:30:06-07:00",
+      "date_kind": "YouTube publishDate؛ تاریخ ابداع یا آخرین اصلاح قوانین نیست",
+      "accessed_at": "2026-11-23",
+      "access_type": "metadata و description عمومی؛ رونوشت و بازی مشاهده نشد",
+      "evidence_locator": "videoDetails.author/channelId؛ playerMicroformatRenderer.publishDate؛ description صریح ده‌نفره",
+      "tool_refs": [
+        "turn140548068youtube5"
+      ],
+      "authority_scope": "اولیه برای وجود نسخه ده‌نفره در آن تورنمنت؛ قوانین استخراج نشده",
+      "baseline_source_ids": [
+        "P19"
+      ],
+      "channel_id": "UCX5iaVptTWf6lZpSmfv3MYw",
+      "access_result": "track فارسی ASR موجود ولی timedtext عمومی صفر بایت"
+    },
+    {
+      "id": "D08",
+      "url": "https://www.youtube.com/watch?v=E0MEA2l60p8",
+      "title": "تورنمنت میتیک، گروه دوم، نیمه‌نهایی دوم",
+      "publisher": "Mafia Legendary",
+      "source_date": "2026-08-05",
+      "date_kind": "تاریخ نمایه YouTube",
+      "accessed_at": "2026-11-23",
+      "access_type": "نتیجه جست‌وجو شامل title/author/description؛ ویدیو مشاهده نشد",
+      "evidence_locator": "شرح ویدیو: نسخه ده‌نفره؛ اعتبار فقط برای metadata",
+      "tool_refs": [
+        "turn360709706youtube6"
+      ],
+      "authority_scope": "تایید تکرار نام نسخه؛ نه قوانین یا ترکیب"
+    },
+    {
+      "id": "D09",
+      "url": "https://eblong.com/zarf/werewolf.html",
+      "title": "Werewolf — The Rules",
+      "publisher": "Andrew Plotkin",
+      "source_date": "2010-02-14 در دفتر مبنا؛ در بازخوانی ابزار تاریخ آخر صفحه نمایش داده نشد",
+      "date_kind": "مقایسه تاریخ دفتر با دسترسی جدید؛ تاریخ مشاهده 2026-11-23",
+      "accessed_at": "2026-11-23",
+      "access_type": "متن منبع اصلی بازخوانی شد",
+      "evidence_locator": "The Game: Night and Day، خطوط 50–57؛ Setting Up، خطوط 25–34",
+      "tool_refs": [
+        "turn984264892view1"
+      ],
+      "authority_scope": "نسخه پایه همین صفحه؛ Possible Variations جداست",
+      "baseline_source_ids": [
+        "C21"
+      ]
+    },
+    {
+      "id": "D10",
+      "url": "https://mafia.farid.one/scenario-zodiac",
+      "title": "سناریو زودیاک — اپ مافیا",
+      "publisher": "اپ مافیا / Farid",
+      "source_date": null,
+      "date_kind": "تاریخ اصلاح قواعد مشخص نشده",
+      "accessed_at": "2026-11-23",
+      "access_type": "متن صفحه و پرسش‌ها خوانده شد",
+      "evidence_locator": "خطوط 38–52 شرط برد/کی‌آس؛ خطوط 54–62 عبارت نصاب و مثال‌ها",
+      "tool_refs": [
+        "turn984264892view0"
+      ],
+      "authority_scope": "ناشر یک تفسیر/پیاده‌سازی؛ شاهد سازنده زودیاک نیست"
+    },
+    {
+      "id": "D11",
+      "url": "https://vigiato.net/p/452575",
+      "title": "آموزش بازی مافیا زودیاک",
+      "publisher": "ویجیاتو",
+      "source_date": "عنوان آپدیت ۲۰۲۵؛ تاریخ اصلاح دقیق مستقل احراز نشد",
+      "date_kind": "عنوان/نمایه",
+      "accessed_at": "2026-11-23",
+      "access_type": "متن نتیجه جست‌وجو با بخش شرایط برد و کی‌آس",
+      "evidence_locator": "زیرعنوان مرحله هرج‌ومرج، مورد دو مافیا و زودیاک",
+      "tool_refs": [
+        "turn443003799search2"
+      ],
+      "authority_scope": "منبع ثانویه؛ صرفاً شاهد اختلاف، نه داور اختلاف"
+    },
+    {
+      "id": "D12",
+      "url": "https://faq.looneylabs.com/other-card-board-games/ayaw",
+      "title": "Are You A Werewolf FAQ",
+      "publisher": "Looney Labs",
+      "source_date": null,
+      "date_kind": "تاریخ درج نشده",
+      "accessed_at": "2026-11-23",
+      "access_type": "متن FAQ ناشر بازخوانی شد",
+      "evidence_locator": "پاسخ سؤال Seer، خط 17",
+      "tool_refs": [
+        "turn754202096view0"
+      ],
+      "authority_scope": "FAQ ناشر؛ پاسخ محدود درباره Seer؛ رول‌بوک کامل نیست",
+      "baseline_source_ids": [
+        "C22"
+      ]
+    },
+    {
+      "id": "D13",
+      "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_rules-updated_for_BGG.pdf?337=",
+      "title": "ONUW Rulebook، فایل ناشر در دفتر مبنا",
+      "publisher": "Bezier Games",
+      "source_date": "©2015؛ تاریخ اصلاح نامعلوم",
+      "date_kind": "حق‌نشر",
+      "accessed_at": "2026-11-23",
+      "access_type": "بازبینی بصری فایل محلیِ قبلاً دریافت‌شده، صفحات 3 تا 6؛ دانلود تازه نشد",
+      "evidence_locator": "صفحه 3 Minion و Doppelgänger؛ صفحه 4 Robber/Troublemaker؛ صفحه 5 Tanner/Drunk/Insomniac؛ صفحه 6 Wake Order",
+      "tool_refs": [],
+      "authority_scope": "رول‌بوک پایه؛ داده بسته‌های دیگر منتقل نشود",
+      "baseline_source_ids": [
+        "C24"
+      ],
+      "reuse_note": "خلاصه نقش‌ها قبلاً در دفتر ثبت شده است؛ این delta متن کامل یا خلاصه تفصیلی را تکرار نمی‌کند."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "question_ids": [
+        "Q05"
+      ],
+      "kind": "provenance_resolved",
+      "claim": "ویدیوی آموزشی کاپو در کانال Don Complex به‌طور متقاطع شناسایی شد؛ انتشار آن ۲۱ اکتبر ۲۰۲۴ است.",
+      "sources": [
+        "D01",
+        "D02"
+      ],
+      "prior_contradiction": "پیش‌تر وجود آموزش اعلام شده بود ولی شناسه ویدیو و ناشر مستقیم تثبیت نشده بود.",
+      "decision": "نسخه آموزشی ۲۰۲۴ به‌عنوان پرونده منبع جدا ثبت شود؛ با برنامه فیلم‌نت ۲۰۲۵ همسان فرض نشود.",
+      "unresolved": "رونوشت، قواعد، ترکیب استاندارد، تقدم‌ها و تغییرات نسخه هنوز استخراج نشده‌اند.",
+      "confidence": "high_for_provenance_only",
+      "automatable_rule": false
+    },
+    {
+      "id": "F02",
+      "question_ids": [
+        "Q05"
+      ],
+      "kind": "source_attribution_rejected",
+      "claim": "ناشر عمومی ویدیوی 96U_uQMmnMQ، NetFilma است؛ انتساب آن به سازنده احراز نشده است.",
+      "sources": [
+        "D03"
+      ],
+      "prior_contradiction": "ممکن بود عنوان تبلیغاتی ویدیو به‌اشتباه شاهد اصلی فیلم‌نت/دن تلقی شود.",
+      "decision": "تا ارائه پیوند معتبر ناشر اصلی، از این ویدیو برای اثبات قواعد رسمی استفاده نشود.",
+      "unresolved": "مجوز و نسبت ناشر ویدیو با سازندگان نامعلوم است.",
+      "confidence": "high_for_visible_metadata",
+      "automatable_rule": false
+    },
+    {
+      "id": "F03",
+      "question_ids": [
+        "Q05"
+      ],
+      "kind": "search_result_misattribution_rejected",
+      "claim": "لینک c56p8hgRDXQ مربوط به رقابت لیگ دن است؛ آموزش مستقلی را در توضیحات معرفی می‌کند.",
+      "sources": [
+        "D04"
+      ],
+      "prior_contradiction": "نمایه جست‌وجو متن پست آموزش و لینک پست دیگری را کنار هم قرار داده بود.",
+      "decision": "این لینک به‌عنوان آموزش ثبت نشود؛ D01 جایگزین سرنخ آموزش است.",
+      "unresolved": "قواعد از خود این بازی استخراج نشده‌اند.",
+      "confidence": "high_for_metadata",
+      "automatable_rule": false
+    },
+    {
+      "id": "F04",
+      "question_ids": [
+        "Q12"
+      ],
+      "kind": "bounded_identity_resolution",
+      "claim": "پست ۹۰۷ مافیاپرشین تغییر نام سناریوی ناتو به تکاور را اعلام کرده است.",
+      "sources": [
+        "D05"
+      ],
+      "prior_contradiction": "نام سناریو ممکن بود با نقش ناتو یا عنوان برنامه تلویزیونی ادغام شود.",
+      "decision": "alias فقط در فضای نام Mafia Persian ثبت شود؛ ناتوی دیگر به این نسخه redirect نشود.",
+      "unresolved": "این پست درباره همه سناریوهای ناتو یا قوانین نقش ناتو ادعایی اثبات نمی‌کند.",
+      "confidence": "high_within_publisher_scope",
+      "automatable_rule": false
+    },
+    {
+      "id": "F05",
+      "question_ids": [
+        "Q09"
+      ],
+      "kind": "historical_variant_detail",
+      "claim": "پست ۹۱۹ بات، سوداگری با رویین‌تن را در دک ۱۲ نفره مجاز و در دک ۱۳ نفره نامجاز اعلام می‌کند.",
+      "sources": [
+        "D06"
+      ],
+      "prior_contradiction": "دفتر مبنا اندازه‌های ۱۰/۱۲/۱۳ را داشت ولی وابستگی این هدف مجاز به اندازه تثبیت نشده بود.",
+      "decision": "برای آن نسخه تاریخی، محدودیت هدف به preset وابسته است؛ به همه بازپرس‌ها تعمیم داده نشود.",
+      "unresolved": "اعتبار جاری، ترکیب کامل و اختلاف همان‌شب/شب‌بعد با این شاهد حل نمی‌شود.",
+      "confidence": "high_for_historical_post",
+      "automatable_rule": false
+    },
+    {
+      "id": "F06",
+      "question_ids": [
+        "Q13",
+        "Q14"
+      ],
+      "kind": "version_separation_confirmed",
+      "claim": "metadata و توضیح کانال لجندری، میتیک ده‌نفره را برای انتشارهای ۲۲ ژوئیه و ۵ اوت ۲۰۲۶ معرفی می‌کند.",
+      "sources": [
+        "D07",
+        "D08"
+      ],
+      "prior_contradiction": "سایت سازنده در دفتر مبنا دوازده‌نفره بود؛ فرض انتقال قواعد بین دو اندازه مجاز نبود.",
+      "decision": "هویت منبع ده‌نفره دقیق‌تر شد؛ ۱۲ و ۱۰ پرونده‌های جدا می‌مانند.",
+      "unresolved": "تاریخ انتشار ویدیو، تاریخ نسخه قوانین نیست؛ دک، اثرها و رونوشت ده‌نفره هنوز نامعلوم‌اند.",
+      "confidence": "high_for_metadata_only",
+      "automatable_rule": false
+    },
+    {
+      "id": "F07",
+      "question_ids": [
+        "Q28"
+      ],
+      "kind": "partial_vote_clarification",
+      "claim": "متن پایه Plotkin حذف را با رسیدن رأی یک نفر به اکثریت پیوند می‌دهد و پس از حذف وارد شب می‌شود.",
+      "sources": [
+        "D09"
+      ],
+      "prior_contradiction": "پرسش تساوی ممکن بود رأی‌گیری تک‌مرحله‌ای با بیشترین رأی را به متن تحمیل کند.",
+      "decision": "نبود اکثریت مجوز قرعه، حذف چندنفر یا پایان خودکار روز نیست؛ ادامه همان فرایند، استنباط تحریری از متن است.",
+      "unresolved": "برای رأی زمان‌دار، بن‌بست یا تساویِ روش رأی افزوده باید House Rule جدا ثبت شود.",
+      "confidence": "explicit_threshold_editorial_flow_inference",
+      "automatable_rule": false
+    },
+    {
+      "id": "F08",
+      "question_ids": [
+        "Q03"
+      ],
+      "kind": "conflict_confirmed",
+      "claim": "برای باقی‌ماندن دو مافیا و زودیاک، Farid مافیا و ویجیاتو زودیاک را برنده می‌داند.",
+      "sources": [
+        "D10",
+        "D11"
+      ],
+      "prior_contradiction": "اختلاف برد مستقل در دفتر باز بود؛ شاهد تازه نیز توافق ایجاد نکرد.",
+      "decision": "با رأی اکثریت منابع حل نشود؛ نسخه سازنده/حکم معتبر لازم است. متن Farid نیز نصاب کلی و مثال عددی ناسازگار دارد.",
+      "unresolved": "برد مرجع زودیاک، تعداد تفنگ و تقدم بمب/بلاک همچنان باز؛ قواعد دو صفحه قابل ادغام نیست.",
+      "confidence": "high_for_existence_of_conflict",
+      "automatable_rule": false
+    },
+    {
+      "id": "F09",
+      "question_ids": [
+        "Q30"
+      ],
+      "kind": "bounded_individual_result_clarification",
+      "claim": "FAQ لوونی درباره Seer می‌گوید برد روستا، او را در صورت زنده‌نماندن از برندگان فردی محسوب نمی‌کند.",
+      "sources": [
+        "D12"
+      ],
+      "prior_contradiction": "یک برنده تیمی ممکن بود خودکار به همه بازیکنان، زنده یا حذف‌شده، برد فردی بدهد.",
+      "decision": "نتیجه تیم و نتیجه فرد در مدل جدا بماند؛ این پاسخ فقط برای مورد صریح FAQ قطعی است.",
+      "unresolved": "قواعد کامل همه نقش‌ها، امتیازدهی و تعمیم به همه اعضا از FAQ تنها احراز نمی‌شود.",
+      "confidence": "high_for_seer_case",
+      "automatable_rule": false
+    },
+    {
+      "id": "F10",
+      "question_ids": [
+        "Q29"
+      ],
+      "kind": "unresolved_after_recheck",
+      "claim": "بازخوانی صفحات Minion و Tanner مسئله همپوشانی را به‌صورت حکم صریح مستقل پیدا نکرد.",
+      "sources": [
+        "D13"
+      ],
+      "prior_contradiction": "دو شرط برد باید برای حالت بدون گرگ و مرگ Tanner به قاعده واحد تبدیل شوند.",
+      "decision": "تفسیر خودکار تازه صادر نشد؛ ترکیب مورد سؤال تا حکم نسخه‌دار و آزمون مستقل باز است.",
+      "unresolved": "مثال ناشر یا پاسخ رسمی درباره همین ترکیب لازم است؛ قواعد اپ‌های مستقل شاهد اصلی نیستند.",
+      "confidence": "gap_statement_not_rule",
+      "automatable_rule": false
+    },
+    {
+      "id": "F11",
+      "question_ids": [
+        "Q31"
+      ],
+      "kind": "model_requirement_supported",
+      "claim": "صفحات تعویض کارت و کپی نقش، جداسازی هویت اولیه، کارت فعلی، نقش مؤثر و دانسته مشاهده‌شده را لازم می‌کنند.",
+      "sources": [
+        "D13"
+      ],
+      "prior_contradiction": "یک فیلد role می‌تواند اطلاعاتی را بازنویسی کند که بازیکن هرگز ندیده است.",
+      "decision": "این چهار جزء و نوبت مقرر شب جدا مدل شوند؛ پیشنهاد معماری است، نه نقل واژگان ناشر.",
+      "unresolved": "Golden Test جابه‌جایی‌ها، کپی‌ها و projection محرمانه هنوز لازم است؛ این پژوهش آزمون اجرا نکرد.",
+      "confidence": "editorial_model_inference_from_explicit_rules",
+      "automatable_rule": false
+    },
+    {
+      "id": "F12",
+      "question_ids": [
+        "Q24",
+        "Q25"
+      ],
+      "kind": "honest_unresolved",
+      "claim": "شناسه قابل انتساب جدیدی برای Coolly Teacher یا پناهبان به دست نیامد.",
+      "sources": [],
+      "prior_contradiction": "وسوسه جایگزینی نام شبیه می‌تواند سناریوی ساختگی بسازد.",
+      "decision": "نتایج منفی و املاهای بررسی‌شده در یادداشت مبنا حفظ شوند؛ ورود به کاتالوگ اجرایی ممنوع تا لینک/تصویر/شناسه معتبر.",
+      "unresolved": "عدم یافتن، اثبات نبودن منبع نیست؛ پژوهش گسترده قبلی بدون سرنخ تازه تکرار نمی‌شود.",
+      "confidence": "identity_unverified",
+      "automatable_rule": false
+    }
+  ],
+  "access_attempts": [
+    {
+      "url": "https://t.me/Rofagha_Kanal/629?embed=1",
+      "accessed_at": "2026-11-23",
+      "method": "public HTTP GET",
+      "result": "403؛ فایل PDF دریافت نشد",
+      "question_ids": [
+        "Q05"
+      ]
+    },
+    {
+      "url": "https://t.me/s/Rofagha_Kanal/640",
+      "accessed_at": "2026-11-23",
+      "method": "منبع قبلی/نمایه جست‌وجو",
+      "result": "وجود فایل گزارش‌شده؛ محتوا همچنان خوانده نشده",
+      "question_ids": [
+        "Q05"
+      ]
+    },
+    {
+      "url": "https://www.donclub.ir",
+      "accessed_at": "2026-11-23",
+      "method": "web open و public HTTP GET",
+      "result": "ابزار وب ناموفق؛ GET خطای 504",
+      "question_ids": [
+        "Q05"
+      ]
+    },
+    {
+      "url": "https://filmnet.ir/play/scRdpKx/p",
+      "accessed_at": "2026-11-23",
+      "method": "web open و public HTTP GET",
+      "result": "GET 200، پوسته HTML با عنوان فیلم‌نت؛ متن قوانین و لینک PDF قابل استفاده نبود؛ محتوا دیده نشد",
+      "question_ids": [
+        "Q05"
+      ]
+    },
+    {
+      "url": "https://gorgine.com/scenarios/capo/",
+      "accessed_at": "2026-11-23",
+      "method": "web open",
+      "result": "403؛ اشاره نمایه به PDF دلیل خواندن PDF نیست",
+      "question_ids": [
+        "Q05"
+      ]
+    },
+    {
+      "url": "https://mafialegendary.com/scenarios/%D9%85%DB%8C%D8%AA%DB%8C%DA%A9",
+      "accessed_at": "2026-11-23",
+      "method": "web open",
+      "result": "دسترسی تازه ناموفق؛ شاهد خوانده‌شده مبنا حفظ شد؛ صفحه تازه ادعا نشد",
+      "question_ids": [
+        "Q13"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=LhuB7gyFAaI",
+      "accessed_at": "2026-11-23",
+      "method": "metadata و مسیر عمومی captionTracks",
+      "result": "metadata خوانده شد، timedtext خالی؛ نه ویدیو و نه رونوشت بررسی نشده",
+      "question_ids": [
+        "Q05"
+      ]
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=65isyU7BgIA",
+      "accessed_at": "2026-11-23",
+      "method": "metadata و مسیر عمومی captionTracks",
+      "result": "metadata خوانده شد، timedtext خالی؛ قواعد ده‌نفره استخراج نشد",
+      "question_ids": [
+        "Q14"
+      ]
+    }
+  ],
+  "release_candidates": [
+    {
+      "candidate_key": "plotkin-werewolf-web-observed-2026-11-23",
+      "research_ids": [
+        "ww_plotkin"
+      ],
+      "source_ids": [
+        "C21",
+        "D09"
+      ],
+      "version_basis": "بخش قواعد پایه صفحه Plotkin در مشاهده ۲۰۲۶/۱۱/۲۳؛ گونه‌های Possible Variations خارج از این نسخه",
+      "evidence_level_now": "L1 با متن پایه خوانده‌شده؛ راهنمای داخلی کامل و اعتبارسنجی مستقل هنوز ساخته نشده",
+      "target_if_gates_pass": "L2 سپس L3؛ L4 فقط پس از Golden Test همان قواعد",
+      "open_questions": [
+        "Q28",
+        "Q34"
+      ],
+      "commitment_recommendation": "نخستین نامزد تکمیل پرونده، بدون وعده خودکار بودن فعلی"
+    },
+    {
+      "candidate_key": "onuw-base-publisher-copyright2015-artifact-c24",
+      "research_ids": [
+        "onuw_base_2015"
+      ],
+      "source_ids": [
+        "C24",
+        "C25",
+        "C26",
+        "C27"
+      ],
+      "version_basis": "فایل پایه ناشر C24 با ©۲۰۱۵؛ تاریخ ویرایش معلوم نیست؛ hash فایل هنگام بستن نسخه لازم است",
+      "evidence_level_now": "L1 با منابع اصلی خوانده‌شده و مکانیک‌های جزئی؛ Q29 و آزمون‌های Q31 باز",
+      "target_if_gates_pass": "L2/L3 برای محدوده دقیق بسته پایه؛ L4 فقط برای پوشش آزموده و صریح",
+      "open_questions": [
+        "Q29",
+        "Q31",
+        "Q34"
+      ],
+      "commitment_recommendation": "بسته‌های الحاقی و ترکیب‌های مبهم از عنوان نسخه پایه نتیجه‌گیری نشوند"
+    },
+    {
+      "candidate_key": "mafia-persian-classic10-source-observed-2026-11-23",
+      "research_ids": [
+        "fa_classic_mp10"
+      ],
+      "source_ids": [
+        "P01"
+      ],
+      "version_basis": "نسخه توصیف‌شده بات، نه کلاسیک جهانی",
+      "evidence_level_now": "L1 و قواعد جزئی",
+      "target_if_gates_pass": "L2 پس از بستن Q01؛ L3/L4 وابسته به اعتبارسنجی و آزمون",
+      "open_questions": [
+        "Q01",
+        "Q34"
+      ],
+      "commitment_recommendation": "نامزد فارسی کم‌دامنه‌تر برای تکمیل؛ وضعیت فعلی کامل نیست"
+    },
+    {
+      "candidate_key": "doncomplex-capo-teaching-2024-10-21",
+      "research_ids": [
+        "fa_capo"
+      ],
+      "source_ids": [
+        "D01",
+        "D02"
+      ],
+      "version_basis": "همان رویداد آموزشی ۲۰۲۴؛ نسخه فیلم‌نت ۲۰۲۵ و نسخه رفقا پرونده‌های مستقل تا اثبات همسانی",
+      "evidence_level_now": "L1، هویت/منبع؛ قواعد ویدیو خوانده نشده",
+      "target_if_gates_pass": "L2 فقط پس از استخراج زمان‌دار، بررسی نسخه و نمونه داوری؛ L4 اکنون قابل تعهد نیست",
+      "open_questions": [
+        "Q05",
+        "Q34"
+      ],
+      "commitment_recommendation": "تعهد فعلی فقط رکورد پژوهشی؛ اطمینان منبع با اطمینان قواعد اشتباه نشود"
+    },
+    {
+      "candidate_key": "legendary-mythic12-primary-roster-observed-2026-11-23",
+      "research_ids": [
+        "fa_mythic12"
+      ],
+      "source_ids": [
+        "P18a",
+        "P10",
+        "S08"
+      ],
+      "version_basis": "فهرست ۱۲نفره سایت سازنده؛ قواعد آموزشی مافیاپرشین نسبت ثانویه دارند",
+      "evidence_level_now": "L1 با نقش‌های شناسایی‌شده و شرح جزئی ثانویه",
+      "target_if_gates_pass": "L2 پس از قاعده‌نامه اصلی/تطبیق نقش‌به‌نقش؛ سپس L3 و آزمون",
+      "open_questions": [
+        "Q13",
+        "Q34"
+      ],
+      "commitment_recommendation": "قواعد ثانویه با برچسب روشن؛ هم‌نامی مجوز ادغام با ده‌نفره نیست"
+    },
+    {
+      "candidate_key": "legendary-mythic10-tournament-2026-07-22",
+      "research_ids": [
+        "fa_mythic10"
+      ],
+      "source_ids": [
+        "P19",
+        "D07",
+        "D08"
+      ],
+      "version_basis": "شرح رسمی ویدیوی تورنمنت؛ این تاریخ، تاریخ نسخه قواعد نیست",
+      "evidence_level_now": "L1 فقط هویت و تعداد اعلام‌شده",
+      "target_if_gates_pass": "سطح هدف تا استخراج دک و قواعد قابل تثبیت نیست",
+      "open_questions": [
+        "Q14",
+        "Q34"
+      ],
+      "commitment_recommendation": "به‌عنوان سناریوی آماده اجرا یا خودکار منتشر نشود"
+    },
+    {
+      "candidate_key": "mafia-persian-bazpors-historical-post919",
+      "research_ids": [
+        "fa_bazpors"
+      ],
+      "source_ids": [
+        "P08",
+        "D06"
+      ],
+      "version_basis": "اصلاح تاریخی پست ۹۱۹ جدا از متن متغیر وب؛ همسانی نسخه فعلی نامعلوم",
+      "evidence_level_now": "L1 با محدودیت هدف مستند در همان پست",
+      "target_if_gates_pass": "L2 پس از تثبیت نسخه، دک و زمان خرید؛ سپس آزمون",
+      "open_questions": [
+        "Q09",
+        "Q34"
+      ],
+      "commitment_recommendation": "دو منبع تاریخی/فعلی در یک نسخه اجرایی آمیخته نشوند"
+    },
+    {
+      "candidate_key": "zodiac-publisher-edition-unresolved",
+      "research_ids": [
+        "fa_zodiac"
+      ],
+      "source_ids": [
+        "P06",
+        "P22",
+        "S03a",
+        "D10",
+        "D11"
+      ],
+      "version_basis": "فصل/ویرایش سازنده هنوز تثبیت نشده؛ این کلید صف پژوهش است و نسخه محصول نیست",
+      "evidence_level_now": "L1 و چند تفسیر ناسازگار",
+      "target_if_gates_pass": "تا تعیین مرجع و حل اختلاف، هدف اجرای خودکار قابل تعهد نیست",
+      "open_questions": [
+        "Q03",
+        "Q34"
+      ],
+      "commitment_recommendation": "پیروزی مستقل و اثر تفنگ از تفسیر انتخابی پنهان ساخته نشود"
+    }
+  ],
+  "release_decision": "این فهرست پیشنهاد ترتیب تکمیل است، نه تعهد تعداد یا مجوز انتشار ناقص. تعهد نسخه/سطح پس از بسته شدن شواهد در release-catalog ثبت شود؛ قابلیت ضروری تاییدشده به بعد از انتشار موکول نشود.",
+  "copyright_handling": "خلاصه‌های تفصیلی دفتر مبنا تکرار نشده‌اند. ادعاهای تازه کوتاه‌اند؛ لینک و محل شاهد جای بازتولید رول‌بوک/نریشن را گرفته است. این delta مجوز بازنشر دارایی یا متن منبع نیست.",
+  "tests": "هیچ آزمون قواعد، محصول یا Golden Test توسط این گذر پژوهشی اجرا نشده است.",
+  "next_actions": [
+    {
+      "priority": "P0",
+      "question_ids": [
+        "Q03",
+        "Q09",
+        "Q19",
+        "Q29",
+        "Q31"
+      ],
+      "action": "برای هر مورد، یک وضعیت ورودی و دو خروجی متعارض بنویسید؛ حکم نسخه‌دار لازم است. سؤال از سازنده نیازمند اختیار مستقل ارسال است و اینجا انجام نشده."
+    },
+    {
+      "priority": "P1",
+      "question_ids": [
+        "Q05",
+        "Q13",
+        "Q14"
+      ],
+      "action": "نسخه مجاز قابل دسترسی از آموزش/رونوشت یا رول‌بوک تهیه و با timecode یا بند مشخص استخراج شود؛ تغییر نام/تعداد جای استخراج قواعد نیست."
+    },
+    {
+      "priority": "P1",
+      "question_ids": [
+        "Q32",
+        "Q34"
+      ],
+      "action": "پیش از انتشار، پرونده هر نامزد به نسخه و سطح قابل اثبات بسته شود و وضعیت حقوق محتوا جدا ثبت شود."
+    }
+  ]
+}

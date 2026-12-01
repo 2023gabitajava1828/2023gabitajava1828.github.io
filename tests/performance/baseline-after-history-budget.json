@@ -1,0 +1,373 @@
+{
+  "observedAt": "2026-11-23T18:08:56.660Z",
+  "environment": "Node 24.22.3, Vite SSR, linux/x64",
+  "note": "Single-run shared-sandbox wall-time baseline. Excludes storage, encryption, DOM, browser scheduling and cross-thread transfer; not a device certification.",
+  "historyPolicy": "budgeted-v1",
+  "limits": {
+    "jsonDepth": 32,
+    "jsonNodes": 500000,
+    "jsonStringUnits": 16777216,
+    "scenarioStringUnits": 1048576,
+    "predicateDepth": 16,
+    "predicateNodes": 2000,
+    "evaluationSteps": 100000,
+    "resolvedEffects": 2000,
+    "historyCheckpoints": 50
+  },
+  "profiles": [
+    {
+      "profile": "100-players-100-votes",
+      "playerCount": 100,
+      "resourceCount": 1,
+      "acceptedCommands": 100,
+      "failure": null,
+      "checkpoints": [
+        {
+          "commands": 20,
+          "snapshot": {
+            "nodes": 89146,
+            "stringUnits": 835116,
+            "bytes": 1346330
+          },
+          "history": {
+            "nodes": 86940,
+            "stringUnits": 814180,
+            "bytes": 1312725
+          },
+          "undoCount": 22,
+          "redoCount": 0,
+          "eventLogBytes": 710710,
+          "maxEventBytes": 33469,
+          "historyTrimWarnings": 0,
+          "validationMs": 68.37,
+          "valid": true,
+          "meanMs": 108.59,
+          "p50Ms": 92.87,
+          "p95Ms": 300.44,
+          "maxMs": 300.44
+        },
+        {
+          "commands": 50,
+          "snapshot": {
+            "nodes": 98653,
+            "stringUnits": 934171,
+            "bytes": 1495013
+          },
+          "history": {
+            "nodes": 96327,
+            "stringUnits": 911945,
+            "bytes": 1459518
+          },
+          "undoCount": 23,
+          "redoCount": 0,
+          "eventLogBytes": 1667815,
+          "maxEventBytes": 33469,
+          "historyTrimWarnings": 27,
+          "validationMs": 55.45,
+          "valid": true,
+          "meanMs": 160.32,
+          "p50Ms": 163.36,
+          "p95Ms": 275.77,
+          "maxMs": 367.07
+        },
+        {
+          "commands": 80,
+          "snapshot": {
+            "nodes": 99953,
+            "stringUnits": 953518,
+            "bytes": 1517993
+          },
+          "history": {
+            "nodes": 97507,
+            "stringUnits": 930002,
+            "bytes": 1480608
+          },
+          "undoCount": 22,
+          "redoCount": 0,
+          "eventLogBytes": 2681620,
+          "maxEventBytes": 34707,
+          "historyTrimWarnings": 57,
+          "validationMs": 54.01,
+          "valid": true,
+          "meanMs": 148.65,
+          "p50Ms": 135.37,
+          "p95Ms": 256.36,
+          "maxMs": 367.07
+        },
+        {
+          "commands": 100,
+          "snapshot": {
+            "nodes": 99045,
+            "stringUnits": 949137,
+            "bytes": 1506211
+          },
+          "history": {
+            "nodes": 96519,
+            "stringUnits": 924760,
+            "bytes": 1467563
+          },
+          "undoCount": 21,
+          "redoCount": 0,
+          "eventLogBytes": 3389009,
+          "maxEventBytes": 35972,
+          "historyTrimWarnings": 77,
+          "validationMs": 51.83,
+          "valid": true,
+          "meanMs": 145.73,
+          "p50Ms": 133.74,
+          "p95Ms": 247.8,
+          "maxMs": 367.07
+        }
+      ],
+      "finalSnapshot": {
+        "nodes": 99045,
+        "stringUnits": 949137,
+        "bytes": 1506211
+      },
+      "finalUndoCount": 21,
+      "eventLogBytes": 3389009,
+      "maxEventBytes": 35972,
+      "historyTrimWarnings": 77,
+      "meanMs": 145.73,
+      "p50Ms": 133.74,
+      "p95Ms": 247.8,
+      "maxMs": 367.07
+    },
+    {
+      "profile": "100-players-5-abilities-100-intents",
+      "playerCount": 100,
+      "resourceCount": 500,
+      "acceptedCommands": 100,
+      "failure": null,
+      "checkpoints": [
+        {
+          "commands": 20,
+          "snapshot": {
+            "nodes": 97723,
+            "stringUnits": 955340,
+            "bytes": 1473263
+          },
+          "history": {
+            "nodes": 92603,
+            "stringUnits": 904898,
+            "bytes": 1395380
+          },
+          "undoCount": 10,
+          "redoCount": 0,
+          "eventLogBytes": 1572423,
+          "maxEventBytes": 71407,
+          "historyTrimWarnings": 11,
+          "validationMs": 67.63,
+          "valid": true,
+          "meanMs": 141.56,
+          "p50Ms": 157.62,
+          "p95Ms": 197.32,
+          "maxMs": 197.32
+        },
+        {
+          "commands": 50,
+          "snapshot": {
+            "nodes": 95990,
+            "stringUnits": 959229,
+            "bytes": 1463424
+          },
+          "history": {
+            "nodes": 90480,
+            "stringUnits": 903897,
+            "bytes": 1378821
+          },
+          "undoCount": 9,
+          "redoCount": 0,
+          "eventLogBytes": 3818793,
+          "maxEventBytes": 78127,
+          "historyTrimWarnings": 41,
+          "validationMs": 121.38,
+          "valid": true,
+          "meanMs": 184.79,
+          "p50Ms": 167.56,
+          "p95Ms": 322.76,
+          "maxMs": 601.97
+        },
+        {
+          "commands": 80,
+          "snapshot": {
+            "nodes": 103400,
+            "stringUnits": 1052139,
+            "bytes": 1591104
+          },
+          "history": {
+            "nodes": 97500,
+            "stringUnits": 991917,
+            "bytes": 1499781
+          },
+          "undoCount": 9,
+          "redoCount": 0,
+          "eventLogBytes": 6266763,
+          "maxEventBytes": 84847,
+          "historyTrimWarnings": 71,
+          "validationMs": 83.09,
+          "valid": true,
+          "meanMs": 196.71,
+          "p50Ms": 179.6,
+          "p95Ms": 307.77,
+          "maxMs": 601.97
+        },
+        {
+          "commands": 100,
+          "snapshot": {
+            "nodes": 97091,
+            "stringUnits": 998664,
+            "bytes": 1502435
+          },
+          "history": {
+            "nodes": 90931,
+            "stringUnits": 935180,
+            "bytes": 1406628
+          },
+          "undoCount": 8,
+          "redoCount": 0,
+          "eventLogBytes": 8010765,
+          "maxEventBytes": 89334,
+          "historyTrimWarnings": 91,
+          "validationMs": 76.08,
+          "valid": true,
+          "meanMs": 194.35,
+          "p50Ms": 179.6,
+          "p95Ms": 300.53,
+          "maxMs": 601.97
+        }
+      ],
+      "finalSnapshot": {
+        "nodes": 97091,
+        "stringUnits": 998664,
+        "bytes": 1502435
+      },
+      "finalUndoCount": 8,
+      "eventLogBytes": 8010765,
+      "maxEventBytes": 89334,
+      "historyTrimWarnings": 91,
+      "meanMs": 194.35,
+      "p50Ms": 179.6,
+      "p95Ms": 300.53,
+      "maxMs": 601.97
+    },
+    {
+      "profile": "100-players-100-large-notes",
+      "playerCount": 100,
+      "resourceCount": 1,
+      "acceptedCommands": 100,
+      "failure": null,
+      "checkpoints": [
+        {
+          "commands": 20,
+          "snapshot": {
+            "nodes": 22114,
+            "stringUnits": 2155371,
+            "bytes": 2281717
+          },
+          "history": {
+            "nodes": 19928,
+            "stringUnits": 1934928,
+            "bytes": 2048725
+          },
+          "undoCount": 5,
+          "redoCount": 0,
+          "eventLogBytes": 3004288,
+          "maxEventBytes": 240312,
+          "historyTrimWarnings": 8,
+          "validationMs": 36.6,
+          "valid": true,
+          "meanMs": 102.33,
+          "p50Ms": 100.23,
+          "p95Ms": 235.02,
+          "maxMs": 235.02
+        },
+        {
+          "commands": 50,
+          "snapshot": {
+            "nodes": 10627,
+            "stringUnits": 2557233,
+            "bytes": 2617492
+          },
+          "history": {
+            "nodes": 8351,
+            "stringUnits": 2036250,
+            "bytes": 2083540
+          },
+          "undoCount": 2,
+          "redoCount": 0,
+          "eventLogBytes": 14878528,
+          "maxEventBytes": 541272,
+          "historyTrimWarnings": 38,
+          "validationMs": 95.42,
+          "valid": true,
+          "meanMs": 129.77,
+          "p50Ms": 135.18,
+          "p95Ms": 225.69,
+          "maxMs": 245.93
+        },
+        {
+          "commands": 80,
+          "snapshot": {
+            "nodes": 6726,
+            "stringUnits": 2450755,
+            "bytes": 2488649
+          },
+          "history": {
+            "nodes": 4360,
+            "stringUnits": 1629232,
+            "bytes": 1653737
+          },
+          "undoCount": 1,
+          "redoCount": 0,
+          "eventLogBytes": 35781568,
+          "maxEventBytes": 842232,
+          "historyTrimWarnings": 68,
+          "validationMs": 46.27,
+          "valid": true,
+          "meanMs": 144.23,
+          "p50Ms": 149.54,
+          "p95Ms": 250.34,
+          "maxMs": 264.28
+        },
+        {
+          "commands": 100,
+          "snapshot": {
+            "nodes": 6906,
+            "stringUnits": 3051836,
+            "bytes": 3090573
+          },
+          "history": {
+            "nodes": 4480,
+            "stringUnits": 2029953,
+            "bytes": 2055019
+          },
+          "undoCount": 1,
+          "redoCount": 0,
+          "eventLogBytes": 54732944,
+          "maxEventBytes": 1042876,
+          "historyTrimWarnings": 88,
+          "validationMs": 54.2,
+          "valid": true,
+          "meanMs": 147.1,
+          "p50Ms": 149.72,
+          "p95Ms": 250.34,
+          "maxMs": 264.28
+        }
+      ],
+      "finalSnapshot": {
+        "nodes": 6906,
+        "stringUnits": 3051836,
+        "bytes": 3090573
+      },
+      "finalUndoCount": 1,
+      "eventLogBytes": 54732944,
+      "maxEventBytes": 1042876,
+      "historyTrimWarnings": 88,
+      "meanMs": 147.1,
+      "p50Ms": 149.72,
+      "p95Ms": 250.34,
+      "maxMs": 264.28
+    }
+  ]
+}

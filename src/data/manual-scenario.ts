@@ -1,0 +1,70 @@
+import type { ScenarioDefinition, RoleDefinition, TeamDefinition } from '../domain/types';
+export const manualTeams: readonly TeamDefinition[] = [
+  { id: 'citizens', name: { fa: 'شهروند', en: 'Town' }, symbol: 'shield' },
+  { id: 'mafia', name: { fa: 'مافیا', en: 'Mafia' }, symbol: 'mask' },
+  { id: 'independent', name: { fa: 'مستقل', en: 'Independent' }, symbol: 'star' },
+];
+const role = (id: string, fa: string, en: string, teamId: string, iconId: string): RoleDefinition => ({
+  id,
+  name: { fa, en },
+  description: {
+    fa: 'نقش پایه برای ترکیب شخصی. توانایی و نتیجه را بر اساس قواعد انتخابی خود ثبت کنید.',
+    en: 'A base role for your custom composition. Record abilities and outcomes under your chosen rules.',
+  },
+  teamId,
+  iconId,
+  minCopies: 0,
+  maxCopies: null,
+  requiresRoleIds: [],
+  excludesRoleIds: [],
+  abilities: [],
+  ruleRefs: [],
+});
+export const manualScenario: ScenarioDefinition = {
+  schemaVersion: 1,
+  engineContract: '1.0.0',
+  id: 'custom-manual',
+  familyId: 'custom',
+  version: '1.0.0',
+  name: { fa: 'ترکیب شخصی', en: 'Custom composition' },
+  description: {
+    fa: 'مدیریت دستی با قواعدی که خودتان تعیین می‌کنید. این ترکیب به یک سناریوی رسمی نسبت داده نمی‌شود.',
+    en: 'Manual moderation under the rules you choose. This is not attributed to an official scenario.',
+  },
+  requiredCapabilities: [],
+  execution: 'manual',
+  teams: manualTeams,
+  roles: [
+    role('citizen', 'شهروند ساده', 'Citizen', 'citizens', 'users'),
+    role('mafia', 'مافیای ساده', 'Mafia member', 'mafia', 'mask'),
+    role('independent', 'نقش مستقل', 'Independent role', 'independent', 'star'),
+  ],
+  phases: [
+    {
+      id: 'day',
+      name: { fa: 'روز', en: 'Day' },
+      kind: 'day',
+      wakeOrder: [],
+      collectionOrder: [],
+      resolution: 'manual',
+      effectOrder: [],
+      transitions: [{ to: 'night', when: { op: 'literal', value: true }, ruleRefs: [] }],
+      requiresAnnouncement: true,
+    },
+    {
+      id: 'night',
+      name: { fa: 'شب', en: 'Night' },
+      kind: 'night',
+      wakeOrder: [],
+      collectionOrder: [],
+      resolution: 'manual',
+      effectOrder: [],
+      transitions: [{ to: 'day', when: { op: 'literal', value: true }, ruleRefs: [] }],
+      requiresAnnouncement: true,
+    },
+  ],
+  initialPhaseId: 'day',
+  presets: [],
+  winRules: [],
+  provenance: { kind: 'user', sources: [], unresolved: [], declaredRulesStatus: 'custom' },
+};

@@ -1,0 +1,141 @@
+
+> mafia-platform@0.1.0-internal format
+> prettier --write src tests scripts *.ts *.json docs quality/*.md
+
+src/app/App.tsx 229ms
+src/app/AppProvider.tsx 89ms
+src/app/draftQueue.ts 29ms
+src/app/engineClient.ts 49ms
+src/app/history.ts 6ms
+src/app/public-channel.ts 26ms
+src/app/setup.ts 7ms
+src/app/statistics.ts 53ms
+src/app/useDraft.ts 9ms
+src/app/useGameCalculation.ts 8ms
+src/app/useModeratorNote.ts 20ms
+src/app/utilities.ts 9ms
+src/app/validation.ts 23ms
+src/data/manual-scenario.ts 6ms
+src/data/research.generated.json 226ms
+src/data/workshop-scenario.ts 11ms
+src/domain/engine.ts 57ms
+src/domain/engine.worker.ts 9ms
+src/domain/history.ts 7ms
+src/domain/index.ts 1ms
+src/domain/projections.ts 7ms
+src/domain/replay.ts 6ms
+src/domain/resolver.ts 36ms
+src/domain/rules.ts 12ms
+src/domain/safety.ts 8ms
+src/domain/targets.ts 6ms
+src/domain/types.ts 20ms
+src/domain/validation.ts 213ms
+src/features/BackupPanel.tsx 45ms
+src/features/BuilderPage.tsx 145ms
+src/features/catalog/BuilderControls.tsx 96ms
+src/features/catalog/builtins.ts 2ms
+src/features/catalog/catalog.css 41ms
+src/features/catalog/DossierPanel.tsx 16ms
+src/features/catalog/drafts.ts 3ms
+src/features/catalog/packages.ts 18ms
+src/features/catalog/research.ts 2ms
+src/features/Dashboard.tsx 15ms
+src/features/GameHistory.tsx 14ms
+src/features/GamePage.tsx 51ms
+src/features/GroupsPage.tsx 29ms
+src/features/LearningPage.tsx 7ms
+src/features/LibraryPage.tsx 44ms
+src/features/ModeratorControls.tsx 60ms
+src/features/PrivateCards.tsx 19ms
+src/features/PublicDisplay.tsx 13ms
+src/features/SettingsPage.tsx 24ms
+src/features/SetupPage.tsx 27ms
+src/features/StatsPage.tsx 28ms
+src/main.tsx 1ms
+src/offline/client.ts 4ms
+src/offline/service-worker.template.js 19ms
+src/release/gates.ts 5ms
+src/storage/backup.ts 18ms
+src/storage/crypto.ts 16ms
+src/storage/errors.ts 3ms
+src/storage/index.ts 1ms (unchanged)
+src/storage/json.ts 12ms
+src/storage/operation.ts 3ms
+src/storage/schema.ts 9ms
+src/storage/store.ts 118ms
+src/storage/types.ts 10ms
+src/ui/components.tsx 10ms
+src/ui/DocumentReader.tsx 6ms
+src/ui/engineMessages.ts 8ms
+src/ui/Icons.tsx 7ms
+src/ui/noticeContext.tsx 2ms
+src/ui/preferences.tsx 9ms
+src/ui/styles.css 139ms
+src/ui/Timer.tsx 7ms
+src/ui/WorkspaceGate.tsx 7ms
+tests/app/draftQueue.test.ts 15ms
+tests/app/engineClient.test.ts 22ms
+tests/app/public-channel.test.ts 15ms
+tests/app/record-identity.test.ts 14ms
+tests/app/release-gates.test.ts 4ms
+tests/app/setup.test.ts 5ms
+tests/app/statistics.test.ts 28ms
+tests/app/utilities.test.ts 3ms
+tests/app/validation.test.ts 18ms
+tests/catalog/packages.test.ts 13ms
+tests/domain/compatibility.test.ts 3ms (unchanged)
+tests/domain/corrections.test.ts 10ms
+tests/domain/engine.test.ts 19ms
+tests/domain/fixtures.ts 9ms
+tests/domain/history-policy.test.ts 7ms
+tests/domain/phase-guard.test.ts 6ms
+tests/domain/public-labels.test.ts 3ms
+tests/domain/rules.test.ts 8ms
+tests/domain/sequential-fixtures.ts 6ms
+tests/domain/sequential.test.ts 22ms
+tests/domain/validation.test.ts 8ms
+tests/integration/app-provider.test.ts 22ms
+tests/integration/domain-storage.test.ts 10ms
+tests/integration/game-note-backup.test.ts 14ms
+tests/integration/hookHarness.ts 10ms
+tests/integration/moderator-note.test.ts 20ms
+tests/offline/service-worker.test.mjs 11ms
+tests/performance/backup-budget-after.json 1ms (unchanged)
+tests/performance/backup-budget-probe.json 1ms (unchanged)
+tests/performance/baseline-after-history-budget.json 6ms (unchanged)
+tests/performance/baseline-before-history-budget.json 3ms
+tests/performance/probe-backup-budget.mjs 8ms
+tests/performance/run-domain-baseline.mjs 12ms
+tests/scenarios/workshop.test.ts 34ms
+tests/storage/async-history.test.ts 15ms
+tests/storage/backup-budget.test.ts 12ms
+tests/storage/backup.test.ts 27ms
+tests/storage/encryption.test.ts 14ms
+tests/storage/helpers.ts 4ms
+tests/storage/migration.test.ts 12ms
+tests/storage/repository.test.ts 27ms
+tests/storage/reset.test.ts 8ms
+scripts/build-offline.mjs 4ms
+scripts/check-assets.mjs 3ms
+scripts/check-theme-contrast.mjs 7ms
+scripts/collect-licenses.mjs 3ms
+scripts/release-gate.mjs 3ms
+scripts/sync-research.mjs 4ms
+vite.config.ts 1ms (unchanged)
+vitest.config.ts 1ms (unchanged)
+package-lock.json 9ms (unchanged)
+package.json 1ms (unchanged)
+tsconfig.json 1ms (unchanged)
+docs/approved-decisions.md 36ms
+docs/asset-provenance.md 4ms (unchanged)
+docs/engine-contract.md 104ms
+docs/github-pages-release.md 7ms (unchanged)
+docs/implementation-plan.md 22ms
+docs/open-issues.md 7ms
+docs/progress.md 2ms (unchanged)
+docs/statistics-contract.md 11ms (unchanged)
+docs/storage-contract.md 50ms
+docs/worker-contract.md 18ms
+docs/workshop-rules.md 36ms
+quality/app-audit.md 45ms
+quality/storage-evidence.md 24ms

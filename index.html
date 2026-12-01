@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#111114" />
+    <meta
+      name="description"
+      content="مدیریت محلی بازی مافیا، نقش‌ها و سناریوها. اطلاعات بازی در مرورگر شما می‌ماند."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>میز مافیا | مدیریت بازی</title>
+    <style>
+      .startup {
+        box-sizing: border-box;
+        min-height: 100dvh;
+        padding: 32px 24px;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 16px;
+        color: #f8f3f5;
+        background: #111114;
+        font:
+          16px/1.9 Tahoma,
+          Arial,
+          sans-serif;
+        text-align: center;
+      }
+      .startup h1,
+      .startup p {
+        margin: 0;
+      }
+      .startup a {
+        padding: 8px 20px;
+        border: 1px solid currentColor;
+        border-radius: 12px;
+        color: #efb4c5;
+      }
+      .startup a:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main class="startup">
+        <h1>میز مافیا</h1>
+        <p role="status">در حال باز شدن برنامه…</p>
+        <p>اگر صفحه باز نشد، دوباره بارگذاری کن.</p>
+        <a href="">بارگذاری دوباره</a>
+        <noscript>
+          <p>برای اجرای برنامه، جاوااسکریپت مرورگر باید فعال باشد.</p>
+        </noscript>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

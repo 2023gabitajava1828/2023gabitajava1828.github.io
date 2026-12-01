@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-23",
+  "renderer": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+  "source": {
+    "path": "public/icon.svg",
+    "sha256": "c6818ebea4856d24502147583b467ed5dae66654df5c214c64194d23f2b37b56"
+  },
+  "method": "SVG export at explicit integer width/height; no image resampling or downloaded artwork",
+  "repeat192ByteIdentical": true,
+  "manifestPurpose": "any; unchanged",
+  "safeArea": "The central fedora and mask fit inside the centered 80%-diameter circle. Outer corner flourishes are decorative.",
+  "outputs": [
+    {
+      "path": "public/icon-180.png",
+      "width": 180,
+      "height": 180,
+      "bytes": 7309,
+      "sha256": "97c62c9ab7f77189745ff3e806b892aec1cf4bacd541d0accbf20086c180e0f2"
+    },
+    {
+      "path": "public/icon-192.png",
+      "width": 192,
+      "height": 192,
+      "bytes": 7551,
+      "sha256": "53ba0f82b679d1f5a44a5900e313654716cdd9f27d15bbc08de2153957f0662a"
+    },
+    {
+      "path": "public/icon-512.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 17912,
+      "sha256": "dc61a1e698817a5ef768b0f1c04e8709998e12c3fcdb3568b323fd66ea091a94"
+    }
+  ]
+}

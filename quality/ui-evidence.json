@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "userFacingDate": "2026-11-23",
+  "userTimezone": "America/Los_Angeles",
+  "phase": "internal-development",
+  "baselineCommit": "734b2201da4665f733a272695d0aa07f2023f50f",
+  "publicReleaseAllowed": false,
+  "sourceFingerprint": "6cee403e32edb337f36b8e7e61f4b0170a331872cbb9edc77b5b594a1df57db8",
+  "sourceInputs": [
+    {
+      "path": "src/app/App.tsx",
+      "sha256": "07823d3e975ddf277976d08981bb914dace0d12ced3eb23983c691e17d20bea8"
+    },
+    {
+      "path": "src/app/AppProvider.tsx",
+      "sha256": "438369e0a3d0aebf9177d6777b7d85fcd7cbe71d54ab915338a101b133b0a0d6"
+    },
+    {
+      "path": "src/app/draftQueue.ts",
+      "sha256": "df0610048098828492488b2b5203e2077ce98c94d691c2abc9cf1cbfbe6b7fa2"
+    },
+    {
+      "path": "src/app/engineClient.ts",
+      "sha256": "cc118652a90fcdae43cbea276601ff7c2ff78726427b556b9f9b20caa6a8feca"
+    },
+    {
+      "path": "src/app/history.ts",
+      "sha256": "3546de9ac288c5109b164f8209ab690774d59c3cc1725ae1d5cf619dcbd11bbe"
+    },
+    {
+      "path": "src/app/public-channel.ts",
+      "sha256": "f433275cc8ac55d0598414a4b169b96ac707722950dfeac4590763203c8a4c01"
+    },
+    {
+      "path": "src/app/setup.ts",
+      "sha256": "b3e21f1c6a8f88eb978661cfee71e6780c4535a1c899becc6bcd47856898a808"
+    },
+    {
+      "path": "src/app/statistics.ts",
+      "sha256": "1dfe08a210f959d855743295f40bcd83b0f03d60a7fa40a7c901284978dc82d7"
+    },
+    {
+      "path": "src/app/useDraft.ts",
+      "sha256": "c5ae4507a8e08e6134c922dc45321c017213f7dafab30b8d823695f5e967a1d6"
+    },
+    {
+      "path": "src/app/useGameCalculation.ts",
+      "sha256": "76300602e2bc50746a5bd47c37ef9e51f13808a1275011ec7f489bebd99cac4b"
+    },
+    {
+      "path": "src/app/useModeratorNote.ts",
+      "sha256": "62b4b70364fafcc4424574f53ab59ee8d766a91e5c111327bc30a2bf6ac40ae0"
+    },
+    {
+      "path": "src/app/utilities.ts",
+      "sha256": "cae3a094449659192ca824c43ea37de13b80b3c26dea270357aa9eb937831e5b"
+    },
+    {
+      "path": "src/app/validation.ts",
+      "sha256": "e3efdbc7aa3046edd72e62447d00c7a635d6dc8c3f1849b45fe37e13191a5942"
+    },
+    {
+      "path": "src/data/manual-scenario.ts",
+      "sha256": "d88daeb8c9d8398047260db314c4fe4d6e41dc7e4641c95e548c679c3b822813"
+    },
+    {
+      "path": "src/data/research.generated.json",
+      "sha256": "e61852167d35de55ca107054b8e4cc4c71f175350a2e355a71adf33c469f160b"
+    },
+    {
+      "path": "src/data/workshop-scenario.ts",
+      "sha256": "a5d97ddf15eb1e85ba52aa9e1de9631371c81c5c2972d6415654c02b249aaa57"
+    },
+    {
+      "path": "src/domain/engine.ts",
+      "sha256": "5a82f2c3311d5850066fc203ae8618504e23656f7915b893b8ae2471b2fa6cef"
+    },
+    {
+      "path": "src/domain/engine.worker.ts",
+      "sha256": "2051e8feed0deb61b9b044f848b79408b4958dfb33e97c09c03bea371f89959d"
+    },
+    {
+      "path": "src/domain/generated/helpers.js",
+      "sha256": "dc86f70c2fcfa6bb9aff315a018868bd96b11580fb596830f3c150a7afa30f21"
+    },
+    {
+      "path": "src/domain/generated/validators.d.ts",
+      "sha256": "30c001c0c0022e8d49b823af6c0403d62c7de9838cfa7b80035b96cc39c8b929"
+    },
+    {
+      "path": "src/domain/generated/validators.js",
+      "sha256": "cd6ec786dc1725318927d5751295e7f27a4bd3b989b870b807ee76af8737117c"
+    },
+    {
+      "path": "src/domain/history.ts",
+      "sha256": "00a99ed0ad2d95d30e10838f86c587e938743dd7bbb0f917aa07316c1be245d0"
+    },
+    {
+      "path": "src/domain/index.ts",
+      "sha256": "055e922dfc3b48901dff943f41274861fefd2dedee97c709adca7f35661911d5"
+    },
+    {
+      "path": "src/domain/projections.ts",
+      "sha256": "8a824369acd234827ce962f9187d450df50814b0fde8412a5d6a0df5593930eb"
+    },
+    {
+      "path": "src/domain/replay.ts",
+      "sha256": "cdc0e6b8034a12f6c0e4a8895b224ac97f733409089b768ef460f43590ee9035"
+    },
+    {
+      "path": "src/domain/resolver.ts",
+      "sha256": "f4429cf4cdcc8e16dade6963a7215d40d09e942af740d4f4d6ca3abca642053a"
+    },
+    {
+      "path": "src/domain/rules.ts",
+      "sha256": "8241b85b37d3aab2d3ed9fa1cd997cb529c8a6d4e99584ea9f6238f7993c8240"
+    },
+    {
+      "path": "src/domain/safety.ts",
+      "sha256": "85d820006e7cd3772a61d0272046aa681613a511f22ebeea89aba726342e50f9"
+    },
+    {
+      "path": "src/domain/targets.ts",
+      "sha256": "46fe3ac2e6bea5b0af30ecf66c5318d266742b9587f07fdc938d8dc7fe04e6be"
+    },
+    {
+      "path": "src/domain/types.ts",
+      "sha256": "8cbc794417fedcd1ddc28e51fb09bca19a14930c074f7849311ae2fcd8442e05"
+    },
+    {
+      "path": "src/domain/validation.ts",
+      "sha256": "fc7ccc52a41f739036139c1e0192ae37dd9ffa00ca37914f4b7f7f4578af2912"
+    },
+    {
+      "path": "src/features/BackupPanel.tsx",
+      "sha256": "d386643239988a4f1c8bf8775811d7400e9dfbd6742033fccb2fb80ab689aac6"
+    },
+    {
+      "path": "src/features/BuilderPage.tsx",
+      "sha256": "b621ce7c2296ed1d6df275451053ab889ebecac4e3c119b34798325cb21b460c"
+    },
+    {
+      "path": "src/features/Dashboard.tsx",
+      "sha256": "146003f8b35950320b04373ea54c03c0fd7f1868456e60b90fa3c0e52031dac5"
+    },
+    {
+      "path": "src/features/GameHistory.tsx",
+      "sha256": "ea04d0626c0af01df4225bfbbd9e338229d05b54e5c06e63293742fc53e6967c"
+    },
+    {
+      "path": "src/features/GamePage.tsx",
+      "sha256": "395a2c7edfb89fe86ae5f622f35561532ef64253a214eb22fbeb07825f797fa5"
+    },
+    {
+      "path": "src/features/GroupsPage.tsx",
+      "sha256": "b54bbfccaddb71d9ea403430fc94c9596b70d85d86b941d8476179632964d898"
+    },
+    {
+      "path": "src/features/LearningPage.tsx",
+      "sha256": "e307568bd5c60bfb818516f82c7f81ddb5ec10fbee98f18a808d0da459fb2b60"
+    },
+    {
+      "path": "src/features/LibraryPage.tsx",
+      "sha256": "40836353ff9c243bd39efcb15cc6edae44c3039564052af633763e8077057898"
+    },
+    {
+      "path": "src/features/ModeratorControls.tsx",
+      "sha256": "5e182311dd1c062c1d85a9d676fda63a062f3fda423bebf6f1bea8db2f255511"
+    },
+    {
+      "path": "src/features/PrivateCards.tsx",
+      "sha256": "fdab855c5b030bf2f76848bbaf83c9414372aa283c8c84e51daf1daa84dc7210"
+    },
+    {
+      "path": "src/features/PublicDisplay.tsx",
+      "sha256": "41ee1e96c439f74b3722a8d67304cf2353d5895dde1063ab0ad61903ab9b1813"
+    },
+    {
+      "path": "src/features/SettingsPage.tsx",
+      "sha256": "7a6aa020b94584c9f372bed93f4c860b8beb51fa54881a1b528d1db9efac2de7"
+    },
+    {
+      "path": "src/features/SetupPage.tsx",
+      "sha256": "216f1339fdf59006004217a31ffb00bdf3705208e3717fa8ace76fb747bba189"
+    },
+    {
+      "path": "src/features/StatsPage.tsx",
+      "sha256": "b912653c8ed38b1c9c60e1962b1fdc5b2736d7d57fc4489b49989386d85667f4"
+    },
+    {
+      "path": "src/features/catalog/BuilderControls.tsx",
+      "sha256": "911c2c3d18212b6a6b4d71ef17e295dbffcab30aa500b310691d3d3075126bd5"
+    },
+    {
+      "path": "src/features/catalog/DossierPanel.tsx",
+      "sha256": "5b89c8887024db32a16fcfa5d63f173a5eb60e73245da72d620453efb769d1ff"
+    },
+    {
+      "path": "src/features/catalog/builtins.ts",
+      "sha256": "fecf28de8a8babc34072eccafa189536702ff8653b5f51e025036fb4ae97da0b"
+    },
+    {
+      "path": "src/features/catalog/catalog.css",
+      "sha256": "b96db1972580a3a8ccadc72c1252deb1d111c9fbc1ce72c7640c0f6a45d539f9"
+    },
+    {
+      "path": "src/features/catalog/displayNames.ts",
+      "sha256": "afbfdc95ceea72320238c6d13ea5e2cba964059de4d35d0f0b60da255e2baf5b"
+    },
+    {
+      "path": "src/features/catalog/drafts.ts",
+      "sha256": "de9de5139949642b26fba7cf726176ca637d3f2c2bf1e79834a409c3a2e84b81"
+    },
+    {
+      "path": "src/features/catalog/packages.ts",
+      "sha256": "84b0b6775f8f9ecee44e28ce5f4e0b3cc9142ff1a56d73da05092dcb886c3c91"
+    },
+    {
+      "path": "src/features/catalog/research.ts",
+      "sha256": "9aaf1b29befe9814063173656fbd1a0b60493868e4015212e28a9bdf1d673adf"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "d6b3cb5a5d4442862479171ea644d0c1dd5f24340de26c7670ab296333b30d41"
+    },
+    {
+      "path": "src/offline/client.ts",
+      "sha256": "98210075e56dd27091205b4151fa180434beeb2e7b64035e55815f8e1b314d3d"
+    },
+    {
+      "path": "src/offline/service-worker.template.js",
+      "sha256": "030554e1eca2120c021ba8cc993818d9feb2f1941138685abbae6077748efb83"
+    },
+    {
+      "path": "src/release/gates.ts",
+      "sha256": "1c6bb129f0e71d93779a2749b8c058162866534db66987f6dcc3a5ffc3f6391b"
+    },
+    {
+      "path": "src/storage/backup.ts",
+      "sha256": "ee7b7ad12ecedfa25a688d5142ac8c67616965d9d03e5f27fcf534007231fbbb"
+    },
+    {
+      "path": "src/storage/crypto.ts",
+      "sha256": "f5619db297c80a1ab1fa53f98af30b5c35fb8eb7ac4599bc65eb2efa425fc2dc"
+    },
+    {
+      "path": "src/storage/errors.ts",
+      "sha256": "16220d89f94e9b452cb6e856126827d7c997503fea6b2777cbdb05482f4ef897"
+    },
+    {
+      "path": "src/storage/index.ts",
+      "sha256": "110f610374113d8fef4b65cea9be0647a83b094d8cb3ba7c512e34af05065d73"
+    },
+    {
+      "path": "src/storage/json.ts",
+      "sha256": "d1856fe198c2c80adefb1212c8121d3db3c574ac3198130c84cfc750ec5b05ab"
+    },
+    {
+      "path": "src/storage/operation.ts",
+      "sha256": "1e4f0ddc8277786246f2630a68bc4b5bd7c690fbe2a7a934852ff20e4729e1a6"
+    },
+    {
+      "path": "src/storage/schema.ts",
+      "sha256": "0bd119f5c4902bfd638f74fa2feb197f2ac24355afff38c7862081e642c45e42"
+    },
+    {
+      "path": "src/storage/store.ts",
+      "sha256": "2c8be263130ad081d859ee7c2a162a39574928f72e92b4dae261d4ad41e5186b"
+    },
+    {
+      "path": "src/storage/types.ts",
+      "sha256": "0914eb47f5533e1b14112667e8c2aa4bc13bcf9cafd0bd5afb8b6105fd9b6990"
+    },
+    {
+      "path": "src/ui/DocumentReader.tsx",
+      "sha256": "85d6304fa892b1538c119c8e943748697fada90b67bbc501751db03c221a7304"
+    },
+    {
+      "path": "src/ui/Icons.tsx",
+      "sha256": "dd4e3ad9c40158bd7a32d54253432b342ddada2e430911a0dc78bbf8cee089c3"
+    },
+    {
+      "path": "src/ui/ThemePicker.tsx",
+      "sha256": "30f3409999783ca75a802606ccac9b7f0c1901c780027a9c62a27bc2ae804f70"
+    },
+    {
+      "path": "src/ui/Timer.tsx",
+      "sha256": "4e3ec42b9429983fc24b8b4f524e52daf3783b142d0d83d00f09ebfb8b9705a9"
+    },
+    {
+      "path": "src/ui/WorkspaceGate.tsx",
+      "sha256": "0e17616bee5fec82b53362c4afbc498fe668cbe069205768da53d97e1bb08caa"
+    },
+    {
+      "path": "src/ui/components.tsx",
+      "sha256": "a8cc5ffbd22c4bf74c2dfe26537bab57fdbc0f86f2fe0480d008670387b162a6"
+    },
+    {
+      "path": "src/ui/engineMessages.ts",
+      "sha256": "6ee6d3d2dc83619ab998dd3b38c17e6403f505429ecbbb99acb0cf929324a367"
+    },
+    {
+      "path": "src/ui/noticeContext.tsx",
+      "sha256": "c67ba6c306c17d88e07b97acc01665549600f31e1cd6ca5464c865d850a80db3"
+    },
+    {
+      "path": "src/ui/preferences.tsx",
+      "sha256": "6030c3169eea2f70e660e50ab7aa874be321ecf40c4e9dcf598fc0e3ef247fd5"
+    },
+    {
+      "path": "src/ui/styles.css",
+      "sha256": "c0c9ee56177f73810b013050e2f82cf7459e4099ad47c2820f598253aa76264f"
+    }
+  ],
+  "build": {
+    "id": "8f209ccbc2d49804895e",
+    "essentialFiles": 44,
+    "essentialBytes": 2489850,
+    "buildExitCode": 0,
+    "assetsExitCode": 0,
+    "mainChunkSizeWarningRetained": true
+  },
+  "tests": {
+    "command": "npm test -- tests/integration tests/catalog --reporter=json --outputFile=quality/test-runs/ui-vitest.json",
+    "passed": 47,
+    "failed": 0,
+    "pending": 0,
+    "files": 8,
+    "report": "quality/test-runs/ui-vitest.json",
+    "fullHistoricalSuiteRerun": false
+  },
+  "contrast": {
+    "passed": 225,
+    "total": 225,
+    "minimumTextRatio": 5.041,
+    "scope": "Defined opaque theme-token pairs; not full WCAG certification"
+  },
+  "browser": {
+    "environment": "Chrome desktop through managed local preview",
+    "viewports": [
+      {
+        "kind": "iframe",
+        "width": 390,
+        "height": 844,
+        "observedClientWidth": 375,
+        "observedScrollWidth": 375
+      },
+      {
+        "kind": "iframe",
+        "width": 844,
+        "height": 390,
+        "observedClientWidth": 829,
+        "observedScrollWidth": 829
+      }
+    ],
+    "observed": [
+      "Created a synthetic 10-player game and entered its moderator route",
+      "Revealed one private role card and concealed it for the next player",
+      "Started the synthetic game; roles remained locked after disclosure",
+      "Selected light and dark themes in the header",
+      "Dark preference survived page reload",
+      "Switched Persian/English while retaining the same game",
+      "Mobile default list seating observed",
+      "Closed mobile sidebar inert; open menu Tab wrapped and Escape restored focus",
+      "Catalog search and category select both 46px high with equal bottom edge",
+      "Theme selection available before entering a local collection",
+      "Final mobile undo/redo buttons both measured 44px high at the same vertical position",
+      "Localized timer presets fit a two-column mobile grid",
+      "Final preview left on the updated games dashboard"
+    ],
+    "physicalDeviceTest": false,
+    "coldOfflineRetest": false,
+    "fullAccessibilityAudit": false
+  },
+  "protectedPathsUnchanged": true,
+  "catalog": {
+    "researchScenarios": 31,
+    "roleVersions": 199,
+    "sources": 78,
+    "supportLevelsChanged": false
+  },
+  "releaseGate": {
+    "exitCode": 1,
+    "expectedBlocked": true,
+    "manifestChanged": false
+  },
+  "notes": [
+    "The earlier 20-test targeted run is a subset of the final 47 and must not be added.",
+    "A stale private-card button label in one integration test was updated without weakening assertions.",
+    "Browser QA uses synthetic local data; it is not included in delivery archives.",
+    "No public deploy or external repository mutation."
+  ]
+}

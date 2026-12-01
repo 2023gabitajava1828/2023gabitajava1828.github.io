@@ -1,0 +1,8 @@
+node_modules
+dist
+research/baseline
+src/domain/generated
+src/data/research.generated.json
+schemas
+quality/test-runs
+tests/fixtures

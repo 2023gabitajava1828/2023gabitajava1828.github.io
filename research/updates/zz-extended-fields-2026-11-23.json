@@ -1,0 +1,587 @@
+{
+  "format": "mafia-research-update",
+  "version": 1,
+  "asOf": "2026-11-23",
+  "sources": [],
+  "scenarioPatches": [],
+  "rolePatches": [
+    {
+      "id": "R078",
+      "fields": {
+        "2": "تیر به یک بازیکن؛ جنی‌توری مربوط به وصیت قربانی است. [EXT-MYTHIC-README، گادفادر]",
+        "5": "طبق README همراه تیم مافیا، پیش از بادیگارد. [EXT-MYTHIC-README، ترتیب شب]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-MYTHIC-README"]
+    },
+    {
+      "id": "R079",
+      "fields": {
+        "5": "همراه تیم مافیا در ترتیب README؛ ترتیب پروفایل دیگر یکسان نیست. [EXT-MYTHIC-README، ترتیب شب]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-CONSORT", "EXT-MYTHIC-README"]
+    },
+    {
+      "id": "R080",
+      "fields": {
+        "2": "هدف همان تیر تیم است؛ هدف مستقل در بدنه نقش تعریف نشده. [EXT-NINJA، شرح نقش]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-NINJA", "EXT-MYTHIC-PROFILE"]
+    },
+    {
+      "id": "R081",
+      "fields": {
+        "6": "با اعلام ترور، خودش و هدف غیرساده خارج می‌شوند؛ پنجره مجاز روز همچنان نیازمند تثبیت است. [EXT-TERRORIST، میتیک]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-TERRORIST", "EXT-MYTHIC-README"]
+    },
+    {
+      "id": "R082",
+      "fields": {
+        "1": "یک استعلام در هر نوبت شب؛ سقف کل جداگانه در این شرح نیامده. [EXT-MYTHIC-README، کارآگاه]",
+        "5": "در ترتیب README، پس از اسنایپر. [EXT-MYTHIC-README، ترتیب شب]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-MYTHIC-README"]
+    },
+    {
+      "id": "R083",
+      "fields": {
+        "5": "در ترتیب README، پس از بادیگارد و پیش از اسنایپر. [EXT-MYTHIC-README، ترتیب شب]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-MYTHIC-README"]
+    },
+    {
+      "id": "R084",
+      "fields": {
+        "5": "در ترتیب README، پس از مافیا و پیش از پزشک. [EXT-MYTHIC-README، ترتیب شب]",
+        "6": "واکنش به مهاجم هنگام برخورد با هدف حفاظت‌شده رخ می‌دهد؛ برخورد نینجا واکنش مرگبار ندارد. [EXT-MYTHIC-BODYGUARD، شرح نقش]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-MYTHIC-BODYGUARD", "EXT-MYTHIC-README"]
+    },
+    {
+      "id": "R085",
+      "fields": {
+        "2": "یک هدف شلیک؛ خودهدف‌گیری و دیگر استثناهای هدف در این شرح تعیین نشده. [EXT-MYTHIC-README، اسنایپر]",
+        "5": "در ترتیب README، پس از پزشک و پیش از کارآگاه. [EXT-MYTHIC-README، ترتیب شب]"
+      },
+      "sourceIds": ["P10", "P18a", "EXT-MYTHIC-README"]
+    },
+    {
+      "id": "R087",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 2. این فهرست ترتیب قطعی حل اثرها نیست."
+      },
+      "sourceIds": ["S09", "EXT-ZAHHAK", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R088",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 3. این فهرست ترتیب قطعی حل اثرها نیست."
+      },
+      "sourceIds": ["S09", "EXT-OWL", "EXT-SHAH-FARID", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R089",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 1. این فهرست ترتیب قطعی حل اثرها نیست."
+      },
+      "sourceIds": ["S09", "EXT-AFRASIAB", "EXT-SHAH-FARID", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R090",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 4. این فهرست ترتیب قطعی حل اثرها نیست.",
+        "6": "در پروفایل Farid نجات سیمرغ بر زهر بوف مقدم است؛ این تقدم با نسخه سازنده تطبیق نشده. [EXT-SHAH-FARID، سیمرغ]"
+      },
+      "sourceIds": ["S09", "EXT-SIMORGH", "EXT-SHAH-FARID", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R091",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 6. این فهرست ترتیب قطعی حل اثرها نیست."
+      },
+      "sourceIds": ["S09", "EXT-JAMASP", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R092",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 5. این فهرست ترتیب قطعی حل اثرها نیست.",
+        "6": "در حالت مرگ شب کاوه با وجود ضحاک، منع تیر برای شب بعد است. [EXT-KAVEH، شرح نقش]"
+      },
+      "sourceIds": ["S09", "EXT-KAVEH", "EXT-SHAH-FARID", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R093",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 7. این فهرست ترتیب قطعی حل اثرها نیست."
+      },
+      "sourceIds": ["S09", "EXT-ROSTAM", "EXT-AFRASIAB", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R094",
+      "fields": {
+        "5": "فهرست تقریبی EXT-SHAH-PROFILE: نوبت 8. این فهرست ترتیب قطعی حل اثرها نیست."
+      },
+      "sourceIds": ["S09", "EXT-ARASH", "EXT-SHAH-PROFILE"]
+    },
+    {
+      "id": "R096",
+      "fields": {
+        "5": "در معارفه، پیشنهاد ریاست پیش از تعیین نقش طرفدار انجام می‌شود؛ ترتیب شب‌های عادی در منبع کامل نیست. [EXT-HANNIBAL، شرح نقش]"
+      },
+      "sourceIds": ["P18b", "EXT-HANNIBAL"]
+    },
+    {
+      "id": "R097",
+      "fields": {
+        "5": "در روایت MafiaTube، پیش از بیداری تیم مافیا. [EXT-HANNIBAL-TUBE، سایه]"
+      },
+      "sourceIds": ["P18b", "EXT-SHADOW", "EXT-HANNIBAL-TUBE"]
+    },
+    {
+      "id": "R098",
+      "fields": {
+        "5": "فهرست تقریبی EXT-HANNIBAL-PROFILE: نوبت 1. فهرست ناشر ناقص است و نقش‌های دیگر را جا انداخته."
+      },
+      "sourceIds": ["P18b", "EXT-NATO", "EXT-HANNIBAL-PROFILE"]
+    },
+    {
+      "id": "R099",
+      "fields": {
+        "6": "نجات همان شب مانع اصابت موثر تیر و مصرف زره می‌شود. [EXT-CHAMPION، شرح نقش]"
+      },
+      "sourceIds": ["P18b", "EXT-CHAMPION"]
+    },
+    {
+      "id": "R100",
+      "fields": {
+        "5": "بدنه نقش: فقط پس از تیر مافیا و نجات‌نیافتن؛ FAQ همان صفحه با بدنه ناسازگار است. [EXT-AVENGER، شرح نقش و پرسش بیداری]"
+      },
+      "sourceIds": ["P18b", "EXT-AVENGER"]
+    },
+    {
+      "id": "R101",
+      "fields": {
+        "3": "شهروند ساده می‌تواند قربانی علامت هانیبال در خروج روز او باشد. [EXT-HANNIBAL، شرح نقش]"
+      },
+      "sourceIds": ["P18b", "EXT-CITIZEN", "EXT-HANNIBAL"]
+    },
+    {
+      "id": "R103",
+      "fields": {
+        "1": "یک استعلام در هر نوبت شب؛ سقف کل مستقل ذکر نشده. [EXT-HANNIBAL-TUBE، کارآگاه]",
+        "5": "فهرست تقریبی EXT-HANNIBAL-PROFILE: نوبت 4. فهرست شب کامل نیست."
+      },
+      "sourceIds": ["P18b", "EXT-HANNIBAL-TUBE", "EXT-HANNIBAL-PROFILE"]
+    },
+    {
+      "id": "R104",
+      "fields": {
+        "3": "در پروفایل سایه، نجات پزشک به خود پزشک برمی‌گردد. [EXT-SHADOW، شرح نقش]",
+        "6": "در شرح ذخیره نجات، صرف‌نظر شب جاری بر تعداد انتخاب شب بعد اثر دارد. [EXT-HANNIBAL-PROFILE، پزشک]",
+        "5": "فهرست تقریبی EXT-HANNIBAL-PROFILE: نوبت 3. فهرست شب کامل نیست."
+      },
+      "sourceIds": ["P18b", "EXT-HANNIBAL-PROFILE", "EXT-SHADOW"]
+    },
+    {
+      "id": "R105",
+      "fields": {
+        "5": "فهرست تقریبی EXT-HANNIBAL-PROFILE: نوبت 5. مربوط به شاخه دارای اسنایپر الیت؛ فهرست شب کامل نیست."
+      },
+      "sourceIds": ["P18b", "EXT-ELITE", "EXT-HANNIBAL-PROFILE"]
+    },
+    {
+      "id": "R109",
+      "fields": {
+        "3": "در شرح جوکر فینال، مافیای ساده از هدف‌های مجاز وارونگی استعلام است. [EXT-JOKER، نحوه بازی]",
+        "6": "اثر اختصاصی ندارد؛ مشارکت در تیر، اقدام مشترک تیم است. [EXT-NIGHTS-PROFILE، مافیای ساده]"
+      },
+      "sourceIds": ["P09", "EXT-NIGHTS-PROFILE", "EXT-JOKER"]
+    },
+    {
+      "id": "R110",
+      "fields": {
+        "5": "همراه تیم مافیا بیدار می‌شود. [EXT-JOKER، معرفی نقش]"
+      },
+      "sourceIds": ["P09", "EXT-JOKER"]
+    },
+    {
+      "id": "R111",
+      "fields": {
+        "1": "یک استعلام در هر نوبت شب؛ سقف کل جداگانه بیان نشده. [EXT-NIGHTS-PROFILE، کارآگاه]"
+      },
+      "sourceIds": ["P09", "EXT-NIGHTS-PROFILE"]
+    },
+    {
+      "id": "R112",
+      "fields": {
+        "3": "نجات برای هدف تیر شب مافیا توصیف شده؛ دامنه سایر حمله‌ها از این بند نتیجه نمی‌شود. [EXT-NIGHTS-PROFILE، پزشک]"
+      },
+      "sourceIds": ["P09", "EXT-NIGHTS-PROFILE"]
+    },
+    {
+      "id": "R113",
+      "fields": {
+        "1": "نوبت شلیک هر شب توصیف شده؛ ذخیره کل گلوله در این شرح تعیین نشده. [EXT-PROFESSIONAL، معرفی نقش]"
+      },
+      "sourceIds": ["P09", "EXT-PROFESSIONAL"]
+    },
+    {
+      "id": "R115",
+      "fields": {
+        "5": "خواب نیمروزی، پس از رای دوم با دو مدافع. [EXT-NIGHTS-PROFILE، شهردار]",
+        "6": "پس از رای دوم می‌تواند حذف را تعیین یا رای را لغو کند؛ حالت‌های دیگر همچنان بازند. [EXT-NIGHTS-PROFILE، شهردار]"
+      },
+      "sourceIds": ["P09", "EXT-NIGHTS-PROFILE"]
+    },
+    {
+      "id": "R116",
+      "fields": {
+        "6": "سکوت انتخاب‌شده شب، در روز بعد اثر می‌کند. [EXT-PSYCHOLOGIST، معرفی نقش]"
+      },
+      "sourceIds": ["P09", "EXT-PSYCHOLOGIST"]
+    },
+    {
+      "id": "R117",
+      "fields": {
+        "6": "اثر اختصاصی شبانه ندارد. [EXT-NIGHTS-PROFILE، شهروند ساده]"
+      },
+      "sourceIds": ["P09", "EXT-NIGHTS-PROFILE"]
+    },
+    {
+      "id": "R121",
+      "fields": {
+        "2": "زره برای خود کسلر است؛ دامنه هدف شلیک در این فیلد تثبیت نشده. [EXT-SECRET-AVAL، کسلر]",
+        "6": "نخستین تیر با زره به خروج منجر نمی‌شود. [EXT-SECRET-AVAL، کسلر]"
+      },
+      "sourceIds": ["P13", "EXT-SECRET-AVAL"]
+    },
+    {
+      "id": "R122",
+      "fields": {
+        "3": "حدس درست نقش، هدف را از بازی خارج می‌کند. [EXT-SECRET-TG، راینهارت]",
+        "5": "پیش از رای‌گیری اضطراری. [EXT-SECRET-TG، راینهارت]",
+        "6": "در شرح مافیا پرشین، خروج حاصل حدس پس از رای‌گیری اعمال می‌شود. [EXT-SECRET-TG، راینهارت]"
+      },
+      "sourceIds": ["P13", "EXT-SECRET-TG"]
+    },
+    {
+      "id": "R125",
+      "fields": {
+        "1": "اطلاعات سه نشان در یک معارفه ارائه می‌شود؛ سهم سلاح موضوع جداگانه است. [EXT-SECRET-AVAL، معارفه]",
+        "5": "پس از نشان‌های کسلر، خلبان و پاسکال؛ پیش از معرفی کسلر به دو گشتاپو. [EXT-SECRET-AVAL، ترتیب بیداری]"
+      },
+      "sourceIds": ["P13", "EXT-SECRET-TG", "EXT-SECRET-AVAL"]
+    },
+    {
+      "id": "R126",
+      "fields": {
+        "5": "پس از وصیت و حدس قربانی در وضعیت اضطراری تیر. [EXT-SECRET-AVAL، شلیک]",
+        "6": "حدس درست قربانی، نجات موجود را اجباری می‌کند. [EXT-SECRET-AVAL، پاسکال]"
+      },
+      "sourceIds": ["P13", "EXT-SECRET-AVAL"]
+    },
+    {
+      "id": "R128",
+      "fields": {
+        "6": "تغییر تیم هنگام دریافت سلاح از تیم دهنده رخ می‌دهد. [EXT-SECRET-TG، مشتری]"
+      },
+      "sourceIds": ["P13", "EXT-SECRET-TG"]
+    },
+    {
+      "id": "R130",
+      "fields": {
+        "1": "یک انتخاب در هر نوبت شب؛ سقف خودنجاتی این نسخه در صفحه نیست. [EXT-JESTER-PROFILE، پزشک]",
+        "3": "پزشک هدف درست را از تیر مافیا نجات می‌دهد. [EXT-JESTER-PROFILE، پزشک]"
+      },
+      "sourceIds": ["S05a", "EXT-JESTER-PROFILE"]
+    },
+    {
+      "id": "R132",
+      "fields": {
+        "5": "فهرست تقریبی EXT-JESTER-PROFILE: نوبت 2. "
+      },
+      "sourceIds": ["S05a", "EXT-JESTER", "EXT-JESTER-PROFILE"]
+    },
+    {
+      "id": "R133",
+      "fields": {
+        "5": "فهرست تقریبی EXT-OCTOPUS-PROFILE: نوبت 2. "
+      },
+      "sourceIds": ["S05d", "EXT-OCTOPUS-PROFILE", "EXT-MAFIA-PROTECTOR"]
+    },
+    {
+      "id": "R136",
+      "fields": {
+        "5": "فهرست تقریبی EXT-OCTOPUS-PROFILE: نوبت 5. ",
+        "1": "یک هدف نجات در نوبت شب؛ سقف کل و خودنجاتی این نسخه روشن نشده. [EXT-OCTOPUS-PROFILE، پزشک]"
+      },
+      "sourceIds": ["S05d", "EXT-OCTOPUS-PROFILE", "EXT-KILLER"]
+    },
+    {
+      "id": "R137",
+      "fields": {
+        "5": "فهرست تقریبی EXT-OCTOPUS-PROFILE: نوبت 7. ",
+        "1": "یک استعلام در نوبت شب؛ سقف کل جداگانه بیان نشده. [EXT-OCTOPUS-PROFILE، کارآگاه]"
+      },
+      "sourceIds": ["S05d", "EXT-OCTOPUS-PROFILE"]
+    },
+    {
+      "id": "R140",
+      "fields": {
+        "5": "فهرست تقریبی EXT-OCTOPUS-PROFILE: نوبت 8. "
+      },
+      "sourceIds": ["S05d", "EXT-GRAVEDIGGER", "EXT-OCTOPUS-PROFILE"]
+    },
+    {
+      "id": "R143",
+      "fields": {
+        "5": "فهرست تقریبی EXT-OCTOPUS-PROFILE: نوبت 1. "
+      },
+      "sourceIds": ["S05d", "EXT-PICKPOCKET", "EXT-OCTOPUS-PROFILE"]
+    },
+    {
+      "id": "R144",
+      "fields": {
+        "5": "فهرست تقریبی EXT-OCTOPUS-PROFILE: نوبت 6. "
+      },
+      "sourceIds": ["S05d", "EXT-HERO", "EXT-OCTOPUS-PROFILE"]
+    },
+    {
+      "id": "R145",
+      "fields": {
+        "5": "فهرست تقریبی EXT-OCTOPUS-PROFILE: نوبت 9. ",
+        "6": "محافظت تنها برای همان شب انتخابی است. [EXT-VIGILANT، شرح نقش]"
+      },
+      "sourceIds": ["S05d", "EXT-VIGILANT", "EXT-OCTOPUS-PROFILE"]
+    },
+    {
+      "id": "R135",
+      "fields": {
+        "5": "همراه بیداری تیم مافیا برای انتخاب هدف. [EXT-KILLER، شرح نقش]"
+      },
+      "sourceIds": ["S05d", "EXT-KILLER"]
+    },
+    {
+      "id": "R138",
+      "fields": {
+        "6": "تقدم بر قاضی ذکر شده؛ محل وتو پیش یا پس از رای اختلافی است. [EXT-MAYOR و EXT-OCTOPUS-PROFILE]"
+      },
+      "sourceIds": ["S05d", "EXT-MAYOR", "EXT-OCTOPUS-PROFILE"]
+    },
+    {
+      "id": "R139",
+      "fields": {
+        "5": "صفحه نقش بیداری شبانه را رد می‌کند؛ اقدام به رای روز مربوط است. [EXT-JUDGE، پرسش توانایی شبانه]",
+        "6": "شهردار بر قاضی مقدم توصیف شده؛ تعداد و محل اجرای قاضی هنوز اختلافی است. [EXT-JUDGE و EXT-OCTOPUS-PROFILE]"
+      },
+      "sourceIds": ["S05d", "EXT-JUDGE", "EXT-OCTOPUS-PROFILE"]
+    },
+    {
+      "id": "R142",
+      "fields": {
+        "6": "محکومیت، تصمیم فرشته، و در صورت رد، حدس محکوم؛ سپس نجات یا خروج. [EXT-SAVING-ANGEL، شرح نقش]"
+      },
+      "sourceIds": ["S05d", "EXT-SAVING-ANGEL"]
+    },
+    {
+      "id": "R147",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 3. "
+      },
+      "sourceIds": ["S05b", "EXT-ESCOBAR", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R148",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 2. "
+      },
+      "sourceIds": ["S05b", "EXT-VELAZQUEZ", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R149",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 4. "
+      },
+      "sourceIds": ["S05b", "EXT-BLANCO", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R150",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 6. "
+      },
+      "sourceIds": ["S05b", "EXT-BRIDGET", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R151",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 8. ",
+        "6": "اگر گیرنده پیش از صبح خارج شود، تحویل انجام‌شده حساب نمی‌شود و سلاح برمی‌گردد. [EXT-MORENO، شرح نقش]"
+      },
+      "sourceIds": ["S05b", "EXT-MORENO", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R152",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 7. "
+      },
+      "sourceIds": ["S05b", "EXT-MARTINEZ", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R153",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 9. ",
+        "6": "برای هدف مافیا یا مستقل، پیام ارسال نمی‌شود؛ نام و خروج بناپارت صبح اعلام می‌شود. [EXT-BONAPARTE، شرح نقش]"
+      },
+      "sourceIds": ["S05b", "EXT-BONAPARTE", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R154",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 5. ",
+        "6": "پوشش انتخاب شب اول، برای ادامه بازی باقی می‌ماند. [EXT-CHAPLIN، شرح نقش]"
+      },
+      "sourceIds": ["S05b", "EXT-CHAPLIN", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R155",
+      "fields": {
+        "3": "در معرفی سناریو، شهروند حذف‌شده کارت خروج دارد؛ جزییات هر کارت و نوع حذف هنوز بسته نشده. [EXT-ELCLASICO-PROFILE، معرفی]"
+      },
+      "sourceIds": ["S05b", "EXT-CITIZEN", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R156",
+      "fields": {
+        "5": "فهرست تقریبی EXT-ELCLASICO-PROFILE: نوبت 1. در شب دوم طبق شرح نقش اقدام ندارد."
+      },
+      "sourceIds": ["S05b", "EXT-CHURCHILL", "EXT-ELCLASICO-PROFILE"]
+    },
+    {
+      "id": "R157",
+      "fields": {
+        "5": "فهرست تقریبی EXT-MASKED-PROFILE: نوبت 2. با فهرست S06 اختلاف دارد.",
+        "6": "فرمان خرید جای تیر را می‌گیرد و یاکوزا آن را اجرا می‌کند؛ ترتیب سایر اثرها بسته نشده. [EXT-YAKUZA، شرح نقش]"
+      },
+      "sourceIds": ["S05c", "EXT-MASKED-PROFILE", "EXT-YAKUZA", "S06"]
+    },
+    {
+      "id": "R158",
+      "fields": {
+        "5": "فهرست تقریبی EXT-MASKED-PROFILE: نوبت 3. با فهرست S06 اختلاف دارد."
+      },
+      "sourceIds": ["S05c", "EXT-YAKUZA", "EXT-MASKED-PROFILE", "S06"]
+    },
+    {
+      "id": "R160",
+      "fields": {
+        "5": "فهرست تقریبی EXT-MASKED-PROFILE: نوبت 7. با فهرست S06 اختلاف دارد.",
+        "1": "یک استعلام در هر نوبت شب؛ سقف کل جداگانه بیان نشده. [EXT-MASKED-PROFILE، کارآگاه]",
+        "6": "تغییر تیم حاصل خرید در استعلام همان شب لحاظ می‌شود. [EXT-YAKUZA، شرح نقش]"
+      },
+      "sourceIds": ["S05c", "EXT-MASKED-PROFILE", "EXT-MASKED", "EXT-YAKUZA", "S06"]
+    },
+    {
+      "id": "R161",
+      "fields": {
+        "5": "فهرست تقریبی EXT-MASKED-PROFILE: نوبت 6. با فهرست S06 اختلاف دارد.",
+        "6": "نجات همان شب، اثر خروج تاخیری رونانت را خنثی می‌کند. [EXT-REVENANT، شرح نقش]"
+      },
+      "sourceIds": ["S05c", "EXT-MASKED-PROFILE", "EXT-REVENANT", "S06"]
+    },
+    {
+      "id": "R162",
+      "fields": {
+        "5": "فهرست تقریبی EXT-MASKED-PROFILE: نوبت 4. با فهرست S06 اختلاف دارد."
+      },
+      "sourceIds": ["S05c", "EXT-JUPITER", "EXT-MASKED-PROFILE", "S06"]
+    },
+    {
+      "id": "R164",
+      "fields": {
+        "5": "فهرست تقریبی EXT-MASKED-PROFILE: نوبت 1. با فهرست S06 اختلاف دارد."
+      },
+      "sourceIds": ["S05c", "EXT-ONJER", "EXT-MASKED-PROFILE", "S06"]
+    },
+    {
+      "id": "R163",
+      "fields": {
+        "1": "واکنش به تیر است و مصرف انتخابی ندارد؛ تعداد جان یا تکرار نامحدود از آن استنتاج نمی‌شود. [EXT-REVENANT، شرح نقش]"
+      },
+      "sourceIds": ["S05c", "EXT-REVENANT", "EXT-ONJER"]
+    },
+    {
+      "id": "R165",
+      "fields": {
+        "3": "شهروند ساده هدف قابل جذب یاکوزاست؛ پوشش ژوپیتر مانع آن می‌شود. [EXT-YAKUZA و EXT-JUPITER]"
+      },
+      "sourceIds": ["S05c", "EXT-CITIZEN", "EXT-YAKUZA", "EXT-JUPITER"]
+    },
+    {
+      "id": "R166",
+      "fields": {
+        "2": "یاکوزا: جذب ساده و قربانی از مافیا. [EXT-ZEUS-FARID، رئیس]",
+        "5": "در شب بدون خروج روز اول: پس از خبیث و پیش از زئوس. [EXT-ZEUS-FARID، گان]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    },
+    {
+      "id": "R167",
+      "fields": {
+        "1": "یک پیشنهاد در فاز روز اول؛ روزهای بعد روشن نیست. [EXT-ZEUS-FARID، شیطان]",
+        "3": "هویت پیشنهاددهنده از زئوس پنهان است. [EXT-ZEUS-FARID، شیطان]",
+        "6": "پیشنهاد، انتخاب زئوس، سپس دفاع و رای. [EXT-ZEUS-FARID، روز اول]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    },
+    {
+      "id": "R168",
+      "fields": {
+        "2": "رای به یکی از دو مدافع؛ حدس یک زئوس. [EXT-ZEUS-FARID، خبیث]",
+        "5": "در شرط بی‌خروجی روز اول، پیش از مافیا. [EXT-ZEUS-FARID، خبیث]",
+        "6": "حدس درست مانع تحویل گان پس از مافیا می‌شود. [EXT-ZEUS-FARID، گان]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    },
+    {
+      "id": "R170",
+      "fields": {
+        "1": "یک زوج در هر نوبت شب؛ سقف کل بیان نشده. [EXT-ZEUS-FARID، رابط]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    },
+    {
+      "id": "R171",
+      "fields": {
+        "1": "یک پیشنهاد در فاز روز اول؛ روزهای بعد روشن نیست. [EXT-ZEUS-FARID، فرشته]",
+        "3": "زئوس زوج را بدون شناخت پیشنهاددهنده انتخاب می‌کند. [EXT-ZEUS-FARID، روز اول]",
+        "6": "پیشنهاد، سپس انتخاب زئوس. [EXT-ZEUS-FARID، روز اول]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    },
+    {
+      "id": "R172",
+      "fields": {
+        "2": "واکنش به تیر هدف انتخابی ندارد؛ چالش برای یک بازیکن دلخواه. [EXT-ZEUS-FARID، هرکول]",
+        "6": "اعلان صبح، صحبت و چالش، رای یا انصراف، خروج. [EXT-ZEUS-FARID، هرکول]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    },
+    {
+      "id": "R173",
+      "fields": {
+        "2": "یکی از دو زوج؛ گان برای یک نفر. [EXT-ZEUS-FARID، زئوس]",
+        "5": "گان مشروط پس از مافیا. [EXT-ZEUS-FARID، زئوس]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    },
+    {
+      "id": "R174",
+      "fields": {
+        "3": "قابل جذب با یاکوزای رئیس. [EXT-ZEUS-FARID، رئیس]"
+      },
+      "sourceIds": ["P18c", "EXT-ZEUS-FARID"]
+    }
+  ],
+  "questions": [],
+  "searchLog": []
+}

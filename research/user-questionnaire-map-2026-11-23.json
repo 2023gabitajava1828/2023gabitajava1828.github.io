@@ -1,0 +1,1622 @@
+{
+  "catalogDate": "2026-11-23",
+  "openQuestionCount": 169,
+  "additionalSharedPrompts": 8,
+  "visiblePromptCount": 178,
+  "mapping": [
+    {
+      "number": 1,
+      "questionIds": [
+        "CLD-O01"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "برد مافیا و شهر با چه شرطی و در کدام مرحله اعلام می‌شود؟ اگر آخرین اعضای دو تیم هم‌زمان حذف شوند، نتیجه چیست؟"
+    },
+    {
+      "number": 2,
+      "questionIds": [
+        "CLD-O02"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "conflicting",
+      "questionFa": "بعد از حدس درست نابودگر، خودش و هدف روز بعد خودکار خارج می‌شوند، یا خروج هدف مشروط به حذف نابودگر است؟ خروج در کدام مرحله روز انجام می‌شود؟"
+    },
+    {
+      "number": 3,
+      "questionIds": [
+        "CLD-O03"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "ناتویی نابودگر افزون بر شات تیم مافیاست یا جای آن را می‌گیرد؟"
+    },
+    {
+      "number": 4,
+      "questionIds": [
+        "CLD-O04"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "نجات دکتر، پناه‌بان، مصونیت رئیس یا مرگ زودتر نابودگر و هدف چه اثری بر ناتویی موفق دارند؟"
+    },
+    {
+      "number": 5,
+      "questionIds": [
+        "CLD-O05"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "جواب استعلام رئیس، مافیای دیگر و شهروند، با اثر تردست و بدون آن، دقیقا چیست؟ مصونیت استعلام رئیس بر تردست مقدم است؟"
+    },
+    {
+      "number": 6,
+      "questionIds": [
+        "CLD-O06"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "امان‌نامه فقط ورود اجباری دادستان را لغو می‌کند یا مانع ورود با حدنصاب رای عادی هم می‌شود؟"
+    },
+    {
+      "number": 7,
+      "questionIds": [
+        "CLD-O07"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "اگر خود دادستان وارد دفاع شود، انتخابش دقیقا چه زمانی لغو می‌شود و فهرست مدافعان چطور دوباره تعیین می‌شود؟"
+    },
+    {
+      "number": 8,
+      "questionIds": [
+        "CLD-O08"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "پناه گرفتن رئیس مافیا، شات تیم را متوقف می‌کند؟ برای نقش دارای چند توانایی، همه توانایی‌ها متوقف می‌شوند؟ اثرهایی که از قبل ثبت شده‌اند چه می‌شوند؟"
+    },
+    {
+      "number": 9,
+      "questionIds": [
+        "CLD-O09"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "دادستان هدفش را فقط به گرداننده می‌گوید یا همه می‌فهمند؟ تایید حدس درست نابودگر را چه کسانی می‌بینند؟"
+    },
+    {
+      "number": 10,
+      "questionIds": [
+        "CLD-O10"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "ترتیب کامل بیدار شدن نقش‌ها و ترتیب حل دستکاری استعلام، شات، نجات و خروج‌ها چیست؟"
+    },
+    {
+      "number": 11,
+      "questionIds": [
+        "CLD-O11"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "فرصت پناه‌بان با پیشنهاد پناه مصرف می‌شود یا با پذیرفته شدن آن؟ بعد از رد پناه، می‌تواند دوباره پیشنهاد بدهد؟"
+    },
+    {
+      "number": 12,
+      "questionIds": [
+        "CLD-O12"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "هر توانایی می‌تواند خود بازیکن، هم‌تیمی، بازیکن حذف‌شده یا هدف شب قبل را انتخاب کند؟ محدودیت‌های هر نقش چیست؟"
+    },
+    {
+      "number": 13,
+      "questionIds": [
+        "CLD-O13"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "دادستان فقط روز اول توانایی دارد یا روزهای بعد هم می‌تواند هدف تعیین کند؟"
+    },
+    {
+      "number": 14,
+      "questionIds": [
+        "CLD-O14"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "تردست چند بار امان‌نامه می‌دهد و امان‌نامه تا چه زمانی اعتبار دارد؟ منع انتخاب دو شب پیاپی، به امان‌نامه هم مربوط است؟"
+    },
+    {
+      "number": 15,
+      "questionIds": [
+        "CLD-O15"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "حدس اشتباه نابودگر چه پیامدی دارد؟ فرصتی مصرف می‌شود یا شب بعد دوباره می‌تواند حدس بزند؟"
+    },
+    {
+      "number": 16,
+      "questionIds": [
+        "CLD-O16"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "پس از خروج رئیس یا در شب پذیرش پناه، تصمیم شات مافیا با چه کسی است؟"
+    },
+    {
+      "number": 17,
+      "questionIds": [
+        "CLD-O17"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "یک نجات دکتر چند شات را خنثی می‌کند؟ نجات تکراری دیگران مجاز است؟ دو فرصت خودنجات چه زمانی مصرف می‌شوند؟"
+    },
+    {
+      "number": 18,
+      "questionIds": [
+        "CLD-O18"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "نصاب ورود به دفاع و خروج چقدر است و از چه تعدادی حساب می‌شود؟ خودرای، تساوی و چندمرحله‌ای بودن رای چه حکمی دارند؟"
+    },
+    {
+      "number": 19,
+      "questionIds": [
+        "CLD-O19"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "open",
+      "questionFa": "بازی با روز شروع می‌شود یا شب؟ شب معارفه و توانایی‌های آن، زمان صحبت و چالش، مدت دفاع و افشای نقش حذف‌شده چگونه‌اند؟"
+    },
+    {
+      "number": 20,
+      "questionIds": [
+        "CLD-O20"
+      ],
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "status": "requires-edition",
+      "questionFa": "لینک اصل یازده تصویر، نام طراح و تاریخ یا ویرایش دادستان چیست؟ نسخه CLUB LAHIJAN همان نسخه وین کامپلکس است؟"
+    },
+    {
+      "number": 21,
+      "questionIds": [
+        "CORE-Q001"
+      ],
+      "scenarioId": "fa_classic_mp10",
+      "status": "open",
+      "questionFa": "در کلاسیک ده‌نفره مافیا پرشین، چند رای برای ورود به دفاع و چند رای برای خروج لازم است؟ هر نفر می‌تواند به خودش یا چند نفر رای بدهد؟ تساوی چه می‌شود؟"
+    },
+    {
+      "number": 22,
+      "questionIds": [
+        "CORE-Q002"
+      ],
+      "scenarioId": "fa_classic_mp10",
+      "status": "open",
+      "questionFa": "اگر پزشک یا تیرانداز همان شب کشته شود، توانایی او اجرا می‌شود؟ یک نجات چند تیر را خنثی می‌کند و شلیک، نجات و استعلام با چه ترتیبی حل می‌شوند؟"
+    },
+    {
+      "number": 23,
+      "questionIds": [
+        "CORE-Q003"
+      ],
+      "scenarioId": "fa_classic_mp10",
+      "status": "open",
+      "questionFa": "سقف خودنجات پزشک، تکرار نجات یک نفر، تکرار استعلام، تعداد استعلام در هر شب و محدودیت هدف خود/هم‌تیمی در همین نسخه چیست؟"
+    },
+    {
+      "number": 24,
+      "questionIds": [
+        "CORE-Q004"
+      ],
+      "scenarioId": "fa_classic_mp10",
+      "status": "open",
+      "questionFa": "«وضعیت قرمز» با چه تعداد بازیکن ایجاد می‌شود؟ برد تیم‌ها در چه مرحله‌ای بررسی می‌شود و اگر هیچ‌کس زنده نماند، نتیجه چیست؟"
+    },
+    {
+      "number": 25,
+      "questionIds": [
+        "CORE-Q005"
+      ],
+      "scenarioId": "fa_classic_mp10",
+      "status": "open",
+      "questionFa": "نبود روز معارفه آیا به معنی شروع مستقیم با شب فعال است؟ زمان صحبت، تعداد چالش و مدت وصیت نسخه ثابت دارند یا تنظیمات میز هستند؟"
+    },
+    {
+      "number": 26,
+      "questionIds": [
+        "CORE-Q007"
+      ],
+      "scenarioId": "fa_advanced",
+      "status": "requires-edition",
+      "questionFa": "برای کلاسیک پیشرفته، کدام نسخه و کدام سازنده را مبنا قرار دهیم؟ لینک یا نام دقیق آموزش آن چیست؟"
+    },
+    {
+      "number": 27,
+      "questionIds": [
+        "CORE-Q008"
+      ],
+      "scenarioId": "fa_advanced",
+      "status": "requires-edition",
+      "questionFa": "در همان نسخه کلاسیک پیشرفته، ترکیب نقش‌ها برای هر تعداد بازیکن چیست و کدام نقش‌ها می‌توانند تکراری باشند؟"
+    },
+    {
+      "number": 28,
+      "questionIds": [
+        "CORE-Q009"
+      ],
+      "scenarioId": "fa_advanced",
+      "status": "requires-edition",
+      "questionFa": "برای نقش‌های مشترک مانند ناتو، ناتاشا، فراماسون و کیلر، نسخه توانایی و استثناهای اتصال/بلاک/مرگ زنجیره‌ای کدام است؟"
+    },
+    {
+      "number": 29,
+      "questionIds": [
+        "CORE-Q010"
+      ],
+      "scenarioId": "fa_zodiac",
+      "status": "requires-edition",
+      "questionFa": "کدام فصل یا نسخه زودیاک مدنظر است؟ آموزش بات مافیا، وایت‌شو و راهنمای Farid به همان نسخه مربوط‌اند؟"
+    },
+    {
+      "number": 30,
+      "questionIds": [
+        "CORE-Q011"
+      ],
+      "scenarioId": "fa_zodiac",
+      "status": "conflicting",
+      "questionFa": "نصاب دفاع و خروج زودیاک نصف بازیکنان است، نصف با گرد کردن رو به بالا، یا بیشتر از نصف؟ مثلا با دوازده بازیکن، شش رای کافی است یا هفت رای لازم است؟"
+    },
+    {
+      "number": 31,
+      "questionIds": [
+        "CORE-Q012"
+      ],
+      "scenarioId": "fa_zodiac",
+      "status": "open",
+      "questionFa": "تفنگ جنگی استفاده‌نشده می‌سوزد، برمی‌گردد یا دارنده را حذف می‌کند؟ مهلت دقیق و اثر مرگ دارنده همان شب چیست؟"
+    },
+    {
+      "number": 32,
+      "questionIds": [
+        "CORE-Q013"
+      ],
+      "scenarioId": "fa_zodiac",
+      "status": "open",
+      "questionFa": "اگر یک نفر دو تیر بخورد، یک نجات دکتر هر دو را خنثی می‌کند؟ در برگشت تیر حرفه‌ای و برخورد تیر زودیاک با محافظ، چه کسی حذف می‌شود و دکتر می‌تواند جلوی آن را بگیرد؟"
+    },
+    {
+      "number": 33,
+      "questionIds": [
+        "CORE-Q014"
+      ],
+      "scenarioId": "fa_zodiac",
+      "status": "open",
+      "questionFa": "اگر هدف بمب همان شب حذف شود، بمب مصرف می‌شود؟ اگر محافظ مسدود و خودش هدف بمب باشد چه می‌شود؟ حدس اشتباه کد چه خروجی و چه تقدم با رای ایجاد می‌کند؟"
+    },
+    {
+      "number": 34,
+      "questionIds": [
+        "CORE-Q015"
+      ],
+      "scenarioId": "fa_zodiac",
+      "status": "open",
+      "questionFa": "با مرگ اوشن گروه باقی می‌ماند؟ نقش یاران برای هم افشا می‌شود؟ انتخاب بازیکن کشته‌شونده یا هدف تکراری چگونه مصرف توانایی را تغییر می‌دهد؟"
+    },
+    {
+      "number": 35,
+      "questionIds": [
+        "CORE-Q017"
+      ],
+      "scenarioId": "fa_zodiac",
+      "status": "open",
+      "questionFa": "بلاک، شلیک، حفاظت، بمب، گروه اوشن و مرگ‌های هم‌زمان با چه ترتیبی حل می‌شوند؟ برد در کدام مرحله بررسی می‌شود؟"
+    },
+    {
+      "number": 36,
+      "questionIds": [
+        "CORE-Q018"
+      ],
+      "scenarioId": "fa_negotiation",
+      "status": "open",
+      "questionFa": "ترکیب تک‌تک نقش‌ها در ۹، ۱۰، ۱۲ و ۱۳ نفر و تعداد مافیا در هر اندازه چیست؟"
+    },
+    {
+      "number": 37,
+      "questionIds": [
+        "CORE-Q019"
+      ],
+      "scenarioId": "fa_negotiation",
+      "status": "open",
+      "questionFa": "عبارت نصف تعداد مافیا برای تیر تک‌تیرانداز چگونه گرد می‌شود و تعداد اولیه ملاک است یا مافیای زنده؟"
+    },
+    {
+      "number": 38,
+      "questionIds": [
+        "CORE-Q020"
+      ],
+      "scenarioId": "fa_negotiation",
+      "status": "open",
+      "questionFa": "اگر مذاکره هدف نامجاز انتخاب کند، فرصت مذاکره مصرف می‌شود؟ شات از دست می‌رود؟ امکان تلاش شب بعد و اعلام عمومی شکست چیست؟"
+    },
+    {
+      "number": 39,
+      "questionIds": [
+        "CORE-Q021"
+      ],
+      "scenarioId": "fa_negotiation",
+      "status": "open",
+      "questionFa": "اگر مذاکره‌کننده یا هدف همان شب تیر بخورد، تغییر تیم و نتیجه استعلام با چه ترتیبی معتبر می‌شوند؟"
+    },
+    {
+      "number": 40,
+      "questionIds": [
+        "CORE-Q022"
+      ],
+      "scenarioId": "fa_negotiation",
+      "status": "open",
+      "questionFa": "نصاب ورود/خروج، تساوی، حق رای سه مدافع، و محدودیت خودرای در نسخه سلامت چیست؟"
+    },
+    {
+      "number": 41,
+      "questionIds": [
+        "CORE-Q023"
+      ],
+      "scenarioId": "fa_negotiation",
+      "status": "open",
+      "questionFa": "برد در صورت برابری پس از جذب همان شب چه زمانی اعلام می‌شود و مرگ همزمان آخرین مافیا و آخرین شهر چه نتیجه‌ای دارد؟"
+    },
+    {
+      "number": 42,
+      "questionIds": [
+        "CORE-Q025"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "requires-edition",
+      "questionFa": "برای کاپو، نسخه مسابقه دن مدنظر است یا اصلاحیه رفقا؟ فایل کامل یا لینک آموزش همان نسخه را دارید؟"
+    },
+    {
+      "number": 43,
+      "questionIds": [
+        "CORE-Q026"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "open",
+      "questionFa": "آیا ترکیب‌های وایت‌شو با نسخه اصلی یکسان‌اند؟ نقش کارآگاهِ موجود در این ترکیب چه قواعدی دارد و ترکیب دقیق ۱۵ نفر چیست؟"
+    },
+    {
+      "number": 44,
+      "questionIds": [
+        "CORE-Q027"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "open",
+      "questionFa": "تساوی رای معتمد، امکان خودرای، مرگ معتمد و ترتیب دفاع/شلیک/اعلام سمت در روز اول چگونه حل می‌شود؟"
+    },
+    {
+      "number": 45,
+      "questionIds": [
+        "CORE-Q028"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "open",
+      "questionFa": "زهر عطار، پادزهر دون و عطار، حفاظت زره‌ساز و بازتاب جادوگر به چه ترتیب حل می‌شوند و هرکدام چندبار قابل استفاده‌اند؟"
+    },
+    {
+      "number": 46,
+      "questionIds": [
+        "CORE-Q029"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "open",
+      "questionFa": "جلاد دقیقا چه اطلاعاتی را حدس می‌زند، با شات تیم جمع می‌شود یا جای آن است و خطا یا هدف محافظت‌شده چه نتیجه‌ای دارد؟"
+    },
+    {
+      "number": 47,
+      "questionIds": [
+        "CORE-Q030"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "open",
+      "questionFa": "قواعد استعلام مظنون، خبرچین و ارتباط کدخدا چیست؟ چه کسی چه کسی را می‌شناسد و تغییر تیم این اطلاعات را چگونه عوض می‌کند؟"
+    },
+    {
+      "number": 48,
+      "questionIds": [
+        "CORE-Q031"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "open",
+      "questionFa": "وارث چه نقش‌هایی را می‌تواند انتخاب کند، چه نوع مرگی ارث را فعال می‌کند و کدام مصرف‌ها یا محدودیت‌ها منتقل می‌شوند؟"
+    },
+    {
+      "number": 49,
+      "questionIds": [
+        "CORE-Q032"
+      ],
+      "scenarioId": "fa_capo",
+      "status": "open",
+      "questionFa": "سوداگری دون چه پیش‌شرط و بهایی دارد، چه اهدافی مجازند و برد پس از جذب، زهر یا ارث در چه مرحله‌ای سنجیده می‌شود؟"
+    },
+    {
+      "number": 50,
+      "questionIds": [
+        "CORE-Q033"
+      ],
+      "scenarioId": "fa_godfather_nost",
+      "status": "requires-edition",
+      "questionFa": "ترکیب دقیق نسخه نوستراداموس در یازده نفر چیست؟ ترکیب‌های ده، دوازده و سیزده‌نفره به همین نسخه مربوط‌اند یا نسخه‌های جدا هستند؟"
+    },
+    {
+      "number": 51,
+      "questionIds": [
+        "CORE-Q034"
+      ],
+      "scenarioId": "fa_godfather_nost",
+      "status": "open",
+      "questionFa": "نصاب رای از تعداد زنده‌ها حساب می‌شود؟ تساوی بیشترین رای، خودرای، وجود دو مدافع و حالتی که هیچ‌کس رای نمی‌آورد چه حکمی دارند؟"
+    },
+    {
+      "number": 52,
+      "questionIds": [
+        "CORE-Q035"
+      ],
+      "scenarioId": "fa_godfather_nost",
+      "status": "open",
+      "questionFa": "پس از اعلام تعداد مافیای سه انتخاب، آیا نوستراداموس همیشه حق انتخاب آزاد تیم دارد یا در تعداد خاص مجبور به انتخاب تیمی می‌شود؟"
+    },
+    {
+      "number": 53,
+      "questionIds": [
+        "CORE-Q036"
+      ],
+      "scenarioId": "fa_godfather_nost",
+      "status": "open",
+      "questionFa": "حس ششم در برابر بلاک، تغییرچهره ابتدای شب، احیا و مرگ خود پدرخوانده چه تقدمی دارد؟ حدس نقش اولیه ملاک است یا نقش فعلی؟"
+    },
+    {
+      "number": 54,
+      "questionIds": [
+        "CORE-Q037"
+      ],
+      "scenarioId": "fa_godfather_nost",
+      "status": "open",
+      "questionFa": "احیا مصرف توانایی، زره، تیم و اطلاعات نقش را چگونه نگه می‌دارد؟ فرد احیاشده همان شب می‌تواند توانایی بزند و رای روز بعد بدهد؟"
+    },
+    {
+      "number": 55,
+      "questionIds": [
+        "CORE-Q038"
+      ],
+      "scenarioId": "fa_godfather_nost",
+      "status": "open",
+      "questionFa": "تعداد نسخه هر کارت، بازگرداندن کارت به دسته، محدودیت هدف خود، اجرای کارت در خروج چندنفره و انقضای دستبند/سکوت دقیق چیست؟"
+    },
+    {
+      "number": 56,
+      "questionIds": [
+        "CORE-Q039"
+      ],
+      "scenarioId": "fa_godfather_nost",
+      "status": "open",
+      "questionFa": "آیا برد نوستراداموس به زنده‌ماندن نیاز دارد؟ برابری در حضور او و حذف همزمان آخرین اعضای دو تیم چه نتیجه‌ای دارد؟"
+    },
+    {
+      "number": 57,
+      "questionIds": [
+        "CORE-Q041"
+      ],
+      "scenarioId": "fa_godfather_jack",
+      "status": "requires-edition",
+      "questionFa": "در فصل جک اسپارو، ترکیب دقیق نقش‌ها، تعداد بازیکنان و قواعد نقش‌های مشترک با فصل قبلی چیست؟"
+    },
+    {
+      "number": 58,
+      "questionIds": [
+        "CORE-Q042"
+      ],
+      "scenarioId": "fa_godfather_jack",
+      "status": "open",
+      "questionFa": "طلسم ۲۴ساعته دقیقا از کدام رویداد تا کدام رویداد معتبر است؟ مرگ همزمان جک و هدف، احیای هدف و تغییرچهره چه می‌کنند؟"
+    },
+    {
+      "number": 59,
+      "questionIds": [
+        "CORE-Q043"
+      ],
+      "scenarioId": "fa_godfather_jack",
+      "status": "conflicting",
+      "questionFa": "پس از افشای جک، گفته شده فقط از راه طلسم حذف می‌شود؛ پس کارت ذهن زیبا با حدس هدف طلسم چگونه می‌تواند او را حذف کند؟"
+    },
+    {
+      "number": 60,
+      "questionIds": [
+        "CORE-Q044"
+      ],
+      "scenarioId": "fa_godfather_jack",
+      "status": "open",
+      "questionFa": "اگر جک بلاک شود ولی هدف قبلی قبلا مرده یا تغییرنقش داده باشد، طلسم چه هدفی دارد؟ آیا خود و هم‌تیمی احتمالی هدف مجازند؟"
+    },
+    {
+      "number": 61,
+      "questionIds": [
+        "CORE-Q045"
+      ],
+      "scenarioId": "fa_godfather_jack",
+      "status": "open",
+      "questionFa": "اگر حذف آخرین مافیا همزمان طلسم را فعال کند، برد جک پیش از مرگ وابسته او بررسی می‌شود یا بعد از آن؟ رسیدن سه‌نفره با خروج‌های زنجیره‌ای چگونه تعریف می‌شود؟"
+    },
+    {
+      "number": 62,
+      "questionIds": [
+        "CORE-Q046"
+      ],
+      "scenarioId": "fa_godfather_jack",
+      "status": "open",
+      "questionFa": "نصاب، تساوی و زمان افشای جک نسبت به کارت حرکت آخر و شرط برد چیست؟"
+    },
+    {
+      "number": 63,
+      "questionIds": [
+        "CORE-Q047"
+      ],
+      "scenarioId": "fa_godfather_sherlock",
+      "status": "requires-edition",
+      "questionFa": "در فصل شرلوک، ترکیب دقیق و قواعد مشترک کدام نسخه را مبنا قرار دهیم؟"
+    },
+    {
+      "number": 64,
+      "questionIds": [
+        "CORE-Q048"
+      ],
+      "scenarioId": "fa_godfather_sherlock",
+      "status": "open",
+      "questionFa": "وقتی شرلوک ابتدای شب عمل می‌کند، بلاک ماتادور، دستبند و حس ششم پدرخوانده کدام وضعیت نقش را می‌بینند؟"
+    },
+    {
+      "number": 65,
+      "questionIds": [
+        "CORE-Q049"
+      ],
+      "scenarioId": "fa_godfather_sherlock",
+      "status": "open",
+      "questionFa": "آیا همه توانایی‌های مصرف‌شده، هدف قبلی، محدودیت تکرار، آثار کارت، جلیقه، اطلاعات خصوصی و تعهد برد همراه نقش منتقل می‌شوند؟"
+    },
+    {
+      "number": 66,
+      "questionIds": [
+        "CORE-Q050"
+      ],
+      "scenarioId": "fa_godfather_sherlock",
+      "status": "open",
+      "questionFa": "اگر شرلوک ساول را با فرصت مصرف‌شده بگیرد یا هدف همان شب جذب/احیا شود، نتیجه نقش و تیم چیست؟"
+    },
+    {
+      "number": 67,
+      "questionIds": [
+        "CORE-Q051"
+      ],
+      "scenarioId": "fa_godfather_sherlock",
+      "status": "open",
+      "questionFa": "برد شرلوک با صفر، یک، دو یا بیشتر از سه بازمانده چه حکمی دارد؟ کی‌آس خودکار شروع می‌شود؟ تساوی انتخاب دست چگونه حل می‌شود؟"
+    },
+    {
+      "number": 68,
+      "questionIds": [
+        "CORE-Q052"
+      ],
+      "scenarioId": "fa_godfather_sherlock",
+      "status": "open",
+      "questionFa": "تغییرچهره توسط شرلوک خارج‌شده و کارت ذهن زیبا پس از تبدیل او چه هدف و نتیجه‌ای دارند؟"
+    },
+    {
+      "number": 69,
+      "questionIds": [
+        "CORE-Q053"
+      ],
+      "scenarioId": "fa_bazpors",
+      "status": "conflicting",
+      "questionFa": "عضو جذب‌شده در شب سوداگری با تیم ملاقات می‌کند یا شب بعد؟"
+    },
+    {
+      "number": 70,
+      "questionIds": [
+        "CORE-Q054"
+      ],
+      "scenarioId": "fa_bazpors",
+      "status": "open",
+      "questionFa": "اگر سوداگری شکست بخورد، عضو قربانی می‌میرد و فرصت مصرف می‌شود؟ تیم شات جایگزین دارد؟ اگر فقط رئیس مانده باشد، مرگ او پیش از جذب است یا بعد از آن؟"
+    },
+    {
+      "number": 71,
+      "questionIds": [
+        "CORE-Q055"
+      ],
+      "scenarioId": "fa_bazpors",
+      "status": "open",
+      "questionFa": "انتخاب محقق هر شب جای قبلی را می‌گیرد یا پیوندهای صحیح انباشته می‌شوند؟ اگر ناتو/شیاد پیشتر مرده یا تیم عوض کرده باشد چه می‌شود؟"
+    },
+    {
+      "number": 72,
+      "questionIds": [
+        "CORE-Q056"
+      ],
+      "scenarioId": "fa_bazpors",
+      "status": "open",
+      "questionFa": "بازپرس می‌تواند با یک هدف زنده جلسه برگزار کند یا هدف تکراری انتخاب کند؟ اگر شب حذف شود، هنوز می‌تواند جلسه را لغو کند؟"
+    },
+    {
+      "number": 73,
+      "questionIds": [
+        "CORE-Q057"
+      ],
+      "scenarioId": "fa_bazpors",
+      "status": "open",
+      "questionFa": "نصاب رای عادی، تساوی و حق رای مدافعان چیست؟ آیا پس از خروج بازپرسی همان روز خروج رای عادی نیز ممکن است؟"
+    },
+    {
+      "number": 74,
+      "questionIds": [
+        "CORE-Q058"
+      ],
+      "scenarioId": "fa_bazpors",
+      "status": "open",
+      "questionFa": "ترتیب بیداری کامل و تقدم سوداگری، شیاد، استعلام، شلیک، محقق و حفاظت چیست؟"
+    },
+    {
+      "number": 75,
+      "questionIds": [
+        "CORE-Q059"
+      ],
+      "scenarioId": "fa_bazpors",
+      "status": "open",
+      "questionFa": "در زنجیره خروج محقق و مافیا، برد بین دو خروج بررسی می‌شود یا پس از اتمام زنجیره؟ شرط برد و پایان بدون بازمانده چیست؟"
+    },
+    {
+      "number": 76,
+      "questionIds": [
+        "CORE-Q060"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "conflicting",
+      "questionFa": "در ده‌نفره ناتویی قابلیت تیم است یا فقط نقش ناتوی افزوده در دوازده‌نفره آن را دارد؟ با حذف ناتو قابلیت باقی می‌ماند؟"
+    },
+    {
+      "number": 77,
+      "questionIds": [
+        "CORE-Q061"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "open",
+      "questionFa": "رای خیانت دقیقا یک رای است؟ امکان منفی‌شدن آرا، تغییر نصاب، تساوی پس از تغییر و هم‌هدف‌شدن دو نماینده چگونه حل می‌شود؟"
+    },
+    {
+      "number": 78,
+      "questionIds": [
+        "CORE-Q062"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "open",
+      "questionFa": "نماینده‌ها فقط روز اول‌اند یا هر روز انتخاب می‌شوند؟ اگر دور دوم مساوی شود، نماینده اول حق رای دارد و هدف می‌تواند نماینده دیگر یا خودش باشد؟"
+    },
+    {
+      "number": 79,
+      "questionIds": [
+        "CORE-Q063"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "open",
+      "questionFa": "در انفجار مین کدام عضو مافیا قربانی می‌شود؟ اگر دون یا مین‌گذار همان شب بمیرد، ناتویی استفاده شود یا چند حمله برسد چه نتیجه‌ای دارد؟"
+    },
+    {
+      "number": 80,
+      "questionIds": [
+        "CORE-Q064"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "open",
+      "questionFa": "هکر توانایی همان شب را می‌خواند یا شب بعد را؟ بلاک متقابل، توانایی چندهدفه، شات تیمی و مشخص بودن گیرنده جواب چگونه مدیریت می‌شوند؟"
+    },
+    {
+      "number": 81,
+      "questionIds": [
+        "CORE-Q065"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "open",
+      "questionFa": "سرباز خودش را می‌تواند انتخاب کند؟ شلیک گیرنده با حفاظت، فایربک، هک و تغییر تیم چه تعاملی دارد و مصرف تیر چه زمانی قطعی است؟"
+    },
+    {
+      "number": 82,
+      "questionIds": [
+        "CORE-Q066"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "open",
+      "questionFa": "وکیل ورود با تارگت نماینده را هم متوقف می‌کند یا فقط ورود با رای عادی؟ محافظ از چه زمانی تا چه زمانی جلوی یاغی را می‌گیرد؟"
+    },
+    {
+      "number": 83,
+      "questionIds": [
+        "CORE-Q067"
+      ],
+      "scenarioId": "fa_representative",
+      "status": "open",
+      "questionFa": "نصاب خروج و ترتیب کامل شب چیست؟ بعد از انفجار یاغی یا مین، برد چه زمانی بررسی می‌شود؟"
+    },
+    {
+      "number": 84,
+      "questionIds": [
+        "CORE-Q068"
+      ],
+      "scenarioId": "fa_commando",
+      "status": "requires-edition",
+      "questionFa": "اگر نگهبان خود گروگانگیر را انتخاب کند، او را بلاک می‌کند؟ کدام اصلاحیه تکاور مبنا باشد؟"
+    },
+    {
+      "number": 85,
+      "questionIds": [
+        "CORE-Q069"
+      ],
+      "scenarioId": "fa_commando",
+      "status": "conflicting",
+      "questionFa": "تکاور هنگام فعال‌شدن مجبور به شلیک است یا می‌تواند منصرف شود و فرصت را نگه دارد؟"
+    },
+    {
+      "number": 86,
+      "questionIds": [
+        "CORE-Q070"
+      ],
+      "scenarioId": "fa_commando",
+      "status": "open",
+      "questionFa": "اگر تکاور هم‌زمان نجات گرفته، گروگان شده یا هدف ناتویی باشد، فرصت شلیک او مصرف می‌شود؟ برای نگهبان، نجات پزشک پیش از کم شدن زره حساب می‌شود؟"
+    },
+    {
+      "number": 87,
+      "questionIds": [
+        "CORE-Q071"
+      ],
+      "scenarioId": "fa_commando",
+      "status": "open",
+      "questionFa": "تفنگ مشقی نامحدود است یا با واقعی برابر؟ عمر تفنگ در دست گیرنده، خودهدف‌گیری، یک تفنگ واقعی برای هر نفر و اثر مرگ تفنگدار دقیقا چیست؟"
+    },
+    {
+      "number": 88,
+      "questionIds": [
+        "CORE-Q072"
+      ],
+      "scenarioId": "fa_commando",
+      "status": "open",
+      "questionFa": "ترکیب نقش‌ها و تعداد مافیا در ۱۰، ۱۲، ۱۳ و ۱۵ چیست و آیا تغییر تعداد زنده تعداد هدف پزشک/نگهبان را همان شب تغییر می‌دهد؟"
+    },
+    {
+      "number": 89,
+      "questionIds": [
+        "CORE-Q073"
+      ],
+      "scenarioId": "fa_commando",
+      "status": "open",
+      "questionFa": "سابقه دفاعیه برای تساوی شامل روز جاری، دفاعیه لغوشده و ورود با اسلحه است؟ در تساوی بیش از دو نفر چگونه مقایسه می‌شود؟"
+    },
+    {
+      "number": 90,
+      "questionIds": [
+        "CORE-Q074"
+      ],
+      "scenarioId": "fa_commando",
+      "status": "open",
+      "questionFa": "اگر آخرین شلیک واکنشی یا شلیک روز همزمان برابری را عوض کند، برد در کدام نقطه قطعی می‌شود؟"
+    },
+    {
+      "number": 91,
+      "questionIds": [
+        "EXT-Q-MY12-01"
+      ],
+      "scenarioId": "fa_mythic12",
+      "status": "conflicting",
+      "questionFa": "شروع نسخه هدف روز اول است یا شب صفر؟ شب شناخت از شب توانایی جدا شمرده می‌شود؟"
+    },
+    {
+      "number": 92,
+      "questionIds": [
+        "EXT-Q-MY12-02"
+      ],
+      "scenarioId": "fa_mythic12",
+      "status": "conflicting",
+      "questionFa": "نینجا مجری تیر تیم است یا تیر اضافه دارد؟"
+    },
+    {
+      "number": 93,
+      "questionIds": [
+        "EXT-Q-MY12-03"
+      ],
+      "scenarioId": "fa_mythic12",
+      "status": "conflicting",
+      "questionFa": "تروریست هم‌تیمی‌هایش را می‌شناسد؟ اگر تنها مافیای باقی‌مانده باشد، برای شرط برد مافیا حساب می‌شود؟"
+    },
+    {
+      "number": 94,
+      "questionIds": [
+        "EXT-Q-MY12-04"
+      ],
+      "scenarioId": "fa_mythic12",
+      "status": "conflicting",
+      "questionFa": "در برخورد بادیگارد با مهاجم عادی یا اسنایپر، خود محافظ هم می‌میرد؟ نجات پزشک کدام مرگ را متوقف می‌کند؟"
+    },
+    {
+      "number": 95,
+      "questionIds": [
+        "EXT-Q-MY12-05"
+      ],
+      "scenarioId": "fa_mythic12",
+      "status": "open",
+      "questionFa": "بلاک کنسرت روی پزشک، بادیگارد یا مجری تیر با اثر همان شب چگونه حل می‌شود؟"
+    },
+    {
+      "number": 96,
+      "questionIds": [
+        "EXT-Q-MY12-06"
+      ],
+      "scenarioId": "fa_mythic12",
+      "status": "open",
+      "questionFa": "تساوی رای خروج و ترور هنگام دفاع یا پس از شروع رای دوم چه حکمی دارند؟"
+    },
+    {
+      "number": 97,
+      "questionIds": [
+        "EXT-Q-MY12-07"
+      ],
+      "scenarioId": "fa_mythic12",
+      "status": "conflicting",
+      "questionFa": "اگر اسنایپر اولین تیر را اشتباه بزند، همان شب حذف می‌شود یا شب بعد؟ نجات هدف یا برخورد با بادیگارد چه اثری بر تیر دوم دارد؟"
+    },
+    {
+      "number": 98,
+      "questionIds": [
+        "EXT-Q-MY10-01"
+      ],
+      "scenarioId": "fa_mythic10",
+      "status": "requires-edition",
+      "questionFa": "ده کارت دقیق میتیک ۱۰ نفره لجندری در نسخه مدنظر کدام‌اند؟"
+    },
+    {
+      "number": 99,
+      "questionIds": [
+        "EXT-Q-MY10-02"
+      ],
+      "scenarioId": "fa_mythic10",
+      "status": "open",
+      "questionFa": "آموزش کامل میتیک ده‌نفره چه ترتیب شب، نصاب دفاع و خروج، قانون تساوی و شرایط بردی دارد؟"
+    },
+    {
+      "number": 100,
+      "questionIds": [
+        "EXT-Q-SHAH-01"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "status": "conflicting",
+      "questionFa": "سپرهای کاوه و افراسیاب شب اول داده می‌شوند یا دوم، و هدف افراسیاب فقط هم‌تیمی است؟"
+    },
+    {
+      "number": 101,
+      "questionIds": [
+        "EXT-Q-SHAH-02"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "status": "conflicting",
+      "questionFa": "پر بوف روی تاریکی هم کشنده است؟ دو پر همزمان روی یک نفر، پس از انتقال، با چه اولویتی حل می‌شوند؟"
+    },
+    {
+      "number": 102,
+      "questionIds": [
+        "EXT-Q-SHAH-03"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "status": "conflicting",
+      "questionFa": "اگر افراسیاب نقش رستم را درست حدس بزند، حمله رستم همان شب متوقف می‌شود یا فقط بعدتر می‌میرد؟ حذف شبانه افراسیاب هم این اثر را فعال می‌کند؟"
+    },
+    {
+      "number": 103,
+      "questionIds": [
+        "EXT-Q-SHAH-04"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "status": "open",
+      "questionFa": "اگر هدف سایه رستم یا خود رستم پیش از شب تایید حذف شود، فرصت رستم مصرف می‌شود؟ می‌تواند منصرف شود یا هدف دیگری انتخاب کند؟"
+    },
+    {
+      "number": 104,
+      "questionIds": [
+        "EXT-Q-SHAH-05"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "status": "open",
+      "questionFa": "آرش می‌تواند کمان را به خود بدهد؟ مهلت استفاده و برگشت کمان در مرگ گیرنده چیست؟"
+    },
+    {
+      "number": 105,
+      "questionIds": [
+        "EXT-Q-SHAH-06"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "status": "open",
+      "questionFa": "با مرگ عضو انجمن دوئل چه می‌شود؟ نصاب خروج و تساوی دفاع چندنفره چیست؟"
+    },
+    {
+      "number": 106,
+      "questionIds": [
+        "EXT-Q-SHAH-07"
+      ],
+      "scenarioId": "fa_shahnameh",
+      "status": "requires-edition",
+      "questionFa": "نسخه یازده‌نفره شاهنامه معتبر است؟ نقش اضافه و نصاب‌های رای آن چیست؟"
+    },
+    {
+      "number": 107,
+      "questionIds": [
+        "EXT-Q-HANNI-01"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "requires-edition",
+      "questionFa": "نسخه مدنظر ۱۰، ۱۲ یا ۱۳ نفره است و کدام آموزش همان نسخه را پوشش می‌دهد؟"
+    },
+    {
+      "number": 108,
+      "questionIds": [
+        "EXT-Q-HANNI-02"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "conflicting",
+      "questionFa": "معمار یک بار کارت می‌دهد یا هر شب؟ اعلان کارت قبل از صحبت هدف است یا بعد آن؟"
+    },
+    {
+      "number": 109,
+      "questionIds": [
+        "EXT-Q-HANNI-03"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "open",
+      "questionFa": "هدف معمار می‌تواند خودش، رئیس یا یک بازیکن در آستانه مرگ باشد؟ تساوی رای اجباری چگونه حل می‌شود؟"
+    },
+    {
+      "number": 110,
+      "questionIds": [
+        "EXT-Q-HANNI-04"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "open",
+      "questionFa": "اگر هانیبال برای پیشنهاد ریاست، خودش، سایه یا طرفدار را انتخاب کند، چه می‌شود؟ طرفدار نقش تازه را با فرصت‌های باقی‌مانده می‌گیرد یا توانایی‌هایش از نو فرصت می‌شوند؟"
+    },
+    {
+      "number": 111,
+      "questionIds": [
+        "EXT-Q-HANNI-05"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "open",
+      "questionFa": "بازتاب سایه روی کارآگاه، معمار، انتقامجو و محافظت از خود چه می‌کند؟"
+    },
+    {
+      "number": 112,
+      "questionIds": [
+        "EXT-Q-HANNI-06"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "open",
+      "questionFa": "نجات ذخیره‌شده دکتر می‌تواند بیشتر از دو شود؟ اگر توانایی او بلاک یا بازتاب شود، آن شب را صرف‌نظر از نجات حساب می‌کنیم؟"
+    },
+    {
+      "number": 113,
+      "questionIds": [
+        "EXT-Q-HANNI-07"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "open",
+      "questionFa": "انتقام به شهروند نقش‌دار چه می‌کند و اگر خود انتقامجو با دو حمله یا ناتویی خارج شود فعال می‌شود؟"
+    },
+    {
+      "number": 114,
+      "questionIds": [
+        "EXT-Q-HANNI-08"
+      ],
+      "scenarioId": "fa_hannibal",
+      "status": "open",
+      "questionFa": "تیر شب اول اسنایپر الیت چرا تا روز سوم تاخیر دارد و در فاصله آن، تغییر نقش یا مرگ هدف چه می‌کند؟"
+    },
+    {
+      "number": 115,
+      "questionIds": [
+        "EXT-Q-NIGHTS-01"
+      ],
+      "scenarioId": "fa_nights",
+      "status": "requires-edition",
+      "questionFa": "کدام فصل شب‌های مافیا مبناست: نسخه اولیه، فینال سوم یا نسخه دارای محافظ؟"
+    },
+    {
+      "number": 116,
+      "questionIds": [
+        "EXT-Q-NIGHTS-02"
+      ],
+      "scenarioId": "fa_nights",
+      "status": "open",
+      "questionFa": "خوابگرد و محافظ در کدام فصل‌اند و متن دقیق زمان، تعداد و دامنه قابلیتشان چیست؟"
+    },
+    {
+      "number": 117,
+      "questionIds": [
+        "EXT-Q-NIGHTS-03"
+      ],
+      "scenarioId": "fa_nights",
+      "status": "conflicting",
+      "questionFa": "وارونگی جوکر فقط همان شب است یا استعلام‌های بعدی هدف را هم تغییر می‌دهد؟"
+    },
+    {
+      "number": 118,
+      "questionIds": [
+        "EXT-Q-NIGHTS-04"
+      ],
+      "scenarioId": "fa_nights",
+      "status": "open",
+      "questionFa": "نصاب خروج، تساوی، یک مدافع یا بیش از دو مدافع و سقف مصرف شهردار در فصل منتخب چیست؟"
+    },
+    {
+      "number": 119,
+      "questionIds": [
+        "EXT-Q-NIGHTS-05"
+      ],
+      "scenarioId": "fa_nights",
+      "status": "open",
+      "questionFa": "گرفتن توانایی توسط فروشنده پیش از عمل همان شب اثر می‌کند یا بعد از آن؟ از زره و استعلام جان‌سخت دقیقا چه چیزی باقی می‌ماند؟"
+    },
+    {
+      "number": 120,
+      "questionIds": [
+        "EXT-Q-NIGHTS-06"
+      ],
+      "scenarioId": "fa_nights",
+      "status": "open",
+      "questionFa": "فهرست نهایی کارت‌های حرکت آخر چیست و کدام کارت برای قربانی ساکت یا حذف شب مجاز است؟"
+    },
+    {
+      "number": 121,
+      "questionIds": [
+        "EXT-Q-TV-02"
+      ],
+      "scenarioId": "fa_citizen_tv",
+      "status": "requires-edition",
+      "questionFa": "آیا فصل دیگری از برنامه، افزون بر مذاکره، تکاور و بازپرس مدنظر است؟"
+    },
+    {
+      "number": 122,
+      "questionIds": [
+        "EXT-Q-SECRET-01"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "status": "conflicting",
+      "questionFa": "آیا فقط خلبان و کسلر می‌توانند دروغ بگویند یا درخواست‌کننده گفتگو هم آزاد است؟"
+    },
+    {
+      "number": 123,
+      "questionIds": [
+        "EXT-Q-SECRET-02"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "status": "open",
+      "questionFa": "استثنای آخرین فرد مسلح، بر باخت ناشی از تیر دوم خلبان و برابری تیم‌ها چه اولویتی دارد؟ خلبان جزو تعداد تیم نجات حساب می‌شود؟"
+    },
+    {
+      "number": 124,
+      "questionIds": [
+        "EXT-Q-SECRET-03"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "status": "conflicting",
+      "questionFa": "با کم شدن بازیکنان، نصاب اضطراری نصف زنده‌هاست یا همیشه پنج رای؟ مشتری بی‌تیم در تعداد مبنای رای حساب می‌شود؟"
+    },
+    {
+      "number": 125,
+      "questionIds": [
+        "EXT-Q-SECRET-04"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "status": "open",
+      "questionFa": "در هر دور چند اتاق و تیر مجاز است و دور پس از دومین شلیک چگونه ادامه پیدا می‌کند؟"
+    },
+    {
+      "number": 126,
+      "questionIds": [
+        "EXT-Q-SECRET-05"
+      ],
+      "scenarioId": "fa_secretarmy",
+      "status": "open",
+      "questionFa": "هدف درست راینهارت اگر همان دور با رای خارج شود، توانایی مصرف می‌شود؟ تیم مشتری از لحظه تایید معامله تغییر می‌کند؟"
+    },
+    {
+      "number": 127,
+      "questionIds": [
+        "EXT-Q-JESTER-02"
+      ],
+      "scenarioId": "fa_jester",
+      "status": "open",
+      "questionFa": "نصاب رای خروج و تساوی، به‌ویژه با یک یا دو مدافع، چیست؟"
+    },
+    {
+      "number": 128,
+      "questionIds": [
+        "EXT-Q-JESTER-03"
+      ],
+      "scenarioId": "fa_jester",
+      "status": "open",
+      "questionFa": "اگر تنها مافیا حذف شود ولی دلقک زنده باشد، شهر می‌برد یا بازی ادامه دارد؟"
+    },
+    {
+      "number": 129,
+      "questionIds": [
+        "EXT-Q-JESTER-04"
+      ],
+      "scenarioId": "fa_jester",
+      "status": "open",
+      "questionFa": "پزشک چند بار خود را نجات می‌دهد و قالب هدف/پوشش دقیقا چه حق صحبت و رایی ایجاد می‌کند؟"
+    },
+    {
+      "number": 130,
+      "questionIds": [
+        "EXT-Q-OCTO-01"
+      ],
+      "scenarioId": "fa_octopus",
+      "status": "conflicting",
+      "questionFa": "قاضی یک بار بعد از حکم خروج وتو می‌کند یا دو بار می‌تواند کسی را از دفاع کنار بگذارد؟ شهردار در چه مرحله‌ای دخالت می‌کند؟"
+    },
+    {
+      "number": 131,
+      "questionIds": [
+        "EXT-Q-OCTO-02"
+      ],
+      "scenarioId": "fa_octopus",
+      "status": "conflicting",
+      "questionFa": "حکم قاتل حرفه‌ای با پزشک یا قهرمان خنثی می‌شود؟"
+    },
+    {
+      "number": 132,
+      "questionIds": [
+        "EXT-Q-OCTO-03"
+      ],
+      "scenarioId": "fa_octopus",
+      "status": "conflicting",
+      "questionFa": "سندیکا در معارفه سه نقش می‌بیند یا نصف نقش‌های مهم؟ چه اطلاعاتی برای همه اعلام می‌شود؟"
+    },
+    {
+      "number": 133,
+      "questionIds": [
+        "EXT-Q-OCTO-04"
+      ],
+      "scenarioId": "fa_octopus",
+      "status": "open",
+      "questionFa": "برد سندیکا با رسیدن به سه نفر آخر، نسبت به برابری مافیا و شهر یا حذف‌های هم‌زمان چه اولویتی دارد؟"
+    },
+    {
+      "number": 134,
+      "questionIds": [
+        "EXT-Q-OCTO-05"
+      ],
+      "scenarioId": "fa_octopus",
+      "status": "open",
+      "questionFa": "روز انتخاب در سه‌روز تاخیر قاتل حساب می‌شود؟ هدف فوت‌شده یا محافظت‌شده فهرست سندیکا، نوبت بعدی را چگونه تغییر می‌دهد؟"
+    },
+    {
+      "number": 135,
+      "questionIds": [
+        "EXT-Q-OCTO-06"
+      ],
+      "scenarioId": "fa_octopus",
+      "status": "open",
+      "questionFa": "اگر شهردار یا قاضی خروج را لغو کند، فرصت فرشته نجات مصرف می‌شود؟ در حدس غلط محکوم دقیقا چه زمانی فرشته ساده می‌شود؟"
+    },
+    {
+      "number": 136,
+      "questionIds": [
+        "EXT-Q-OCTO-07"
+      ],
+      "scenarioId": "fa_octopus",
+      "status": "open",
+      "questionFa": "استعلام سندیکا برای کارآگاه چیست؟ اگر دست‌کج توانایی محافظ مافیا را بدزدد، حفاظت رئیس همان شب از بین می‌رود؟"
+    },
+    {
+      "number": 137,
+      "questionIds": [
+        "EXT-Q-EL-01"
+      ],
+      "scenarioId": "fa_elclasico",
+      "status": "requires-edition",
+      "questionFa": "کدام فصل و قاعده‌نامه الکلاسیکو در نماوا مبناست؟ با ترکیب یازده‌نفره ثبت‌شده یکسان است؟"
+    },
+    {
+      "number": 138,
+      "questionIds": [
+        "EXT-Q-EL-02"
+      ],
+      "scenarioId": "fa_elclasico",
+      "status": "open",
+      "questionFa": "پنج کارت خروج دقیقا چه نام، هدف، مدت و استثنایی دارند و چه حذف‌هایی کارت می‌گیرند؟"
+    },
+    {
+      "number": 139,
+      "questionIds": [
+        "EXT-Q-EL-03"
+      ],
+      "scenarioId": "fa_elclasico",
+      "status": "open",
+      "questionFa": "نامیرایی چرچیل رای را هم پوشش می‌دهد؟ در حذف همزمان پیش‌بینی و چرچیل کدام مقدم است؟"
+    },
+    {
+      "number": 140,
+      "questionIds": [
+        "EXT-Q-EL-04"
+      ],
+      "scenarioId": "fa_elclasico",
+      "status": "open",
+      "questionFa": "بلاک ولاسکز جلوی پیش‌بینی، خرید، حدس و توانایی منفعل را می‌گیرد؟ شکست به علت بلاک چه فرصتی مصرف می‌کند؟"
+    },
+    {
+      "number": 141,
+      "questionIds": [
+        "EXT-Q-EL-05"
+      ],
+      "scenarioId": "fa_elclasico",
+      "status": "open",
+      "questionFa": "خرید بلانکو با پوشش چاپلین یا تعویض نقش کارت در یک شب چگونه حل می‌شود؟ آیا خرید جای تیر است؟"
+    },
+    {
+      "number": 142,
+      "questionIds": [
+        "EXT-Q-EL-06"
+      ],
+      "scenarioId": "fa_elclasico",
+      "status": "open",
+      "questionFa": "حدس موفق مارتینز دقیقا یک بار است؟ حدس غلط یا مسدودشده روی تیر و فرصت بعدی چه اثری دارد؟"
+    },
+    {
+      "number": 143,
+      "questionIds": [
+        "EXT-Q-EL-07"
+      ],
+      "scenarioId": "fa_elclasico",
+      "status": "open",
+      "questionFa": "حدنصاب دفاع/خروج، تساوی، مهلت تفنگ مورنو و شلیک در دفاع چگونه‌اند؟"
+    },
+    {
+      "number": 144,
+      "questionIds": [
+        "EXT-Q-MASK-01"
+      ],
+      "scenarioId": "fa_masked",
+      "status": "conflicting",
+      "questionFa": "کدام ترتیب بیداری نقاب‌دار مبناست؟ تغییر نقش نقاب‌دار پیش از خرید حل می‌شود یا بعد از آن؟"
+    },
+    {
+      "number": 145,
+      "questionIds": [
+        "EXT-Q-MASK-02"
+      ],
+      "scenarioId": "fa_masked",
+      "status": "open",
+      "questionFa": "اگر نقاب‌دار نقش هم‌تیمی خود را درست حدس بزند، تیمش هم شهروند می‌شود؟ توانایی‌های مصرف‌شده و حق رای همان دور چگونه منتقل می‌شوند؟"
+    },
+    {
+      "number": 146,
+      "questionIds": [
+        "EXT-Q-MASK-03"
+      ],
+      "scenarioId": "fa_masked",
+      "status": "open",
+      "questionFa": "اگر رئیس و یاکوزا حذف شده‌اند ولی مافیای خریداری‌شده زنده است، تیر به نقاب‌دار می‌رسد یا عضو تازه؟"
+    },
+    {
+      "number": 147,
+      "questionIds": [
+        "EXT-Q-MASK-04"
+      ],
+      "scenarioId": "fa_masked",
+      "status": "open",
+      "questionFa": "اگر کارآگاه شب مصرف نقاب عمل نکند یا هدف استعلام قبل از حل خارج شود، نقاب مصرف می‌شود؟"
+    },
+    {
+      "number": 148,
+      "questionIds": [
+        "EXT-Q-MASK-05"
+      ],
+      "scenarioId": "fa_masked",
+      "status": "open",
+      "questionFa": "تفنگ اونجر تا چه زمانی معتبر است؟ رونانت در روز مرگ تاخیری حق رای و دفاع دارد و در شمارش پایان زنده است؟"
+    },
+    {
+      "number": 149,
+      "questionIds": [
+        "EXT-Q-MASK-06"
+      ],
+      "scenarioId": "fa_masked",
+      "status": "requires-edition",
+      "questionFa": "نسخه ۱۱ نفره چه کارت افزوده‌ای دارد؟ در هر تعداد، نصاب دفاع، خروج و تساوی چیست؟"
+    },
+    {
+      "number": 150,
+      "questionIds": [
+        "EXT-Q-COOLLY-01"
+      ],
+      "scenarioId": "unknown_coolly",
+      "status": "open",
+      "questionFa": "لینک، نام کاربری یا تصویر نام کانالی که با عنوان Coolly Teacher می‌شناسید چیست؟"
+    },
+    {
+      "number": 151,
+      "questionIds": [
+        "EXT-Q-ZEUS-01"
+      ],
+      "scenarioId": "lead_zeus",
+      "status": "requires-edition",
+      "questionFa": "نسخه نهایی زئوس همان شرح اولیه پیدا‌شده است؟ ترکیب و تعداد دقیق شهروندان چیست؟"
+    },
+    {
+      "number": 152,
+      "questionIds": [
+        "EXT-Q-ZEUS-02"
+      ],
+      "scenarioId": "lead_zeus",
+      "status": "open",
+      "questionFa": "پس از روز اول، دفاع، رای خروج، تساوی و حق رای خبیث چگونه ادامه می‌یابد؟"
+    },
+    {
+      "number": 153,
+      "questionIds": [
+        "EXT-Q-ZEUS-03"
+      ],
+      "scenarioId": "lead_zeus",
+      "status": "open",
+      "questionFa": "ترتیب کامل شب، سقف ناتویی/یاکوزا و برخورد آن‌ها با نجات، رابط و هرکول چیست؟"
+    },
+    {
+      "number": 154,
+      "questionIds": [
+        "EXT-Q-ZEUS-04"
+      ],
+      "scenarioId": "lead_zeus",
+      "status": "open",
+      "questionFa": "گان زئوس مشقی یا واقعی است، چه مهلتی دارد و پایان با تبدیل و مرگ معوق هرکول چگونه بررسی می‌شود؟"
+    },
+    {
+      "number": 155,
+      "questionIds": [
+        "EN-FAMILY-Q01"
+      ],
+      "scenarioId": "fa_werewolf_unspecified",
+      "status": "requires-edition",
+      "questionFa": "برای عنوان عمومی گرگینه، کدام نسخه فارسی یا ناشر را می‌خواهی؟"
+    },
+    {
+      "number": 156,
+      "questionIds": [
+        "EN-PLOTKIN-Q01"
+      ],
+      "scenarioId": "ww_plotkin",
+      "status": "open",
+      "questionFa": "در گروه زوج، تساوی یا نرسیدن به اکثریت چه نتیجه‌ای دارد؟ اکثریت از همه زنده‌ها حساب می‌شود یا فقط رای‌دهندگان؟ امتناع از رای مجاز است؟"
+    },
+    {
+      "number": 157,
+      "questionIds": [
+        "EN-PLOTKIN-Q02"
+      ],
+      "scenarioId": "ww_plotkin",
+      "status": "open",
+      "questionFa": "گرگ‌ها می‌توانند آن شب کسی را نکشند؟ اگر توافق نکنند چه می‌شود؟ پیشگو می‌تواند خودش را استعلام کند؟"
+    },
+    {
+      "number": 158,
+      "questionIds": [
+        "EN-ONUW-O01"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "status": "conflicting",
+      "questionFa": "بدون گرگ میان بازیکنان، مرگ دباغ آیا به برد هم‌زمان دستیار می‌انجامد؟"
+    },
+    {
+      "number": 159,
+      "questionIds": [
+        "EN-ONUW-O02"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "status": "open",
+      "questionFa": "بدون گرگ، اگر دستیار و بازیکن غیرگرگ دیگری با هم بمیرند، آیا دستیار می‌برد؟"
+    },
+    {
+      "number": 160,
+      "questionIds": [
+        "EN-ONUW-O03"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "status": "open",
+      "questionFa": "اگر با همزاد دو دستیار داشته باشیم و گرگی بین بازیکنان نباشد، مرگ یکی از دستیارها می‌تواند دستیار دیگر را برنده کند؟"
+    },
+    {
+      "number": 161,
+      "questionIds": [
+        "EN-ONUW-O04"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "status": "open",
+      "questionFa": "اگر کارت همزاد از ابتدا در مرکز بوده و کسی را کپی نکرده، مست با گرفتن آن چه نقش/تیمی دارد؟"
+    },
+    {
+      "number": 162,
+      "questionIds": [
+        "EN-ONUW-O05"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "status": "open",
+      "questionFa": "اگر هم دباغ اصلی و هم همزادِ دباغ در بازی باشند، برای برد هر کدام باید خودش بمیرد یا مرگ یکی برای برد هر دو کافی است؟"
+    },
+    {
+      "number": 163,
+      "questionIds": [
+        "EN-ONUW-O06"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "status": "open",
+      "questionFa": "در رای مساوی یا هدف گرفتن متقابل، زنجیره مرگ شکارچی و همزادِ شکارچی چطور حل می‌شود؟"
+    },
+    {
+      "number": 164,
+      "questionIds": [
+        "EN-ONUW-O07"
+      ],
+      "scenarioId": "onuw_base_2015",
+      "status": "open",
+      "questionFa": "برای گرگینه یک‌شب کدام چاپ یا ویرایش قاعده‌نامه را مبنا قرار دهیم؟ شماره یا تصویر مشخصات دو فایل موجود را دارید؟"
+    },
+    {
+      "number": 165,
+      "questionIds": [
+        "EN-AYAW-O01"
+      ],
+      "scenarioId": "ayaw_looney",
+      "status": "open",
+      "questionFa": "بازه هفت تا شانزده نفر و شرط بیشتر از چهارده نفر در نسخه لوونی، گرداننده را هم می‌شمارد؟"
+    },
+    {
+      "number": 166,
+      "questionIds": [
+        "EN-AYAW-O02"
+      ],
+      "scenarioId": "ayaw_looney",
+      "status": "open",
+      "questionFa": "اکثریت از همه زنده‌ها حساب می‌شود یا فقط رای‌دهندگان؟ خودرای، امتناع، معرفی نامزد و بن‌بست رای چه حکمی دارند؟"
+    },
+    {
+      "number": 167,
+      "questionIds": [
+        "EN-AYAW-O03"
+      ],
+      "scenarioId": "ayaw_looney",
+      "status": "open",
+      "questionFa": "گرگ‌ها می‌توانند از کشتن صرف‌نظر کنند یا خودشان و هم‌گرگ را هدف بگیرند؟ عدم توافق و هدف تکراری چه حکمی دارند؟"
+    },
+    {
+      "number": 168,
+      "questionIds": [
+        "EN-AYAW-O04"
+      ],
+      "scenarioId": "ayaw_looney",
+      "status": "open",
+      "questionFa": "مرگ دقیقا چه زمانی اجرا می‌شود؟ اگر پیشگو قربانی همان شب باشد، جواب می‌گیرد؟ برد در کدام مرحله بررسی می‌شود و حذف هم‌زمان آخرین اعضا چه نتیجه‌ای دارد؟"
+    },
+    {
+      "number": 169,
+      "questionIds": [
+        "EN-AYAW-O05"
+      ],
+      "scenarioId": "ayaw_looney",
+      "status": "open",
+      "questionFa": "شماره و تاریخ ویرایش رسمی قاعده‌نامه لوونی چیست؟ تصویر مشخصات نسخه را دارید؟"
+    },
+    {
+      "number": 170,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:2",
+        "scenario:4"
+      ],
+      "questionFa": "برای هر سناریویی که ترکیبش کامل مشخص نشده، جدول نقش‌ها برای تعدادهای مجاز چیست؟ کدام نقش‌ها در ترکیب استاندارد می‌توانند تکرار شوند و سقف تکرارشان چقدر است؟"
+    },
+    {
+      "number": 171,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:5",
+        "scenario:6",
+        "role:0",
+        "role:5"
+      ],
+      "questionFa": "در سناریوهایی که ترتیب شب کامل نیست، نقش‌ها دقیقا به چه ترتیبی بیدار می‌شوند؟ در شب معارفه فقط همدیگر را می‌شناسند یا برخی توانایی‌ها هم اجرا می‌شوند؟"
+    },
+    {
+      "number": 172,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:7",
+        "scenario:11",
+        "role:3",
+        "role:6"
+      ],
+      "questionFa": "در هر نسخه، اگر دو توانایی روی هم اثر بگذارند، ترتیب حلشان چیست؟ اگر عامل یا هدف قبل از اجرای توانایی بمیرد، توانایی باقی می‌ماند؟ بلاک، حفاظت، تبدیل و احیا در کدام مرحله اعمال می‌شوند؟"
+    },
+    {
+      "number": 173,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:10",
+        "role:1"
+      ],
+      "questionFa": "برای هر نقش فعال که سقف استفاده‌اش مشخص نشده، توانایی چند بار و در چه شب‌ها یا روزهایی قابل استفاده است؟ اگر هدف نامعتبر شود، بازیکن منصرف شود یا توانایی بلاک شود، فرصت مصرف می‌شود؟"
+    },
+    {
+      "number": 174,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:10",
+        "role:2"
+      ],
+      "questionFa": "برای هر نقش فعال که محدودیت هدفش مشخص نشده، انتخاب خود، هم‌تیمی، بازیکن حذف‌شده و هدف تکراری مجاز است؟ بازیکن می‌تواند از استفاده توانایی صرف‌نظر کند؟"
+    },
+    {
+      "number": 175,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:12",
+        "role:4"
+      ],
+      "questionFa": "در نسخه‌هایی که شرط برد کامل نیست، برد هر تیم با چه شرطی و در کدام مرحله قطعی می‌شود؟ نقش مستقلی که شرط برد جدا دارد، باید زنده باشد؟ پیروزی مشترک یا بازی بدون برنده مجاز است؟"
+    },
+    {
+      "number": 176,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:8",
+        "scenario:13"
+      ],
+      "questionFa": "در هر سناریو، زمان صحبت، تعداد چالش، مدت دفاع و وصیت، حق صحبت حذف‌شده و افشای نقش چه قواعدی دارند؟ کدام مورد قانون ثابت نسخه است و کدام را گرداننده می‌تواند تنظیم کند؟"
+    },
+    {
+      "number": 177,
+      "questionIds": [],
+      "scope": "shared-gap-checklist",
+      "fields": [
+        "scenario:0",
+        "scenario:1",
+        "scenario:creator",
+        "scenario:18"
+      ],
+      "questionFa": "برای سناریوهایی که فقط معرفی کوتاه یا ترکیب نقش‌ها دارند، لینک آموزش کامل یا قاعده‌نامه همان نسخه را دارید؟ به‌ویژه برای کاپو، میتیک ده‌نفره و فصل‌های پدرخوانده، نام و تاریخ منبع کمک می‌کند قواعد را مخلوط نکنیم."
+    },
+    {
+      "number": 178,
+      "questionIds": [],
+      "scope": "site-loading-incident",
+      "questionFa": "وقتی سایت برایت باز نشد، نشانی کامل صفحه چه بود و چه پیام یا تصویری دیدی؟ پس از بارگذاری دوباره، مجموعه و بازی‌های قبلی هنوز دیده می‌شوند؟ نام مرورگر و دستگاه را هم بنویس."
+    }
+  ],
+  "additionalSitePrompts": 1
+}

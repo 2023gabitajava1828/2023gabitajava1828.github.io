@@ -1,0 +1,54 @@
+{
+  "format": "mafia-research-addition",
+  "version": 1,
+  "scenarios": [],
+  "roles": [
+    {
+      "id": "AYAW-R-WOLF",
+      "scenarioId": "ayaw_looney",
+      "name": "گرگ",
+      "english": "Werewolf",
+      "team": "گرگ",
+      "description": "انتخاب مشترک قربانی در شب؛ برد با برابری بازماندگان. [AYAW-S02، A01 تا A07]",
+      "fields": [
+        "شب [AYAW-S02، A01 تا A07]",
+        "یک قربانی مشترک در شب [AYAW-S02، A01 تا A07]",
+        "یک بازیکن طبق تصمیم مشترک؛ پاس/خودهدف/هم‌گرگ پرسش باز دارد [AYAW-S02، A01 تا A07]",
+        "اعلان قربانی در طلوع، پس از نوبت پیشگو [AYAW-S02، A01 تا A07]",
+        "برد گرگ‌ها با برابری؛ تنها بازماندگان برنده فردی‌اند [AYAW-S02، A01 تا A07]",
+        "پیش از پیشگو [AYAW-S02، A01 تا A07]",
+        "مرگ در طلوع اعلام می‌شود [AYAW-S02، A01 تا A07]",
+        "متن کامل قاعده‌نامه ناشر؛ پرسش‌های مرزی در پرونده",
+        "آیکون محلی برنامه",
+        "اجرا و Golden همین نسخه انجام نشده"
+      ],
+      "sourceIds": ["AYAW-S02"],
+      "url": "https://www.looneylabs.com/sites/default/files/literature/AYAW-Rules.pdf",
+      "support": "research"
+    },
+    {
+      "id": "AYAW-R-VILLAGER",
+      "scenarioId": "ayaw_looney",
+      "name": "روستایی",
+      "english": "Villager",
+      "team": "روستا",
+      "description": "بدون توانایی ویژه شب؛ مشارکت در گفت‌وگو و رای روز. [AYAW-S02، A01 تا A07]",
+      "fields": [
+        "روز؛ بیداری ویژه شب ندارد [AYAW-S02، A01 تا A07]",
+        "کاربرد ندارد؛ توانایی فعال ندارد [AYAW-S02، A01 تا A07]",
+        "توانایی هدف‌گیر ندارد [AYAW-S02، A01 تا A07]",
+        "کارت تا مرگ مخفی؛ مرده صحبت نمی‌کند [AYAW-S02، A01 تا A07]",
+        "روستا با حذف همه گرگ‌ها؛ برد فردی فقط برای بازماندگان [AYAW-S02، A01 تا A07]",
+        "بیداری ندارد [AYAW-S02، A01 تا A07]",
+        "اثر ویژه شبانه ندارد [AYAW-S02، A01 تا A07]",
+        "متن کامل قاعده‌نامه ناشر؛ پرسش‌های مرزی در پرونده",
+        "آیکون محلی برنامه",
+        "اجرا و Golden همین نسخه انجام نشده"
+      ],
+      "sourceIds": ["AYAW-S02"],
+      "url": "https://www.looneylabs.com/sites/default/files/literature/AYAW-Rules.pdf",
+      "support": "research"
+    }
+  ],
+  "sources": []
+}

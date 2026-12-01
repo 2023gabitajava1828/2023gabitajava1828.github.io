@@ -1,0 +1,46 @@
+{
+  "fixtureVersion": 1,
+  "classification": "Synthetic QA data only; no real user data or production credentials",
+  "artifact": "browser-encrypted-backup-v1.json",
+  "byteLength": 150767,
+  "sha256": "ab8419d49f1dd27fe304bae466aba9a7d89bbe1303681a3f76b69880fbb00283",
+  "recordedDate": "2026-11-23",
+  "fileHeaderCreatedAt": "2026-11-23T18:40:03.549Z",
+  "origin": {
+    "producer": "The built Mafia Platform application in Chromium",
+    "reportedFlow": "Notes -> Table -> encrypted game backup, with the local hosting process stopped",
+    "source": "Original browser download recovered and copied byte-for-byte by the root agent after the temporary shared copy disappeared",
+    "formerTemporaryPath": "/workspace/shared/mafia-qa-encrypted-backup.json",
+    "copyVerification": "Executor independently verified the copied byte count and SHA-256; fixture must not be reformatted or regenerated"
+  },
+  "syntheticTestCredentials": {
+    "backupPassphrase": "QA-only-2026-offline-backup",
+    "restoredWorkspacePassphrase": "QA-only-restored-workspace-2026"
+  },
+  "expectedState": {
+    "gameId": "game-9e15e746-8644-401f-9947-1d35806f15f0",
+    "playerCount": 10,
+    "lifecycle": "paused",
+    "phaseKind": "night",
+    "phaseNumber": 2,
+    "name": "آزمون تعارض — تغییر تب دوم",
+    "moderatorNote": "QA-NOTE-OFFLINE: متن تازه پیش از تغییر تب و پشتیبان — 2026-11-23"
+  },
+  "validationScope": {
+    "name": "cross-runtime artifact validation",
+    "target": "Node Web Crypto and fake-indexeddb using the real application document, event and history validators",
+    "checks": [
+      "Immutable captured bytes and SHA-256",
+      "Wrong backup passphrase refused without changing existing destination records",
+      "Restore into a fresh encrypted workspace without overwriting an existing game with the same game ID",
+      "Reopen, unlock, read and replay the complete imported event log",
+      "Independent expected game state and exact moderator note"
+    ],
+    "doesNotCertify": [
+      "Restore UI or file chooser behavior",
+      "A physical device or mobile browser",
+      "A new independent browser offline test",
+      "Correctness of a published Mafia scenario"
+    ]
+  }
+}

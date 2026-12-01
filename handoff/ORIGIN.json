@@ -1,0 +1,74 @@
+{
+  "packagedOn": "2026-12-01",
+  "timeZone": "America/Los_Angeles",
+  "archivedCommit": "fc2685bc6fde7dbfc43a8721ac1a411bbfdf279e",
+  "gitHistoryIncluded": false,
+  "sourceArchive": {
+    "file": "Mafia_Platform_Source_2026-11-23.zip",
+    "version": 6,
+    "sha256": "9ddd9beba656b6075efd118528ed457b3fc8a5b7238cd65506d48c9502a4fea1",
+    "bytes": 1471201
+  },
+  "staticArchive": {
+    "file": "Mafia_Platform_Static_Internal_2026-11-23.zip",
+    "version": 6,
+    "sha256": "9fc4c626edcd2d096e4c2374697625385d5cbc164bbd0d88814a3dce6d17a776",
+    "bytes": 680184
+  },
+  "offlineBuildId": "8035aeacb27fffb761cf",
+  "existingCodeChanges": [
+    {
+      "path": "package.json",
+      "change": "dev starts Vite development server instead of production preview; start and preview unchanged"
+    }
+  ],
+  "documentationChanges": [
+    "START_HERE.fa.md",
+    "CODEX_CONTINUE_PROMPT.fa.md",
+    "AGENTS.md handoff note",
+    "README.md handoff note",
+    "handoff/"
+  ],
+  "originalResearchFiles": [
+    {
+      "file": "Mafia_Platform_Research_and_Specification.docx",
+      "archivePath": "reference-originals/Mafia_Platform_Research_and_Specification.docx",
+      "sha256": "8970f8145b0a0b192a24b87f1baaf2a8e0bccb4c892d9127c68774393e636eb8",
+      "bytes": 82594
+    },
+    {
+      "file": "Mafia_Research_Register.xlsx",
+      "archivePath": "reference-originals/Mafia_Research_Register.xlsx",
+      "sha256": "0a5e51cd47355f70270f7deb548bb71fff6ce9bdab1c2a3244f6e564112d2e97",
+      "bytes": 72680
+    }
+  ],
+  "omitted": [
+    "node_modules",
+    "Git database/history",
+    "tool caches",
+    "credentials",
+    "real browser game data"
+  ],
+  "publicDeploymentPerformed": false,
+  "gitRemoteConfigured": false,
+  "handoffRevision": {
+    "date": "2026-12-01",
+    "purpose": "Revise continuation instructions for the selected Mafia Play organization and existing repository",
+    "englishName": "Mafia Play",
+    "proposedPersianName": "مافیابازی",
+    "organization": "mafia-play",
+    "repositoryFullName": "mafia-play/mafia-play.github.io",
+    "repositoryUrl": "https://github.com/mafia-play/mafia-play.github.io",
+    "repositoryId": "1479767827",
+    "repositoryVisibilityObserved": "public",
+    "defaultBranchMetadataObserved": "main",
+    "branchSearchResultCountObserved": 0,
+    "targetPagesUrl": "https://mafia-play.github.io/",
+    "pagesDeploymentVerified": false,
+    "runtimeBrandingChanged": false,
+    "codeTestsRerunForThisDocumentationRevision": false,
+    "githubMutationsPerformed": false,
+    "note": "Fresh repository state and access must be checked in the next environment. Existing build and test results retain their original scope."
+  }
+}

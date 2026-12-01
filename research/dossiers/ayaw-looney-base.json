@@ -1,0 +1,868 @@
+{
+  "dossierFormat": "research-dossier/1",
+  "dossierId": "ayaw-looney-base",
+  "createdAt": "2026-11-23",
+  "lastUpdatedAt": "2026-11-23",
+  "language": "fa",
+  "purpose": "مستند پژوهشی قابل بازبینی؛ بسته سناریوی اجرایی نیست",
+  "scenarioIdBaseline": "ayaw_looney",
+  "scenarioName": "Are You A Werewolf?, Looney Labs English base",
+  "editionDate": null,
+  "editionDateReason": "شماره رسمی ویرایش اعلام نشده؛ فایل ناشر با hash تثبیت شده است.",
+  "sourcePolicy": "PDF اصلی کامل خوانده شد. شرح محصول، FAQ و گزینه‌های توصیه‌ای به دامنه خود محدودند. شاهد ناخوانده قانون تولید نمی‌کند.",
+  "copyrightPolicy": "قواعد با خلاصه کوتاه مستقل و rule refs ثبت شده‌اند. فایل تجاری، تصویر کارت و گویندگی طولانی همراه برنامه بازنشر نمی‌شود؛ خواندنی بودن منبع مجوز بازنشر نیست.",
+  "notAnOfficialTranslation": true,
+  "inventory": {
+    "distinctHiddenRoles": 3,
+    "moderatorSeparate": true,
+    "physicalTotalCardCountVerified": false,
+    "warningFa": "کارت خالی یا سبک شخصیتی صفحه دوم نقش تأییدشده تازه نیست."
+  },
+  "twentyFields": [
+    {
+      "fieldNumber": 1,
+      "fieldKey": "names",
+      "titleFa": "نام‌ها",
+      "status": "documented",
+      "data": {
+        "nameEn": "Are You A Werewolf?",
+        "nameFaEditorial": "آیا شما گرگینه‌اید؟، لوونی لبز",
+        "faNameIsOfficial": false,
+        "abbreviation": "AYAW"
+      },
+      "evidence": [
+        {
+          "sourceId": "AYAW-S01",
+          "locator": "عنوان صفحه"
+        }
+      ]
+    },
+    {
+      "fieldNumber": 2,
+      "fieldKey": "creator_publisher",
+      "titleFa": "سازنده و ناشر",
+      "status": "documented_with_attribution_boundary",
+      "data": {
+        "publisher": "Looney Labs",
+        "historicalPublisherName": "Looney Laboratories, Inc.",
+        "werewolfThemeAttribution": "Andrew Plotkin",
+        "cardArtAttribution": "Alison Frane",
+        "notAnOriginalAndrewLooneyGame": true
+      },
+      "evidence": [
+        {
+          "sourceId": "AYAW-S03",
+          "locator": "پاراگراف‌های تاریخچه"
+        },
+        {
+          "sourceId": "AYAW-S05",
+          "locator": "پایین صفحه"
+        }
+      ],
+      "noteFa": "نسبت تاریخی ناشر ثبت شده؛ ادعای حقوقی مالکیت همه گونه‌های مافیا نتیجه‌گیری نمی‌شود."
+    },
+    {
+      "fieldNumber": 3,
+      "fieldKey": "sources_dates",
+      "titleFa": "منابع و تاریخ‌ها",
+      "status": "documented_unknown_rules_revision",
+      "sourceIds": ["AYAW-S01", "AYAW-S02", "AYAW-S03", "AYAW-S04", "AYAW-S05"],
+      "noteFa": "چاپ انگلیسی موجود در پیوند رسمی با hash فایل تثبیت شده است؛ metadata و حق‌نشر، شماره یا تاریخ رسمی ویرایش قواعد نیستند."
+    },
+    {
+      "fieldNumber": 4,
+      "fieldKey": "versions_differences",
+      "titleFa": "نسخه و تفاوت‌ها",
+      "status": "scoped_core_with_optional_profiles",
+      "data": {
+        "frozenVersion": "looneylabs-english-ayaw-pdf-8bcdfcfd56f8",
+        "officialEditionNumber": null,
+        "scope": "هسته انگلیسی PDF ناشر + توصیه‌ها با برچسب جدا",
+        "excluded": [
+          "Advanced Werewolf linked group rules",
+          "other publishers",
+          "translated rulebooks",
+          "blank-card home roles",
+          "One Night Ultimate Werewolf"
+        ],
+        "optionalProfiles": [
+          {
+            "id": "first-night-no-kill",
+            "ruleIds": ["A08"]
+          },
+          {
+            "id": "three-wolves-large-group",
+            "ruleIds": ["A09"]
+          },
+          {
+            "id": "timed-days",
+            "ruleIds": ["A10"]
+          }
+        ]
+      },
+      "conflictIds": ["C01", "C02"],
+      "openIssueIds": ["O01", "O05"]
+    },
+    {
+      "fieldNumber": 5,
+      "fieldKey": "player_counts_compositions",
+      "titleFa": "تعداد و ترکیب",
+      "status": "documented_formula_headcount_ambiguous",
+      "ruleIds": ["A01", "A09", "A13"],
+      "data": {
+        "printedHeadcount": {
+          "min": 7,
+          "max": 16,
+          "moderatorIncludedExplicitly": null
+        },
+        "coreCardFormula": {
+          "werewolf": 2,
+          "seer": 1,
+          "villager": "activePlayers - 3"
+        },
+        "compositionFormulaIsEditorialArithmetic": true,
+        "standardPresetTablePublished": false,
+        "optionalThirdWolfThreshold": {
+          "groupGreaterThan": 14,
+          "moderatorIncludedExplicitly": null
+        }
+      },
+      "openIssueIds": ["O01"],
+      "noteFa": "فرمول از کارت‌های هسته به دست آمده؛ جدول استاندارد رسمی برای هر تعداد ادعا نمی‌شود. فعال‌سازی توصیه سوم نیازمند ثبت قرارداد شمارش گروه است."
+    },
+    {
+      "fieldNumber": 6,
+      "fieldKey": "roles_teams_abilities",
+      "titleFa": "نقش‌ها، تیم و توانایی",
+      "status": "documented_core",
+      "roleIds": ["werewolf", "seer", "villager"],
+      "moderatorEntryId": "moderator",
+      "ruleIds": ["A01", "A03", "A06", "A11", "A13"],
+      "noteFa": "گرداننده در شمار سه نقش مخفی شمرده نشده است؛ Detective و Avenger صفحه دوم سبک بازی‌اند، نه کارت نقش اجرایی."
+    },
+    {
+      "fieldNumber": 7,
+      "fieldKey": "role_limits_duplicates",
+      "titleFa": "تکرار و محدودیت نقش",
+      "status": "documented_core_only",
+      "ruleIds": ["A01", "A09", "A12"],
+      "noteFa": "کارت‌های خالی، تعریف نقش منتشرشده تازه محسوب نمی‌شوند؛ گسترش خانگی خارج از نسخه حاضر است."
+    },
+    {
+      "fieldNumber": 8,
+      "fieldKey": "setup_introduction",
+      "titleFa": "شروع و معارفه",
+      "status": "documented_with_optional_opening",
+      "ruleIds": ["A02", "A08", "A13"],
+      "noteFa": "سناریوی هسته و توصیه شب معارفه بدون قتل، در انتخاب پروفایل جدا می‌مانند؛ ترتیب گویندگی از شب شروع می‌شود."
+    },
+    {
+      "fieldNumber": 9,
+      "fieldKey": "wake_order",
+      "titleFa": "ترتیب بیداری",
+      "status": "documented_script",
+      "ruleIds": ["A03", "A04"],
+      "noteFa": "ترتیب گویندگی مستند است؛ قرارداد محاسباتی نوبت و وضعیت زنده از آن خودکار تولید نشده."
+    },
+    {
+      "fieldNumber": 10,
+      "fieldKey": "effect_order",
+      "titleFa": "ترتیب اثرها",
+      "status": "script_documented_atomic_semantics_open",
+      "ruleIds": ["A03", "A04"],
+      "openIssueIds": ["O04"],
+      "inferenceFa": "اعلان قربانی بعد از نوبت پیشگوست. دریافت استعلام توسط پیشگوی هدف‌گرفته‌شده، استنباط قوی از همین script است؛ زمان تغییر status و snapshot موتور در متن تعریف نشده است."
+    },
+    {
+      "fieldNumber": 11,
+      "fieldKey": "speech_challenge_defense_vote",
+      "titleFa": "صحبت، چالش، دفاع و رأی",
+      "status": "core_documented_no_formal_ballot_procedure",
+      "ruleIds": ["A05", "A07", "A10"],
+      "openIssueIds": ["O02"],
+      "noteFa": "مرحله رسمی دفاع، چالش شماره‌دار یا آستانه ورود به دفاع در این PDF نیامده است؛ نباید از نسخه فارسی دیگری منتقل شود."
+    },
+    {
+      "fieldNumber": 12,
+      "fieldKey": "thresholds_ties_elimination",
+      "titleFa": "نصاب، تساوی و حذف",
+      "status": "majority_explicit_details_open",
+      "ruleIds": ["A05", "A10"],
+      "openIssueIds": ["O02"],
+      "noteFa": "برای تبدیل اکثریت به الگوریتم، مخرج، رأی‌ندادن و بن‌بست باید ثبت شوند. توصیه زمان‌دار فقط وقتی از قبل انتخاب شده است اعمال می‌شود."
+    },
+    {
+      "fieldNumber": 13,
+      "fieldKey": "action_uses_targets_limits",
+      "titleFa": "زمان، تعداد و هدف اکشن",
+      "status": "documented_core_with_target_gaps",
+      "ruleIds": ["A03", "A11"],
+      "openIssueIds": ["O03"],
+      "noteFa": "سقف ذخیره مصرف یا توانایی یک‌بارمصرف مستقلی در هسته وجود ندارد؛ از نبود اشاره، اجازه پاس یا هدف‌گیری خاص اختراع نمی‌شود."
+    },
+    {
+      "fieldNumber": 14,
+      "fieldKey": "interactions",
+      "titleFa": "تعامل‌ها",
+      "status": "limited_core_script",
+      "ruleIds": ["A03", "A04"],
+      "openIssueIds": ["O03", "O04"],
+      "noteFa": "سه نقش هسته، محافظت/احیا/تبدیل/تعویض کارت ندارند. برای نقش‌های خانگی داده اجرایی از این پرونده ساخته نمی‌شود."
+    },
+    {
+      "fieldNumber": 15,
+      "fieldKey": "win_conditions",
+      "titleFa": "شرایط برد",
+      "status": "team_and_survivor_result_documented",
+      "ruleIds": ["A06", "A14"],
+      "openIssueIds": ["O04"],
+      "noteFa": "برد تیم با عضویت اولیه یک بازیکن یکسان نیست. استفاده از >= به جای برابری یا نتیجه all-zero، بدون قرارداد افزوده مجاز نیست."
+    },
+    {
+      "fieldNumber": 16,
+      "fieldKey": "exceptions_ambiguities",
+      "titleFa": "استثناها و حالت مبهم",
+      "status": "explicit_open_register",
+      "openIssueIds": ["O01", "O02", "O03", "O04", "O05"],
+      "noteFa": "نخواندن یا صریح‌نبودن با حکم قطعی پر نمی‌شود؛ همه موارد در openIssues همراه اثر انتشار آمده‌اند."
+    },
+    {
+      "fieldNumber": 17,
+      "fieldKey": "conflicting_sources_moderator_decisions",
+      "titleFa": "اختلاف‌ها و تصمیم گرداننده",
+      "status": "explicit_register",
+      "conflictIds": ["C01", "C02", "C03"],
+      "noteFa": "مرجع مقدم در این پرونده PDF تثبیت‌شده است؛ صفحه معرفی یا عرف رایج، متن اجرایی آن را بی‌صدا تغییر نمی‌دهد."
+    },
+    {
+      "fieldNumber": 18,
+      "fieldKey": "complexity",
+      "titleFa": "پیچیدگی",
+      "status": "editorial_estimate",
+      "data": {
+        "estimate": "low_to_medium",
+        "basisRuleIds": ["A01", "A03", "A05"],
+        "reasonFa": "نقش‌ها کم‌اند؛ دشواری اصلی گردانندگی در رأی و حفظ اطلاعات است. این امتیاز آزمون کاربر یا ادعای تعادل نیست."
+      }
+    },
+    {
+      "fieldNumber": 19,
+      "fieldKey": "engine_support",
+      "titleFa": "پشتیبانی موتور",
+      "status": "research_dossier_not_runtime_certificate",
+      "data": {
+        "runtimeScenarioDefinitionCreated": false,
+        "automatedPhasesTested": false,
+        "goldenTestsExecuted": false,
+        "supportNow": "source-indexed guide draft",
+        "currentResearchLevel": "L1 with fully read primary rulebook; conditional L2 guide candidate",
+        "blockedBy": [
+          "O01",
+          "O02",
+          "O03",
+          "O04",
+          "independent_rules_review",
+          "scenario_golden_tests",
+          "public_private_projection_tests"
+        ]
+      },
+      "noteFa": "حل ترتیبی کارگاه به این نسخه قابل تعمیم نیست؛ حمله جمعی و شبِ پیشگو قرارداد خاص این نسخه می‌خواهند."
+    },
+    {
+      "fieldNumber": 20,
+      "fieldKey": "practical_examples",
+      "titleFa": "مثال عملی",
+      "status": "editorial_examples_not_tests",
+      "exampleIds": ["E01", "E02", "E03", "E04"],
+      "noteFa": "نمونه‌ها تمرین آموزشی نویسنده پژوهش‌اند و oracle مستقل یا اجرای محصول نیستند."
+    }
+  ],
+  "roles": [
+    {
+      "roleId": "werewolf",
+      "nameEn": "Werewolf",
+      "nameFaEditorial": "گرگ",
+      "teamId": "wolves",
+      "ruleIds": ["A01", "A03", "A06", "A11"],
+      "abilityRuleIds": ["A03", "A11"],
+      "targetOpenIssueIds": ["O03"],
+      "winRuleIds": ["A06"],
+      "automated": false
+    },
+    {
+      "roleId": "seer",
+      "nameEn": "Seer",
+      "nameFaEditorial": "پیشگو",
+      "teamId": "village",
+      "ruleIds": ["A01", "A03", "A11", "A14"],
+      "abilityRuleIds": ["A03", "A11"],
+      "targetOpenIssueIds": ["O03", "O04"],
+      "winRuleIds": ["A06", "A14"],
+      "automated": false
+    },
+    {
+      "roleId": "villager",
+      "nameEn": "Villager",
+      "nameFaEditorial": "روستایی",
+      "teamId": "village",
+      "ruleIds": ["A01", "A05", "A06"],
+      "abilityRuleIds": [],
+      "nightAbilityExplicitlyPresent": false,
+      "winRuleIds": ["A06"],
+      "automated": false
+    },
+    {
+      "roleId": "moderator",
+      "nameEn": "Moderator",
+      "nameFaEditorial": "گرداننده",
+      "teamId": null,
+      "isHiddenPlayerRole": false,
+      "ruleIds": ["A13"],
+      "automated": false
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "A01",
+      "statementFa": "هسته: دو گرگ، یک پیشگو؛ بقیه روستایی؛ گرداننده نقش اجرایی جدا دارد.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "چپ بالا: معرفی و آماده‌سازی",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A02",
+      "statementFa": "کارت‌ها تصادفی و مخفی‌اند؛ افشا پس از مرگ.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "چپ میانه: آماده‌سازی",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A03",
+      "statementFa": "شب: گرگ‌ها مشترکاً قربانی می‌گزینند؛ سپس پیشگو یک نفر دیگر را استعلام می‌کند؛ پاسخ گرگ/غیرگرگ.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "راست پایین: گویندگی و تأیید اشاره‌ها",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A04",
+      "statementFa": "قربانی هنگام طلوع معرفی، کارت آشکار و ساکت می‌شود.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "راست پایین: پایان شب",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A05",
+      "statementFa": "روز با گفت‌وگو به حذف اکثریت می‌رسد؛ سپس شب.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "راست بالا: پاراگراف روز",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A06",
+      "statementFa": "برد: صفر گرگ برای روستا؛ برابری گرگ با دیگر بازماندگان برای گرگ‌ها؛ فقط بازماندگان برنده‌اند.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "راست بالا: پایان؛ چپ پایین: خلاصه",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A07",
+      "statementFa": "ادعای نقش مجاز؛ نشان‌دادن کارت زنده ممنوع.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "چپ پایین: بند اول خلاصه",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A08",
+      "statementFa": "توصیه: شب نخست شناسایی گرگ‌ها، بدون قربانی واقعی.",
+      "status": "explicit_optional_recommendation",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "چپ بالا: توصیه نخست",
+          "page": 2
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A09",
+      "statementFa": "توصیه: گروه بیش از۱۴، سه گرگ؛ بازه چاپ‌شده۷–۱۶.",
+      "status": "explicit_optional_recommendation",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "چپ بالا: توصیه سوم؛ بازه از صفحه۱ چپ بالا",
+          "page": 2
+        },
+        {
+          "sourceId": "AYAW-S02",
+          "page": 1,
+          "locator": "چپ بالا: عدد شرکت‌کنندگان"
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A10",
+      "statementFa": "توصیه: تایمر مخفی۱۰یا۱۵دقیقه؛ بی‌توافق، شب بدون حذف.",
+      "status": "explicit_optional_recommendation",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "راست بالا: روز زمان‌دار",
+          "page": 2
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A11",
+      "statementFa": "پیشگو هر شب یک استعلام؛ گرگ‌ها یک قربانی جمعی.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "چپ پایین: خلاصه شب؛ راست پایین: گویندگی",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A12",
+      "statementFa": "ترکیب بسته‌ها توصیه نمی‌شود؛ کارت خالی برای نقش خانگی است.",
+      "status": "explicit_optional_recommendation",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "راست بالا: گروه بزرگ؛ چپ پایین: کارت خالی",
+          "page": 2
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A13",
+      "statementFa": "گرداننده داوطلبانه یا با توزیع کارت تعیین می‌شود.",
+      "status": "explicit_core",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S02",
+          "locator": "چپ میانه: آماده‌سازی",
+          "page": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "A14",
+      "statementFa": "پیشگوی حذف‌شده از برد فردی سهم نمی‌گیرد؛ ادعای هویت و اطلاعاتش مجاز است.",
+      "status": "explicit_publisher_faq",
+      "evidence": [
+        {
+          "sourceId": "AYAW-S04",
+          "locator": "بخش دوم FAQ؛ پاسخ درباره توانایی پیشگو"
+        }
+      ],
+      "runtimeDefinition": false
+    }
+  ],
+  "examples": [
+    {
+      "exampleId": "E01",
+      "kind": "editorial_walkthrough_not_golden",
+      "setup": {
+        "activePlayers": 8,
+        "moderatorCount": 1,
+        "cards": {
+          "werewolf": 2,
+          "seer": 1,
+          "villager": 5
+        }
+      },
+      "stepRefs": ["A02", "A03", "A04", "A05"],
+      "input": {
+        "wolvesTarget": "v1",
+        "seerTarget": "w2",
+        "laterDaySixOfSevenLivingFavor": "w1"
+      },
+      "expectedByRuleRef": {
+        "observation": "A03",
+        "dawnDisclosure": "A04",
+        "dayElimination": "A05"
+      },
+      "noteFa": "هدف و رأی مثال، ساخته پژوهشگر است؛ نمونه از ویدیوی ناشر نیست. وضعیت رأی از اکثریت مورد اختلاف فاصله دارد، ولی روش ورود آن همچنان قرارداد UI می‌خواهد."
+    },
+    {
+      "exampleId": "E02",
+      "kind": "editorial_terminal_position_not_golden",
+      "position": {
+        "livingWolves": 2,
+        "livingNonWolves": 2
+      },
+      "expectedByRuleRef": "A06",
+      "requires": "ثبت پایان پس از احراز نقطه بررسی؛ این نمونه آزمون زمان‌بندی موتور نیست."
+    },
+    {
+      "exampleId": "E03",
+      "kind": "editorial_individual_result_not_golden",
+      "position": {
+        "livingWolves": 0,
+        "livingVillage": 4,
+        "seerAlive": false
+      },
+      "expectedByRuleRefs": ["A06", "A14"],
+      "noteFa": "نتیجه تیم و نتیجه فردی در دو خروجی جدا ثبت شوند؛ شمار بردهای شخصی با تیم یکی فرض نشود."
+    },
+    {
+      "exampleId": "E04",
+      "kind": "editorial_ambiguous_position",
+      "input": {
+        "wolvesTarget": "seer",
+        "seerTarget": "w1"
+      },
+      "knownRuleRefs": ["A03", "A04"],
+      "openIssueIds": ["O04"],
+      "expectedAutomaticResult": "not_asserted",
+      "noteFa": "این نمونه عمداً oracle قطعی ندارد؛ برای بازبینی گرداننده و قرارداد snapshot نگه داشته شده است."
+    }
+  ],
+  "openIssues": [
+    {
+      "issueId": "O01",
+      "baselineQuestionId": "Q30",
+      "priority": "P1",
+      "questionFa": "گرداننده در بازه ۷–۱۶ و مرز گروه بیشتر از۱۴ شمرده شده است؟",
+      "status": "not_explicit_in_read_text",
+      "sourceIds": ["AYAW-S02", "AYAW-S03"],
+      "neededEvidence": "تصریح ناشر یا قرارداد محلی آشکار پیش از ارائه preset رسمی.",
+      "releaseHandling": "تعداد روی جعبه/متن نمایش داده شود؛ تعداد فعال و گرداننده در UI جدا باشند؛ حد عمومی موتور به این بازه محدود نشود."
+    },
+    {
+      "issueId": "O02",
+      "priority": "P0",
+      "questionFa": "مخرج اکثریت، خودرأی، امتناع، نامزدسازی، و بن‌بست در هسته چگونه است؟",
+      "status": "majority_given_ballot_protocol_unspecified",
+      "sourceIds": ["AYAW-S02"],
+      "neededEvidence": "رویه دقیق همان ناشر یا پروفایل محلی مشخص؛ انتخاب توصیه زمان‌دار فقط مشکل پایان بی‌توافق را در همان پروفایل حل می‌کند.",
+      "releaseHandling": "شمردن آرا ابزار کمکی است؛ حذف خودکار با صرف بیشترین رأی تولید نشود."
+    },
+    {
+      "issueId": "O03",
+      "priority": "P0",
+      "questionFa": "پاس شب، هدف خود/هم‌گرگ، اختلاف گرگ‌ها یا تکرار هدف چه حکم صریحی دارند؟",
+      "status": "not_completely_specified",
+      "sourceIds": ["AYAW-S02"],
+      "neededEvidence": "FAQ اصلی یا تصمیم محلی دقیق؛ متن قربانی جمعی به‌تنهایی تمام حالت‌های ورودی را پوشش نمی‌دهد.",
+      "releaseHandling": "UI هدف‌ها را مطابق پروفایل انتخابی کنترل کند؛ نتیجه حدسی برای تصمیم ناقص ندهد."
+    },
+    {
+      "issueId": "O04",
+      "priority": "P0",
+      "questionFa": "زمان دقیق مرگ، استعلام پیشگوی قربانی، بررسی برد بین مراحل و حالت‌های خارج مسیر عادی چیست؟",
+      "status": "script_order_known_engine_semantics_not_independently_validated",
+      "sourceIds": ["AYAW-S02", "AYAW-S04"],
+      "knownBoundary": "A03/A04 ترتیب خواندن و اعلان را مشخص می‌کنند؛ A06 معیار عادی پایان را می‌دهد.",
+      "neededEvidence": "تایید نمونه داوری مستقل و قرارداد اثر/برد همان نسخه؛ all-zero و برتری ناگهانی با override، حالت رسمی هسته نام‌گذاری نشود.",
+      "releaseHandling": "در راهنما script دنبال شود؛ اجرای خودکار با actor-alive لحظه‌ای کارگاه کپی نشود."
+    },
+    {
+      "issueId": "O05",
+      "priority": "P2",
+      "questionFa": "شماره و تاریخ رسمی ویرایش PDF چیست؟",
+      "status": "unknown_official_revision",
+      "sourceIds": ["AYAW-S02"],
+      "neededEvidence": "اعلام ناشر؛ metadata ساخت یا Last-Modified سرور به‌تنهایی تاریخ تغییر قواعد نیست.",
+      "releaseHandling": "hash و تاریخ مشاهده نمایش داده شود."
+    }
+  ],
+  "conflicts": [
+    {
+      "conflictId": "C01",
+      "sourceIds": ["AYAW-S02", "AYAW-S03"],
+      "summaryFa": "صفحه محصول متن معرفی و جدول عددی همسان ندارد؛ PDF مبنای نسخه فعلی پژوهش است.",
+      "decision": "نسخه را با hash ثبت کن؛ اختلاف را با حدس درباره گرداننده پنهان نکن.",
+      "openIssueIds": ["O01"]
+    },
+    {
+      "conflictId": "C02",
+      "sourceIds": ["AYAW-S02"],
+      "summaryFa": "هسته و بخش توصیه‌ها دامنه متفاوت دارند.",
+      "decision": "گزینه‌های A08/A09/A10 با انتخاب صریح؛ هیچ ترکیب مرکب را قانون پیش‌فرض نام نگذار.",
+      "openIssueIds": []
+    },
+    {
+      "conflictId": "C03",
+      "sourceIds": ["AYAW-S02", "AYAW-S04"],
+      "summaryFa": "عرف برد تمام اعضای تیم، مرجع این نسخه نیست.",
+      "decision": "A06 و A14 را نگه دار؛ نتیجه فرد و تیم جدا شود.",
+      "openIssueIds": []
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "AYAW-S01",
+      "title": "Are You A Werewolf? Rules, Looney Labs",
+      "url": "https://www.looneylabs.com/lit/rules/are-you-werewolf-rules",
+      "kind": "publisher_rule_download_page",
+      "accessedAt": "2026-11-23",
+      "publicationDate": null,
+      "accessType": "web_text_read",
+      "webRefs": ["turn577065185view0"],
+      "readCoverage": {
+        "lines": "70–76",
+        "pdfLinkFollowed": true
+      },
+      "wordLimit": 200
+    },
+    {
+      "sourceId": "AYAW-S02",
+      "title": "AYAW-Rules.pdf, English publisher rule sheet",
+      "url": "https://www.looneylabs.com/sites/default/files/literature/AYAW-Rules.pdf",
+      "kind": "publisher_pdf",
+      "accessedAt": "2026-11-23",
+      "publicationDate": null,
+      "publicationDateStatus": "تاریخ رسمی ویرایش نامعلوم؛ حق‌نشر چاپ‌شده۲۰۰۱–۲۰۱۲؛ metadata ساخت/اصلاح جدا ثبت شده.",
+      "discoveredFrom": "AYAW-S01",
+      "accessType": "public_pdf_download_and_all_pages_visually_read",
+      "sha256": "8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26",
+      "bytes": 1468491,
+      "pageCount": 2,
+      "pdfMetadata": {
+        "format": "PDF 1.5",
+        "title": "AYAW.Rules.front",
+        "author": "",
+        "subject": "",
+        "keywords": "",
+        "creator": "Adobe Illustrator CS5.1",
+        "producer": "Adobe PDF library 9.90",
+        "creationDate": "D:20120821075146-04'00'",
+        "modDate": "D:20120821075646-04'00'",
+        "trapped": "",
+        "encryption": null
+      },
+      "httpArtifactHeaders": {
+        "last-modified": "Tue, 21 Aug 2012 12:00:15 GMT",
+        "etag": "\"16684b-4c7c55e8371c0\"",
+        "content-type": "application/pdf"
+      },
+      "localAuditCopy": "/workspace/scratch/98886a21df6b/research_sources/looney-ayaw-rules.pdf",
+      "readCoverage": {
+        "physicalPdfPagesViewed": [1, 2],
+        "pageNumberConvention": "۱مبنا؛ شماره فیزیکی PDF",
+        "allPagesVisuallyRead": true,
+        "textCharactersByPage": [0, 0],
+        "textCharactersTotal": 0,
+        "ocrPerformed": false,
+        "videoViewed": false
+      },
+      "webRefs": ["turn331053869view0", "turn573664886view0", "turn573664886view1"],
+      "wordLimit": 200,
+      "redistributionPermissionRecorded": false,
+      "distributionPolicy": "فایل و تصاویر ناشر فقط شاهد بیرون از bundle هستند؛ متن گویندگی/تصاویر PDF در برنامه بازنشر نمی‌شود."
+    },
+    {
+      "sourceId": "AYAW-S03",
+      "title": "Are you a Werewolf?, Looney Labs product page",
+      "url": "https://www.looneylabs.com/games/werewolf",
+      "kind": "publisher_product_page",
+      "accessedAt": "2026-11-23",
+      "publicationDate": null,
+      "accessType": "web_text_read",
+      "webRefs": ["turn577065185view3"],
+      "readCoverage": {
+        "lines": "65–145",
+        "videoViewed": false
+      },
+      "wordLimit": 200
+    },
+    {
+      "sourceId": "AYAW-S04",
+      "title": "Are You A Werewolf FAQ, Looney Labs",
+      "url": "https://faq.looneylabs.com/other-card-board-games/ayaw",
+      "kind": "publisher_faq",
+      "accessedAt": "2026-11-23",
+      "publicationDate": null,
+      "accessType": "web_text_read_after_initial_502_retry",
+      "webRefs": ["turn331053869view4"],
+      "baselineResearchSourceId": "D12",
+      "readCoverage": {
+        "lines": "0–20",
+        "allVisibleFaqTextRead": true
+      },
+      "wordLimit": 200,
+      "reuseNote": "پاسخ پیشگو در research_delta F09 قبلاً خلاصه شده؛ جزئیات تکراری جدید محدود به A14 است."
+    },
+    {
+      "sourceId": "AYAW-S05",
+      "title": "The Official Are You A Werewolf? Home Page, Wunderland",
+      "url": "https://www.wunderland.com/LooneyLabs/Werewolf/",
+      "kind": "publisher_historical_homepage",
+      "accessedAt": "2026-11-23",
+      "publicationDate": null,
+      "accessType": "web_text_read",
+      "webRefs": ["turn577065185view1"],
+      "readCoverage": {
+        "lines": "0–38"
+      },
+      "wordLimit": 200
+    }
+  ],
+  "executionDesignNotes": [
+    {
+      "designId": "MODEL01",
+      "notPublisherRule": true,
+      "basis": ["A03", "A04"],
+      "decisionFa": "تصمیم جمعی گرگ‌ها یک intent تیمی مستقل از تکثیر کارت گرگ می‌خواهد؛ ترتیب کارگاه با چند مهاجم قابل جایگزینی نیست."
+    },
+    {
+      "designId": "MODEL02",
+      "notPublisherRule": true,
+      "basis": ["A06", "A14"],
+      "decisionFa": "winnerTeamIds و winnerPlayerIds جدا نگهداری شوند؛ عضویت تیم دلیل کافی برای برد فردی نیست."
+    },
+    {
+      "designId": "MODEL03",
+      "notPublisherRule": true,
+      "basis": ["A05", "A08", "A09", "A10"],
+      "decisionFa": "پروفایل توصیه‌ها و قرارداد رأی قبل از شروع نسخه‌بندی و در snapshot بازی pin شود."
+    }
+  ],
+  "releaseAssessment": {
+    "currentResearchLevel": "L1 + complete primary rulebook read; structured guide draft",
+    "safeCommitmentCandidate": {
+      "level": "L2 only after explicit profile and independent review",
+      "scope": "همین PDF هسته؛ توصیه‌ها جدا و بدون نقش افزوده",
+      "presentStatus": "dossier_complete_in_structure_review_pending"
+    },
+    "guideBlockers": ["O01", "O02", "independent_review_of_script_interpretation"],
+    "automaticSupport": {
+      "status": "not_committed",
+      "blockingWork": [
+        "O02",
+        "O03",
+        "O04",
+        "team_action_model",
+        "independent_oracle",
+        "golden_tests",
+        "privacy_and_recovery_tests"
+      ]
+    },
+    "prohibitedClaims": [
+      "official Persian translation",
+      "fully validated all variants",
+      "tested automatic execution",
+      "balanced composition",
+      "metadata date proves rule revision",
+      "publisher assets licensed merely because accessible"
+    ]
+  },
+  "accessAudit": {
+    "pdfFilesRead": 1,
+    "pdfPagesVisuallyRead": 2,
+    "extractedTextCharacters": 0,
+    "ocrPerformed": false,
+    "videoMinutesViewed": 0,
+    "fullVideoReviewClaim": false,
+    "primaryHtmlPagesRead": 4,
+    "failedThenRecovered": [
+      {
+        "url": "https://faq.looneylabs.com/other-card-board-games/ayaw",
+        "firstAttempt": "502",
+        "secondAttempt": "full visible FAQ text read"
+      }
+    ],
+    "excludedLinks": [
+      {
+        "url": "https://www.wunderland.com/LooneyLabs/Werewolf/Rules.html",
+        "result": "redirects to current product page",
+        "rulesReadFromThisUrl": false
+      },
+      {
+        "url": "https://www.wunderland.com/WTS/Jake/hidden/Advanced_Werewolf.html",
+        "result": "zero text lines in web result",
+        "scope": "different group variant, not read or merged"
+      },
+      {
+        "url": "https://www.wunderland.com/WTS/Andy/ThoughtResidue.html",
+        "result": "generic index after Timer link",
+        "timerRuleExtractedFromIndex": false
+      }
+    ]
+  },
+  "sourceReuseNotes": {
+    "ruleStatementWordsBySource": {
+      "AYAW-S02": 125,
+      "AYAW-S04": 13
+    },
+    "verbatimRuleQuotes": 0,
+    "policy": "شرح قواعد فقط در JSON نگهداری می‌شود؛ Markdown فهرست بازبینی است. نمایش همین JSON در UI تکثیر منبع تازه نیست. سایر metadata/نام/فرمول و اشاره‌های تحلیلی نیز هنگام انتشار در بودجه همان منبع حساب شوند.",
+    "sourcePdfSummaryBudget": 200
+  },
+  "documentChecks": {
+    "checkedAt": "2026-11-23",
+    "twentyFieldNumbers": "pass_1_through_20",
+    "sourceAndRuleReferences": "pass",
+    "pageRanges": "pass",
+    "independentRulesOracle": false,
+    "engineExecuted": false,
+    "goldenTestsExecuted": false,
+    "notCertification": "کنترل سند جای اعتبارسنجی قواعد و تجربه عملی را نمی‌گیرد.",
+    "limitedIndependentEvidenceReview": true
+  },
+  "peerEvidenceReview": {
+    "reviewedAt": "2026-11-23",
+    "reviewerType": "independent_project_agent",
+    "humanModeratorReview": false,
+    "primaryPagesIndependentlyRead": [1, 2],
+    "claimsConfirmed": [
+      "survivor-only individual result; A06",
+      "script sequence before dawn disclosure; A03/A04",
+      "moderator headcount not explicit; O01"
+    ],
+    "scope": "خواندن مستقل همین سه نکته؛ اعتبارسنجی همه حالت‌ها، oracle بازی و بررسی انسانی نیست.",
+    "remainingIssueIds": ["O01", "O02", "O03", "O04", "O05"]
+  }
+}

@@ -1,0 +1,1809 @@
+{
+  "fixtureVersion": 1,
+  "description": "Synthetic engine 1.0.0 P0 snapshot and authoritative event log frozen before sequential resolver extensions. Not a published scenario golden test.",
+  "snapshot": {
+    "schemaVersion": 1,
+    "engineContract": "1.0.0",
+    "id": "game-fixture",
+    "revision": 5,
+    "lastSequence": 5,
+    "createdAt": "2026-11-23T10:00:00.000Z",
+    "updatedAt": "2026-11-23T10:00:04.000Z",
+    "scenario": {
+      "schemaVersion": 1,
+      "engineContract": "1.0.0",
+      "id": "fixture",
+      "familyId": "fixture",
+      "version": "1.0.0",
+      "name": {
+        "fa": "سناریوی آزمون ساختگی",
+        "en": "Synthetic test rules"
+      },
+      "description": {
+        "fa": "فقط داده آزمون",
+        "en": "Not a published scenario"
+      },
+      "requiredCapabilities": [
+        "manual-ruling.v1",
+        "target-validation.v1"
+      ],
+      "execution": "manual",
+      "teams": [
+        {
+          "id": "town",
+          "name": {
+            "fa": "تیم الف",
+            "en": "Team A"
+          },
+          "symbol": "circle"
+        },
+        {
+          "id": "opposition",
+          "name": {
+            "fa": "تیم ب",
+            "en": "Team B"
+          },
+          "symbol": "triangle"
+        },
+        {
+          "id": "independent",
+          "name": {
+            "fa": "تیم ج",
+            "en": "Team C"
+          },
+          "symbol": "square"
+        }
+      ],
+      "roles": [
+        {
+          "id": "observer",
+          "name": {
+            "fa": "نقش آزمایشی",
+            "en": "SECRET_OBSERVER_ROLE"
+          },
+          "description": {
+            "fa": "نقش آزمایشی",
+            "en": "SECRET_OBSERVER_DESCRIPTION"
+          },
+          "teamId": "town",
+          "iconId": "observer",
+          "minCopies": 0,
+          "maxCopies": null,
+          "requiresRoleIds": [],
+          "excludesRoleIds": [],
+          "ruleRefs": [],
+          "abilities": [
+            {
+              "id": "inspect",
+              "name": {
+                "fa": "اکشن",
+                "en": "SECRET_INSPECT"
+              },
+              "description": {
+                "fa": "بررسی دستی",
+                "en": "Manual fixture observation"
+              },
+              "phaseIds": [
+                "night"
+              ],
+              "targets": {
+                "min": 1,
+                "max": 1,
+                "unique": true,
+                "self": "forbidden",
+                "statuses": [
+                  "alive"
+                ],
+                "teams": null,
+                "repeat": "not-consecutive",
+                "recheck": "both",
+                "ruleRefs": []
+              },
+              "maxUses": 1,
+              "consumeOn": "submission",
+              "effects": [
+                {
+                  "kind": "manual",
+                  "instruction": {
+                    "fa": "تصمیم گرداننده",
+                    "en": "Moderator decision required"
+                  }
+                }
+              ],
+              "ruleRefs": []
+            }
+          ]
+        },
+        {
+          "id": "ordinary",
+          "name": {
+            "fa": "نقش عادی",
+            "en": "SECRET_ORDINARY_ROLE"
+          },
+          "description": {
+            "fa": "آزمایش",
+            "en": "SECRET_ORDINARY_DESCRIPTION"
+          },
+          "teamId": "town",
+          "iconId": "ordinary",
+          "minCopies": 0,
+          "maxCopies": null,
+          "requiresRoleIds": [],
+          "excludesRoleIds": [],
+          "abilities": [],
+          "ruleRefs": []
+        },
+        {
+          "id": "opponent",
+          "name": {
+            "fa": "نقش مقابل",
+            "en": "SECRET_OPPONENT_ROLE"
+          },
+          "description": {
+            "fa": "آزمایش",
+            "en": "SECRET_OPPONENT_DESCRIPTION"
+          },
+          "teamId": "opposition",
+          "iconId": "opponent",
+          "minCopies": 0,
+          "maxCopies": null,
+          "requiresRoleIds": [],
+          "excludesRoleIds": [],
+          "abilities": [],
+          "ruleRefs": []
+        }
+      ],
+      "phases": [
+        {
+          "id": "night",
+          "name": {
+            "fa": "شب",
+            "en": "Night"
+          },
+          "kind": "night",
+          "wakeOrder": [
+            "observer"
+          ],
+          "collectionOrder": [
+            "inspect"
+          ],
+          "resolution": "manual",
+          "effectOrder": [
+            "inspect"
+          ],
+          "transitions": [
+            {
+              "to": "day",
+              "when": {
+                "op": "literal",
+                "value": true
+              },
+              "ruleRefs": []
+            }
+          ],
+          "requiresAnnouncement": true
+        },
+        {
+          "id": "day",
+          "name": {
+            "fa": "روز",
+            "en": "Day"
+          },
+          "kind": "day",
+          "wakeOrder": [],
+          "collectionOrder": [],
+          "resolution": "manual",
+          "effectOrder": [],
+          "transitions": [
+            {
+              "to": "night",
+              "when": {
+                "op": "literal",
+                "value": true
+              },
+              "ruleRefs": []
+            }
+          ],
+          "requiresAnnouncement": false
+        }
+      ],
+      "initialPhaseId": "night",
+      "presets": [
+        {
+          "id": "four",
+          "name": {
+            "fa": "چهار نفر",
+            "en": "Four"
+          },
+          "playerCount": 4,
+          "roles": [
+            {
+              "roleId": "observer",
+              "count": 1
+            },
+            {
+              "roleId": "ordinary",
+              "count": 2
+            },
+            {
+              "roleId": "opponent",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "winRules": [],
+      "provenance": {
+        "kind": "user",
+        "sources": [],
+        "unresolved": [],
+        "declaredRulesStatus": "custom"
+      }
+    },
+    "mode": "custom",
+    "presetId": null,
+    "name": "Synthetic session",
+    "category": null,
+    "lifecycle": "active",
+    "archivedFrom": null,
+    "timer": {
+      "durationMs": 0,
+      "remainingMs": 0,
+      "running": false,
+      "deadline": null,
+      "visibility": "moderator"
+    },
+    "players": [
+      {
+        "id": "p1",
+        "name": "Fixture player 1",
+        "initialRoleId": "observer",
+        "roleId": "observer",
+        "initialTeamId": "town",
+        "teamId": "town",
+        "status": "alive",
+        "rights": {
+          "maySpeak": true,
+          "mayVote": true,
+          "mayAct": true,
+          "mayBeTargeted": true
+        }
+      },
+      {
+        "id": "p2",
+        "name": "Fixture player 2",
+        "initialRoleId": "ordinary",
+        "roleId": "ordinary",
+        "initialTeamId": "town",
+        "teamId": "town",
+        "status": "eliminated",
+        "rights": {
+          "maySpeak": true,
+          "mayVote": true,
+          "mayAct": true,
+          "mayBeTargeted": true
+        }
+      },
+      {
+        "id": "p3",
+        "name": "Fixture player 3",
+        "initialRoleId": "ordinary",
+        "roleId": "ordinary",
+        "initialTeamId": "town",
+        "teamId": "town",
+        "status": "alive",
+        "rights": {
+          "maySpeak": true,
+          "mayVote": true,
+          "mayAct": true,
+          "mayBeTargeted": true
+        }
+      },
+      {
+        "id": "p4",
+        "name": "Fixture player 4",
+        "initialRoleId": "opponent",
+        "roleId": "opponent",
+        "initialTeamId": "opposition",
+        "teamId": "opposition",
+        "status": "alive",
+        "rights": {
+          "maySpeak": true,
+          "mayVote": true,
+          "mayAct": true,
+          "mayBeTargeted": true
+        }
+      }
+    ],
+    "seats": [
+      {
+        "number": 1,
+        "playerId": "p1"
+      },
+      {
+        "number": 2,
+        "playerId": "p2"
+      },
+      {
+        "number": 3,
+        "playerId": "p3"
+      },
+      {
+        "number": 4,
+        "playerId": "p4"
+      }
+    ],
+    "allocationMethod": "manual",
+    "phase": {
+      "id": "phase:1",
+      "phaseId": "night",
+      "number": 1,
+      "startedAt": "2026-11-23T10:00:02.000Z",
+      "resolved": true,
+      "announced": true
+    },
+    "resources": [
+      {
+        "playerId": "p1",
+        "abilityId": "inspect",
+        "uses": 0,
+        "targetHistory": []
+      }
+    ],
+    "intents": [],
+    "observations": [],
+    "votes": [],
+    "rulings": [
+      {
+        "id": "p0-ruling",
+        "phaseInstanceId": "phase:1",
+        "issueCodes": [
+          "MANUAL"
+        ],
+        "reason": "Frozen synthetic P0 moderator decision.",
+        "at": "2026-11-23T10:00:03.000Z",
+        "effects": [
+          {
+            "kind": "set-status",
+            "playerId": "p2",
+            "status": "eliminated"
+          }
+        ]
+      }
+    ],
+    "notes": [],
+    "overrides": [],
+    "outcome": null,
+    "publicState": {
+      "playerStatuses": [
+        {
+          "playerId": "p1",
+          "status": "alive"
+        },
+        {
+          "playerId": "p2",
+          "status": "eliminated"
+        },
+        {
+          "playerId": "p3",
+          "status": "alive"
+        },
+        {
+          "playerId": "p4",
+          "status": "alive"
+        }
+      ],
+      "announcement": "Fixture player 2 is eliminated.",
+      "outcome": null
+    },
+    "disclosures": [
+      {
+        "id": "command-5",
+        "kind": "announcement",
+        "factId": "phase:1",
+        "at": "2026-11-23T10:00:04.000Z",
+        "sequence": 5,
+        "audience": {
+          "audience": "public"
+        }
+      }
+    ],
+    "undoStack": [],
+    "redoStack": []
+  },
+  "events": [
+    {
+      "schemaVersion": 1,
+      "engineContract": "1.0.0",
+      "id": "create-fixture",
+      "gameId": "game-fixture",
+      "commandId": "create-fixture",
+      "sequence": 1,
+      "revision": 1,
+      "index": 0,
+      "batchSize": 1,
+      "at": "2026-11-23T10:00:00.000Z",
+      "type": "game.created",
+      "disclosure": {
+        "audience": "moderator"
+      },
+      "ruleRefs": [],
+      "payload": {
+        "input": {
+          "id": "game-fixture",
+          "commandId": "create-fixture",
+          "at": "2026-11-23T10:00:00.000Z",
+          "name": "Synthetic session",
+          "scenario": {
+            "schemaVersion": 1,
+            "engineContract": "1.0.0",
+            "id": "fixture",
+            "familyId": "fixture",
+            "version": "1.0.0",
+            "name": {
+              "fa": "سناریوی آزمون ساختگی",
+              "en": "Synthetic test rules"
+            },
+            "description": {
+              "fa": "فقط داده آزمون",
+              "en": "Not a published scenario"
+            },
+            "requiredCapabilities": [
+              "manual-ruling.v1",
+              "target-validation.v1"
+            ],
+            "execution": "manual",
+            "teams": [
+              {
+                "id": "town",
+                "name": {
+                  "fa": "تیم الف",
+                  "en": "Team A"
+                },
+                "symbol": "circle"
+              },
+              {
+                "id": "opposition",
+                "name": {
+                  "fa": "تیم ب",
+                  "en": "Team B"
+                },
+                "symbol": "triangle"
+              },
+              {
+                "id": "independent",
+                "name": {
+                  "fa": "تیم ج",
+                  "en": "Team C"
+                },
+                "symbol": "square"
+              }
+            ],
+            "roles": [
+              {
+                "id": "observer",
+                "name": {
+                  "fa": "نقش آزمایشی",
+                  "en": "SECRET_OBSERVER_ROLE"
+                },
+                "description": {
+                  "fa": "نقش آزمایشی",
+                  "en": "SECRET_OBSERVER_DESCRIPTION"
+                },
+                "teamId": "town",
+                "iconId": "observer",
+                "minCopies": 0,
+                "maxCopies": null,
+                "requiresRoleIds": [],
+                "excludesRoleIds": [],
+                "ruleRefs": [],
+                "abilities": [
+                  {
+                    "id": "inspect",
+                    "name": {
+                      "fa": "اکشن",
+                      "en": "SECRET_INSPECT"
+                    },
+                    "description": {
+                      "fa": "بررسی دستی",
+                      "en": "Manual fixture observation"
+                    },
+                    "phaseIds": [
+                      "night"
+                    ],
+                    "targets": {
+                      "min": 1,
+                      "max": 1,
+                      "unique": true,
+                      "self": "forbidden",
+                      "statuses": [
+                        "alive"
+                      ],
+                      "teams": null,
+                      "repeat": "not-consecutive",
+                      "recheck": "both",
+                      "ruleRefs": []
+                    },
+                    "maxUses": 1,
+                    "consumeOn": "submission",
+                    "effects": [
+                      {
+                        "kind": "manual",
+                        "instruction": {
+                          "fa": "تصمیم گرداننده",
+                          "en": "Moderator decision required"
+                        }
+                      }
+                    ],
+                    "ruleRefs": []
+                  }
+                ]
+              },
+              {
+                "id": "ordinary",
+                "name": {
+                  "fa": "نقش عادی",
+                  "en": "SECRET_ORDINARY_ROLE"
+                },
+                "description": {
+                  "fa": "آزمایش",
+                  "en": "SECRET_ORDINARY_DESCRIPTION"
+                },
+                "teamId": "town",
+                "iconId": "ordinary",
+                "minCopies": 0,
+                "maxCopies": null,
+                "requiresRoleIds": [],
+                "excludesRoleIds": [],
+                "abilities": [],
+                "ruleRefs": []
+              },
+              {
+                "id": "opponent",
+                "name": {
+                  "fa": "نقش مقابل",
+                  "en": "SECRET_OPPONENT_ROLE"
+                },
+                "description": {
+                  "fa": "آزمایش",
+                  "en": "SECRET_OPPONENT_DESCRIPTION"
+                },
+                "teamId": "opposition",
+                "iconId": "opponent",
+                "minCopies": 0,
+                "maxCopies": null,
+                "requiresRoleIds": [],
+                "excludesRoleIds": [],
+                "abilities": [],
+                "ruleRefs": []
+              }
+            ],
+            "phases": [
+              {
+                "id": "night",
+                "name": {
+                  "fa": "شب",
+                  "en": "Night"
+                },
+                "kind": "night",
+                "wakeOrder": [
+                  "observer"
+                ],
+                "collectionOrder": [
+                  "inspect"
+                ],
+                "resolution": "manual",
+                "effectOrder": [
+                  "inspect"
+                ],
+                "transitions": [
+                  {
+                    "to": "day",
+                    "when": {
+                      "op": "literal",
+                      "value": true
+                    },
+                    "ruleRefs": []
+                  }
+                ],
+                "requiresAnnouncement": true
+              },
+              {
+                "id": "day",
+                "name": {
+                  "fa": "روز",
+                  "en": "Day"
+                },
+                "kind": "day",
+                "wakeOrder": [],
+                "collectionOrder": [],
+                "resolution": "manual",
+                "effectOrder": [],
+                "transitions": [
+                  {
+                    "to": "night",
+                    "when": {
+                      "op": "literal",
+                      "value": true
+                    },
+                    "ruleRefs": []
+                  }
+                ],
+                "requiresAnnouncement": false
+              }
+            ],
+            "initialPhaseId": "night",
+            "presets": [
+              {
+                "id": "four",
+                "name": {
+                  "fa": "چهار نفر",
+                  "en": "Four"
+                },
+                "playerCount": 4,
+                "roles": [
+                  {
+                    "roleId": "observer",
+                    "count": 1
+                  },
+                  {
+                    "roleId": "ordinary",
+                    "count": 2
+                  },
+                  {
+                    "roleId": "opponent",
+                    "count": 1
+                  }
+                ]
+              }
+            ],
+            "winRules": [],
+            "provenance": {
+              "kind": "user",
+              "sources": [],
+              "unresolved": [],
+              "declaredRulesStatus": "custom"
+            }
+          },
+          "mode": "custom",
+          "presetId": null,
+          "players": [
+            {
+              "id": "p1",
+              "name": "Fixture player 1"
+            },
+            {
+              "id": "p2",
+              "name": "Fixture player 2"
+            },
+            {
+              "id": "p3",
+              "name": "Fixture player 3"
+            },
+            {
+              "id": "p4",
+              "name": "Fixture player 4"
+            }
+          ],
+          "seats": [
+            {
+              "number": 1,
+              "playerId": "p1"
+            },
+            {
+              "number": 2,
+              "playerId": "p2"
+            },
+            {
+              "number": 3,
+              "playerId": "p3"
+            },
+            {
+              "number": 4,
+              "playerId": "p4"
+            }
+          ]
+        },
+        "state": {
+          "schemaVersion": 1,
+          "engineContract": "1.0.0",
+          "id": "game-fixture",
+          "revision": 1,
+          "lastSequence": 1,
+          "createdAt": "2026-11-23T10:00:00.000Z",
+          "updatedAt": "2026-11-23T10:00:00.000Z",
+          "scenario": {
+            "schemaVersion": 1,
+            "engineContract": "1.0.0",
+            "id": "fixture",
+            "familyId": "fixture",
+            "version": "1.0.0",
+            "name": {
+              "fa": "سناریوی آزمون ساختگی",
+              "en": "Synthetic test rules"
+            },
+            "description": {
+              "fa": "فقط داده آزمون",
+              "en": "Not a published scenario"
+            },
+            "requiredCapabilities": [
+              "manual-ruling.v1",
+              "target-validation.v1"
+            ],
+            "execution": "manual",
+            "teams": [
+              {
+                "id": "town",
+                "name": {
+                  "fa": "تیم الف",
+                  "en": "Team A"
+                },
+                "symbol": "circle"
+              },
+              {
+                "id": "opposition",
+                "name": {
+                  "fa": "تیم ب",
+                  "en": "Team B"
+                },
+                "symbol": "triangle"
+              },
+              {
+                "id": "independent",
+                "name": {
+                  "fa": "تیم ج",
+                  "en": "Team C"
+                },
+                "symbol": "square"
+              }
+            ],
+            "roles": [
+              {
+                "id": "observer",
+                "name": {
+                  "fa": "نقش آزمایشی",
+                  "en": "SECRET_OBSERVER_ROLE"
+                },
+                "description": {
+                  "fa": "نقش آزمایشی",
+                  "en": "SECRET_OBSERVER_DESCRIPTION"
+                },
+                "teamId": "town",
+                "iconId": "observer",
+                "minCopies": 0,
+                "maxCopies": null,
+                "requiresRoleIds": [],
+                "excludesRoleIds": [],
+                "ruleRefs": [],
+                "abilities": [
+                  {
+                    "id": "inspect",
+                    "name": {
+                      "fa": "اکشن",
+                      "en": "SECRET_INSPECT"
+                    },
+                    "description": {
+                      "fa": "بررسی دستی",
+                      "en": "Manual fixture observation"
+                    },
+                    "phaseIds": [
+                      "night"
+                    ],
+                    "targets": {
+                      "min": 1,
+                      "max": 1,
+                      "unique": true,
+                      "self": "forbidden",
+                      "statuses": [
+                        "alive"
+                      ],
+                      "teams": null,
+                      "repeat": "not-consecutive",
+                      "recheck": "both",
+                      "ruleRefs": []
+                    },
+                    "maxUses": 1,
+                    "consumeOn": "submission",
+                    "effects": [
+                      {
+                        "kind": "manual",
+                        "instruction": {
+                          "fa": "تصمیم گرداننده",
+                          "en": "Moderator decision required"
+                        }
+                      }
+                    ],
+                    "ruleRefs": []
+                  }
+                ]
+              },
+              {
+                "id": "ordinary",
+                "name": {
+                  "fa": "نقش عادی",
+                  "en": "SECRET_ORDINARY_ROLE"
+                },
+                "description": {
+                  "fa": "آزمایش",
+                  "en": "SECRET_ORDINARY_DESCRIPTION"
+                },
+                "teamId": "town",
+                "iconId": "ordinary",
+                "minCopies": 0,
+                "maxCopies": null,
+                "requiresRoleIds": [],
+                "excludesRoleIds": [],
+                "abilities": [],
+                "ruleRefs": []
+              },
+              {
+                "id": "opponent",
+                "name": {
+                  "fa": "نقش مقابل",
+                  "en": "SECRET_OPPONENT_ROLE"
+                },
+                "description": {
+                  "fa": "آزمایش",
+                  "en": "SECRET_OPPONENT_DESCRIPTION"
+                },
+                "teamId": "opposition",
+                "iconId": "opponent",
+                "minCopies": 0,
+                "maxCopies": null,
+                "requiresRoleIds": [],
+                "excludesRoleIds": [],
+                "abilities": [],
+                "ruleRefs": []
+              }
+            ],
+            "phases": [
+              {
+                "id": "night",
+                "name": {
+                  "fa": "شب",
+                  "en": "Night"
+                },
+                "kind": "night",
+                "wakeOrder": [
+                  "observer"
+                ],
+                "collectionOrder": [
+                  "inspect"
+                ],
+                "resolution": "manual",
+                "effectOrder": [
+                  "inspect"
+                ],
+                "transitions": [
+                  {
+                    "to": "day",
+                    "when": {
+                      "op": "literal",
+                      "value": true
+                    },
+                    "ruleRefs": []
+                  }
+                ],
+                "requiresAnnouncement": true
+              },
+              {
+                "id": "day",
+                "name": {
+                  "fa": "روز",
+                  "en": "Day"
+                },
+                "kind": "day",
+                "wakeOrder": [],
+                "collectionOrder": [],
+                "resolution": "manual",
+                "effectOrder": [],
+                "transitions": [
+                  {
+                    "to": "night",
+                    "when": {
+                      "op": "literal",
+                      "value": true
+                    },
+                    "ruleRefs": []
+                  }
+                ],
+                "requiresAnnouncement": false
+              }
+            ],
+            "initialPhaseId": "night",
+            "presets": [
+              {
+                "id": "four",
+                "name": {
+                  "fa": "چهار نفر",
+                  "en": "Four"
+                },
+                "playerCount": 4,
+                "roles": [
+                  {
+                    "roleId": "observer",
+                    "count": 1
+                  },
+                  {
+                    "roleId": "ordinary",
+                    "count": 2
+                  },
+                  {
+                    "roleId": "opponent",
+                    "count": 1
+                  }
+                ]
+              }
+            ],
+            "winRules": [],
+            "provenance": {
+              "kind": "user",
+              "sources": [],
+              "unresolved": [],
+              "declaredRulesStatus": "custom"
+            }
+          },
+          "mode": "custom",
+          "presetId": null,
+          "name": "Synthetic session",
+          "category": null,
+          "lifecycle": "setup",
+          "archivedFrom": null,
+          "timer": {
+            "durationMs": 0,
+            "remainingMs": 0,
+            "running": false,
+            "deadline": null,
+            "visibility": "moderator"
+          },
+          "players": [
+            {
+              "id": "p1",
+              "name": "Fixture player 1",
+              "initialRoleId": null,
+              "roleId": null,
+              "initialTeamId": null,
+              "teamId": null,
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p2",
+              "name": "Fixture player 2",
+              "initialRoleId": null,
+              "roleId": null,
+              "initialTeamId": null,
+              "teamId": null,
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p3",
+              "name": "Fixture player 3",
+              "initialRoleId": null,
+              "roleId": null,
+              "initialTeamId": null,
+              "teamId": null,
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p4",
+              "name": "Fixture player 4",
+              "initialRoleId": null,
+              "roleId": null,
+              "initialTeamId": null,
+              "teamId": null,
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            }
+          ],
+          "seats": [
+            {
+              "number": 1,
+              "playerId": "p1"
+            },
+            {
+              "number": 2,
+              "playerId": "p2"
+            },
+            {
+              "number": 3,
+              "playerId": "p3"
+            },
+            {
+              "number": 4,
+              "playerId": "p4"
+            }
+          ],
+          "allocationMethod": "unassigned",
+          "phase": null,
+          "resources": [],
+          "intents": [],
+          "observations": [],
+          "votes": [],
+          "rulings": [],
+          "notes": [],
+          "overrides": [],
+          "outcome": null,
+          "publicState": {
+            "playerStatuses": [
+              {
+                "playerId": "p1",
+                "status": "alive"
+              },
+              {
+                "playerId": "p2",
+                "status": "alive"
+              },
+              {
+                "playerId": "p3",
+                "status": "alive"
+              },
+              {
+                "playerId": "p4",
+                "status": "alive"
+              }
+            ],
+            "announcement": null,
+            "outcome": null
+          },
+          "disclosures": [],
+          "undoStack": [],
+          "redoStack": []
+        }
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "engineContract": "1.0.0",
+      "id": "command-2",
+      "gameId": "game-fixture",
+      "commandId": "command-2",
+      "sequence": 2,
+      "revision": 2,
+      "index": 0,
+      "batchSize": 1,
+      "at": "2026-11-23T10:00:01.000Z",
+      "type": "setup.allocation-set",
+      "disclosure": {
+        "audience": "moderator"
+      },
+      "ruleRefs": [],
+      "payload": {
+        "command": {
+          "type": "set-allocation",
+          "method": "manual",
+          "allocation": [
+            {
+              "playerId": "p1",
+              "roleId": "observer"
+            },
+            {
+              "playerId": "p2",
+              "roleId": "ordinary"
+            },
+            {
+              "playerId": "p3",
+              "roleId": "ordinary"
+            },
+            {
+              "playerId": "p4",
+              "roleId": "opponent"
+            }
+          ]
+        },
+        "actor": {
+          "kind": "moderator"
+        },
+        "position": {
+          "name": "Synthetic session",
+          "category": null,
+          "lifecycle": "setup",
+          "archivedFrom": null,
+          "timer": {
+            "durationMs": 0,
+            "remainingMs": 0,
+            "running": false,
+            "deadline": null,
+            "visibility": "moderator"
+          },
+          "players": [
+            {
+              "id": "p1",
+              "name": "Fixture player 1",
+              "initialRoleId": "observer",
+              "roleId": "observer",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p2",
+              "name": "Fixture player 2",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p3",
+              "name": "Fixture player 3",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p4",
+              "name": "Fixture player 4",
+              "initialRoleId": "opponent",
+              "roleId": "opponent",
+              "initialTeamId": "opposition",
+              "teamId": "opposition",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            }
+          ],
+          "seats": [
+            {
+              "number": 1,
+              "playerId": "p1"
+            },
+            {
+              "number": 2,
+              "playerId": "p2"
+            },
+            {
+              "number": 3,
+              "playerId": "p3"
+            },
+            {
+              "number": 4,
+              "playerId": "p4"
+            }
+          ],
+          "allocationMethod": "manual",
+          "phase": null,
+          "resources": [
+            {
+              "playerId": "p1",
+              "abilityId": "inspect",
+              "uses": 0,
+              "targetHistory": []
+            }
+          ],
+          "intents": [],
+          "observations": [],
+          "votes": [],
+          "rulings": [],
+          "notes": [],
+          "overrides": [],
+          "outcome": null,
+          "publicState": {
+            "playerStatuses": [
+              {
+                "playerId": "p1",
+                "status": "alive"
+              },
+              {
+                "playerId": "p2",
+                "status": "alive"
+              },
+              {
+                "playerId": "p3",
+                "status": "alive"
+              },
+              {
+                "playerId": "p4",
+                "status": "alive"
+              }
+            ],
+            "announcement": null,
+            "outcome": null
+          }
+        },
+        "disclosures": []
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "engineContract": "1.0.0",
+      "id": "command-3",
+      "gameId": "game-fixture",
+      "commandId": "command-3",
+      "sequence": 3,
+      "revision": 3,
+      "index": 0,
+      "batchSize": 1,
+      "at": "2026-11-23T10:00:02.000Z",
+      "type": "game.started",
+      "disclosure": {
+        "audience": "moderator"
+      },
+      "ruleRefs": [],
+      "payload": {
+        "command": {
+          "type": "start-game"
+        },
+        "actor": {
+          "kind": "moderator"
+        },
+        "position": {
+          "name": "Synthetic session",
+          "category": null,
+          "lifecycle": "active",
+          "archivedFrom": null,
+          "timer": {
+            "durationMs": 0,
+            "remainingMs": 0,
+            "running": false,
+            "deadline": null,
+            "visibility": "moderator"
+          },
+          "players": [
+            {
+              "id": "p1",
+              "name": "Fixture player 1",
+              "initialRoleId": "observer",
+              "roleId": "observer",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p2",
+              "name": "Fixture player 2",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p3",
+              "name": "Fixture player 3",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p4",
+              "name": "Fixture player 4",
+              "initialRoleId": "opponent",
+              "roleId": "opponent",
+              "initialTeamId": "opposition",
+              "teamId": "opposition",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            }
+          ],
+          "seats": [
+            {
+              "number": 1,
+              "playerId": "p1"
+            },
+            {
+              "number": 2,
+              "playerId": "p2"
+            },
+            {
+              "number": 3,
+              "playerId": "p3"
+            },
+            {
+              "number": 4,
+              "playerId": "p4"
+            }
+          ],
+          "allocationMethod": "manual",
+          "phase": {
+            "id": "phase:1",
+            "phaseId": "night",
+            "number": 1,
+            "startedAt": "2026-11-23T10:00:02.000Z",
+            "resolved": false,
+            "announced": false
+          },
+          "resources": [
+            {
+              "playerId": "p1",
+              "abilityId": "inspect",
+              "uses": 0,
+              "targetHistory": []
+            }
+          ],
+          "intents": [],
+          "observations": [],
+          "votes": [],
+          "rulings": [],
+          "notes": [],
+          "overrides": [],
+          "outcome": null,
+          "publicState": {
+            "playerStatuses": [
+              {
+                "playerId": "p1",
+                "status": "alive"
+              },
+              {
+                "playerId": "p2",
+                "status": "alive"
+              },
+              {
+                "playerId": "p3",
+                "status": "alive"
+              },
+              {
+                "playerId": "p4",
+                "status": "alive"
+              }
+            ],
+            "announcement": null,
+            "outcome": null
+          }
+        },
+        "disclosures": []
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "engineContract": "1.0.0",
+      "id": "command-4",
+      "gameId": "game-fixture",
+      "commandId": "command-4",
+      "sequence": 4,
+      "revision": 4,
+      "index": 0,
+      "batchSize": 1,
+      "at": "2026-11-23T10:00:03.000Z",
+      "type": "ruling.recorded",
+      "disclosure": {
+        "audience": "moderator"
+      },
+      "ruleRefs": [],
+      "payload": {
+        "command": {
+          "type": "record-manual-ruling",
+          "rulingId": "p0-ruling",
+          "issueCodes": [
+            "MANUAL"
+          ],
+          "reason": "Frozen synthetic P0 moderator decision.",
+          "effects": [
+            {
+              "kind": "set-status",
+              "playerId": "p2",
+              "status": "eliminated"
+            }
+          ],
+          "resolvesPhase": true
+        },
+        "actor": {
+          "kind": "moderator"
+        },
+        "position": {
+          "name": "Synthetic session",
+          "category": null,
+          "lifecycle": "active",
+          "archivedFrom": null,
+          "timer": {
+            "durationMs": 0,
+            "remainingMs": 0,
+            "running": false,
+            "deadline": null,
+            "visibility": "moderator"
+          },
+          "players": [
+            {
+              "id": "p1",
+              "name": "Fixture player 1",
+              "initialRoleId": "observer",
+              "roleId": "observer",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p2",
+              "name": "Fixture player 2",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "eliminated",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p3",
+              "name": "Fixture player 3",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p4",
+              "name": "Fixture player 4",
+              "initialRoleId": "opponent",
+              "roleId": "opponent",
+              "initialTeamId": "opposition",
+              "teamId": "opposition",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            }
+          ],
+          "seats": [
+            {
+              "number": 1,
+              "playerId": "p1"
+            },
+            {
+              "number": 2,
+              "playerId": "p2"
+            },
+            {
+              "number": 3,
+              "playerId": "p3"
+            },
+            {
+              "number": 4,
+              "playerId": "p4"
+            }
+          ],
+          "allocationMethod": "manual",
+          "phase": {
+            "id": "phase:1",
+            "phaseId": "night",
+            "number": 1,
+            "startedAt": "2026-11-23T10:00:02.000Z",
+            "resolved": true,
+            "announced": false
+          },
+          "resources": [
+            {
+              "playerId": "p1",
+              "abilityId": "inspect",
+              "uses": 0,
+              "targetHistory": []
+            }
+          ],
+          "intents": [],
+          "observations": [],
+          "votes": [],
+          "rulings": [
+            {
+              "id": "p0-ruling",
+              "phaseInstanceId": "phase:1",
+              "issueCodes": [
+                "MANUAL"
+              ],
+              "reason": "Frozen synthetic P0 moderator decision.",
+              "at": "2026-11-23T10:00:03.000Z",
+              "effects": [
+                {
+                  "kind": "set-status",
+                  "playerId": "p2",
+                  "status": "eliminated"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "overrides": [],
+          "outcome": null,
+          "publicState": {
+            "playerStatuses": [
+              {
+                "playerId": "p1",
+                "status": "alive"
+              },
+              {
+                "playerId": "p2",
+                "status": "alive"
+              },
+              {
+                "playerId": "p3",
+                "status": "alive"
+              },
+              {
+                "playerId": "p4",
+                "status": "alive"
+              }
+            ],
+            "announcement": null,
+            "outcome": null
+          }
+        },
+        "disclosures": []
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "engineContract": "1.0.0",
+      "id": "command-5",
+      "gameId": "game-fixture",
+      "commandId": "command-5",
+      "sequence": 5,
+      "revision": 5,
+      "index": 0,
+      "batchSize": 1,
+      "at": "2026-11-23T10:00:04.000Z",
+      "type": "phase.announced",
+      "disclosure": {
+        "audience": "moderator"
+      },
+      "ruleRefs": [],
+      "payload": {
+        "command": {
+          "type": "announce-phase-result",
+          "text": "Fixture player 2 is eliminated."
+        },
+        "actor": {
+          "kind": "moderator"
+        },
+        "position": {
+          "name": "Synthetic session",
+          "category": null,
+          "lifecycle": "active",
+          "archivedFrom": null,
+          "timer": {
+            "durationMs": 0,
+            "remainingMs": 0,
+            "running": false,
+            "deadline": null,
+            "visibility": "moderator"
+          },
+          "players": [
+            {
+              "id": "p1",
+              "name": "Fixture player 1",
+              "initialRoleId": "observer",
+              "roleId": "observer",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p2",
+              "name": "Fixture player 2",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "eliminated",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p3",
+              "name": "Fixture player 3",
+              "initialRoleId": "ordinary",
+              "roleId": "ordinary",
+              "initialTeamId": "town",
+              "teamId": "town",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            },
+            {
+              "id": "p4",
+              "name": "Fixture player 4",
+              "initialRoleId": "opponent",
+              "roleId": "opponent",
+              "initialTeamId": "opposition",
+              "teamId": "opposition",
+              "status": "alive",
+              "rights": {
+                "maySpeak": true,
+                "mayVote": true,
+                "mayAct": true,
+                "mayBeTargeted": true
+              }
+            }
+          ],
+          "seats": [
+            {
+              "number": 1,
+              "playerId": "p1"
+            },
+            {
+              "number": 2,
+              "playerId": "p2"
+            },
+            {
+              "number": 3,
+              "playerId": "p3"
+            },
+            {
+              "number": 4,
+              "playerId": "p4"
+            }
+          ],
+          "allocationMethod": "manual",
+          "phase": {
+            "id": "phase:1",
+            "phaseId": "night",
+            "number": 1,
+            "startedAt": "2026-11-23T10:00:02.000Z",
+            "resolved": true,
+            "announced": true
+          },
+          "resources": [
+            {
+              "playerId": "p1",
+              "abilityId": "inspect",
+              "uses": 0,
+              "targetHistory": []
+            }
+          ],
+          "intents": [],
+          "observations": [],
+          "votes": [],
+          "rulings": [
+            {
+              "id": "p0-ruling",
+              "phaseInstanceId": "phase:1",
+              "issueCodes": [
+                "MANUAL"
+              ],
+              "reason": "Frozen synthetic P0 moderator decision.",
+              "at": "2026-11-23T10:00:03.000Z",
+              "effects": [
+                {
+                  "kind": "set-status",
+                  "playerId": "p2",
+                  "status": "eliminated"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "overrides": [],
+          "outcome": null,
+          "publicState": {
+            "playerStatuses": [
+              {
+                "playerId": "p1",
+                "status": "alive"
+              },
+              {
+                "playerId": "p2",
+                "status": "eliminated"
+              },
+              {
+                "playerId": "p3",
+                "status": "alive"
+              },
+              {
+                "playerId": "p4",
+                "status": "alive"
+              }
+            ],
+            "announcement": "Fixture player 2 is eliminated.",
+            "outcome": null
+          }
+        },
+        "disclosures": [
+          {
+            "id": "command-5",
+            "kind": "announcement",
+            "factId": "phase:1",
+            "at": "2026-11-23T10:00:04.000Z",
+            "sequence": 5,
+            "audience": {
+              "audience": "public"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

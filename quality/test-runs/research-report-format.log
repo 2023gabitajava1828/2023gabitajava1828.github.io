@@ -1,0 +1,13 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mafia-platform@0.1.0-internal test
+> vitest run --run tests/catalog/research-updates.test.mjs
+
+
+ RUN  v5.1.1 /workspace/scratch/98886a21df6b/mafia-platform
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  14:21:16
+   Duration  354ms (transform 64%, import 16%, tests 15%, worker 4%)

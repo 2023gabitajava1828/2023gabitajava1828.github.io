@@ -1,0 +1,86 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mafia-platform@0.1.0-internal test
+> vitest run --reporter=default --reporter=json --outputFile=quality/test-runs/identity-vitest.json
+
+
+ RUN  v5.1.1 /workspace/scratch/98886a21df6b/mafia-platform
+
+ ✓ tests/integration/domain-storage.test.ts (3 tests) 1571ms
+   ✓ domain + repository + backup boundaries (3)
+     ✓ persists a complete synthetic night, restores encrypted data and replays exactly 1397ms
+ ✓ tests/app/validation.test.ts (33 tests) 1767ms
+   ✓ domain and history adapters (7)
+     ✓ uses the aggregate history budget while retaining the per-event bound 1529ms
+ ✓ tests/integration/browser-backup-artifact.test.ts (2 tests) 1892ms
+   ✓ cross-runtime artifact validation: captured Chromium encrypted backup v1 (2)
+     ✓ rejects a wrong phrase without writes, then restores and replays in a fresh encrypted workspace 1879ms
+ ✓ tests/app/engineClient.test.ts (19 tests) 1923ms
+   ✓ data-only worker dispatcher (3)
+     ✓ lets the replay transport carry more than 500k aggregate nodes while preserving per-event checks 1219ms
+ ✓ tests/storage/encryption.test.ts (6 tests) 2772ms
+   ✓ encrypted workspaces (6)
+     ✓ stores a wrapped random data key and no clear game/receipt data or passphrase 427ms
+     ✓ uses fresh nonces, preserves values across lock/reopen, and rejects a wrong phrase 671ms
+     ✓ does not silently normalize or trim passphrases 639ms
+     ✓ discards one token without locking other sessions or changing persisted data 629ms
+ ✓ tests/storage/migration.test.ts (3 tests) 640ms
+   ✓ database v1 to v2 reset-epoch migration (3)
+     ✓ preserves every old record/cipher byte and still unlocks/replays plain and encrypted games 610ms
+ ✓ tests/domain/sequential.test.ts (25 tests) 964ms
+ ✓ tests/domain/engine.test.ts (19 tests) 688ms
+ ✓ tests/domain/validation.test.ts (39 tests) 364ms
+ ✓ tests/domain/public-labels.test.ts (7 tests) 133ms
+ ✓ tests/storage/async-history.test.ts (12 tests) 366ms
+ ✓ tests/offline/build-identity.test.mjs (1 test) 389ms
+   ✓ gives worker-only updates a new cache generation and excludes deployment control files 388ms
+ ✓ tests/storage/backup.test.ts (10 tests) 1896ms
+   ✓ backup staging and isolated restoration (10)
+     ✓ authenticates encrypted envelopes and restores with an independent workspace phrase 1452ms
+ ✓ tests/scenarios/workshop.test.ts (25 tests) 4109ms
+   ✓ Moderator Workshop 1.0.0 — original project rule expectations (25)
+     ✓ allows the same investigation target on a later night and counts only successful uses 424ms
+     ✓ T11/T12: replays the complete recorded exercise and rejects a forged observation 498ms
+ ✓ tests/integration/moderator-note.test.ts (10 tests) 205ms
+ ✓ tests/domain/rules.test.ts (6 tests) 214ms
+ ✓ tests/integration/app-provider.test.ts (13 tests) 227ms
+ ✓ tests/domain/corrections.test.ts (4 tests) 296ms
+ ✓ tests/catalog/dadestan-research.test.ts (4 tests) 236ms
+ ✓ tests/app/record-identity.test.ts (6 tests) 156ms
+ ✓ tests/integration/game-note-backup.test.ts (4 tests) 265ms
+ ✓ tests/storage/repository.test.ts (17 tests) 282ms
+ ✓ tests/offline/service-worker.test.mjs (7 tests) 52ms
+ ✓ tests/domain/phase-guard.test.ts (5 tests) 159ms
+ ✓ tests/storage/reset.test.ts (4 tests) 74ms
+ ✓ tests/domain/compatibility.test.ts (2 tests) 74ms
+ ✓ tests/app/statistics.test.ts (27 tests) 76ms
+ ✓ tests/catalog/packages.test.ts (13 tests) 67ms
+ ✓ tests/domain/history-policy.test.ts (5 tests) 5349ms
+   ✓ opt-in budgeted-v1 undo retention (5)
+     ✓ preserves the captured legacy outputs even when old history exceeds the new string budget 2279ms
+     ✓ trims old checkpoints deterministically while retaining all notes and events 1786ms
+     ✓ rejects forged budgeted snapshots rather than silently changing imported history 1268ms
+ ✓ tests/app/public-channel.test.ts (24 tests) 62ms
+ ✓ tests/catalog/role-glyphs.test.ts (4 tests) 20ms
+ ✓ tests/integration/setup-navigation.test.ts (6 tests) 93ms
+ ✓ tests/app/setup.test.ts (13 tests) 16ms
+ ✓ tests/integration/role-picker.test.ts (6 tests) 52ms
+ ✓ tests/app/draftQueue.test.ts (8 tests) 13ms
+ ✓ tests/app/utilities.test.ts (5 tests) 10ms
+ ✓ tests/app/refreshQueue.test.ts (3 tests) 7ms
+ ✓ tests/app/release-gates.test.ts (5 tests) 11ms
+ ✓ tests/storage/backup-budget.test.ts (4 tests) 6854ms
+   ✓ backup per-record and aggregate budgets (4)
+     ✓ round-trips plain data above 500k aggregate nodes when each record is within budget 3510ms
+     ✓ round-trips encrypted data above 500k aggregate nodes when each record is within budget 2576ms
+     ✓ refuses encrypted base64 expansion before constructing a Blob or deriving a password key 564ms
+
+ Test Files  39 passed (39)
+      Tests  409 passed (409)
+   Start at  12:36:29
+   Duration  7.31s (tests 87%, import 9%, transform 4%, worker 1%)
+
+    Isolate  39 workers spawned · ~249ms startup each (spawn + environment, per file)
+             at least ~964ms faster with isolate: false — reuses workers across files instead of one per file
+
+JSON report written to /workspace/scratch/98886a21df6b/mafia-platform/quality/test-runs/identity-vitest.json

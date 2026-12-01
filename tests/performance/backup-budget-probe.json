@@ -1,0 +1,34 @@
+{
+  "observedAt": "2026-11-23T18:13:36.357Z",
+  "profile": "100 players, 500 ability resources, 100 accepted intents",
+  "documentCount": 1,
+  "eventCount": 103,
+  "revision": 103,
+  "snapshot": {
+    "nodes": 97091,
+    "stringUnits": 1040073,
+    "bytes": 1502435
+  },
+  "eventLog": {
+    "nodes": 524555,
+    "stringUnits": 5483523,
+    "bytes": 8010869
+  },
+  "bundle": {
+    "nodes": 621657,
+    "stringUnits": 6523715,
+    "bytes": 9513480
+  },
+  "largestEventNodes": 5763,
+  "largestEventBytes": 89334,
+  "domainSnapshotValid": true,
+  "everyDomainEventValid": true,
+  "storageBundleValidation": {
+    "valid": false,
+    "name": "StorageError",
+    "code": "LIMIT_EXCEEDED",
+    "details": {
+      "limit": "nodes"
+    }
+  }
+}

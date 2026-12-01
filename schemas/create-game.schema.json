@@ -1,0 +1,3351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mafia-platform:create-game:1",
+  "$ref": "#/$defs/create",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fa": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20000
+        },
+        "en": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "fa",
+        "en"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maySpeak": {
+          "type": "boolean"
+        },
+        "mayVote": {
+          "type": "boolean"
+        },
+        "mayAct": {
+          "type": "boolean"
+        },
+        "mayBeTargeted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "maySpeak",
+        "mayVote",
+        "mayAct",
+        "mayBeTargeted"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4000,
+              "pattern": "^https?://[^\\s]+$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "accessedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "url",
+        "locator",
+        "accessedAt"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "project-reference",
+            "creator",
+            "adaptation",
+            "user"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "declaredRulesStatus": {
+          "enum": [
+            "identified",
+            "guide",
+            "validated",
+            "custom"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "sources",
+        "unresolved",
+        "declaredRulesStatus"
+      ]
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "symbol": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "symbol"
+      ]
+    },
+    "status": {
+      "enum": [
+        "alive",
+        "eliminated",
+        "inactive"
+      ]
+    },
+    "targetPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "unique": {
+          "type": "boolean"
+        },
+        "self": {
+          "enum": [
+            "allowed",
+            "forbidden",
+            "only"
+          ]
+        },
+        "statuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/status"
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "teams": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "repeat": {
+          "enum": [
+            "allowed",
+            "not-consecutive",
+            "never"
+          ]
+        },
+        "recheck": {
+          "enum": [
+            "submission",
+            "resolution",
+            "both"
+          ]
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "min",
+        "max",
+        "unique",
+        "self",
+        "statuses",
+        "teams",
+        "repeat",
+        "recheck",
+        "ruleRefs"
+      ]
+    },
+    "predicate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "literal"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "all",
+                "any"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/predicate"
+              },
+              "minItems": 1,
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "not"
+            },
+            "arg": {
+              "$ref": "#/$defs/predicate"
+            }
+          },
+          "required": [
+            "op",
+            "arg"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "count-players"
+            },
+            "teamId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/status"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "compare": {
+              "enum": [
+                "eq",
+                "lt",
+                "lte",
+                "gt",
+                "gte"
+              ]
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "op",
+            "teamId",
+            "status",
+            "compare",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "compare-team-counts"
+            },
+            "leftTeamId": {
+              "$ref": "#/$defs/id"
+            },
+            "rightTeamId": {
+              "$ref": "#/$defs/id"
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            },
+            "compare": {
+              "enum": [
+                "eq",
+                "lt",
+                "lte",
+                "gt",
+                "gte"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "leftTeamId",
+            "rightTeamId",
+            "status",
+            "compare"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "player-status"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            }
+          },
+          "required": [
+            "op",
+            "playerId",
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "player-team"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            },
+            "teamId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "op",
+            "playerId",
+            "teamId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "const": "phase-resolved"
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "op",
+            "value"
+          ]
+        }
+      ]
+    },
+    "effect": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "manual"
+            },
+            "instruction": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "kind",
+            "instruction"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "eliminate",
+                "revive"
+              ]
+            },
+            "target": {
+              "enum": [
+                "selected",
+                "actor"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "target"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "change-team"
+            },
+            "target": {
+              "enum": [
+                "selected",
+                "actor"
+              ]
+            },
+            "teamId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "teamId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "observe"
+            },
+            "observation": {
+              "enum": [
+                "team",
+                "role",
+                "status"
+              ]
+            },
+            "target": {
+              "const": "selected"
+            }
+          },
+          "required": [
+            "kind",
+            "observation",
+            "target"
+          ]
+        }
+      ]
+    },
+    "ability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "phaseIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "targets": {
+          "$ref": "#/$defs/targetPolicy"
+        },
+        "maxUses": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consumeOn": {
+          "enum": [
+            "submission",
+            "attempt",
+            "success",
+            "manual"
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "phaseIds",
+        "targets",
+        "maxUses",
+        "consumeOn",
+        "effects",
+        "ruleRefs"
+      ]
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "teamId": {
+          "$ref": "#/$defs/id"
+        },
+        "iconId": {
+          "$ref": "#/$defs/id"
+        },
+        "minCopies": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "maxCopies": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requiresRoleIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "excludesRoleIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "abilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ability"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "teamId",
+        "iconId",
+        "minCopies",
+        "maxCopies",
+        "requiresRoleIds",
+        "excludesRoleIds",
+        "abilities",
+        "ruleRefs"
+      ]
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "when": {
+          "$ref": "#/$defs/predicate"
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "to",
+        "when",
+        "ruleRefs"
+      ]
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "intro",
+            "day",
+            "night",
+            "vote",
+            "custom"
+          ]
+        },
+        "wakeOrder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "collectionOrder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "resolution": {
+          "enum": [
+            "manual",
+            "sequential",
+            "simultaneous"
+          ]
+        },
+        "effectOrder": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 500
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "requiresAnnouncement": {
+          "type": "boolean"
+        },
+        "publicLabel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "wakeOrder",
+        "collectionOrder",
+        "resolution",
+        "effectOrder",
+        "transitions",
+        "requiresAnnouncement"
+      ]
+    },
+    "winRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "when": {
+          "$ref": "#/$defs/predicate"
+        },
+        "checkpoint": {
+          "enum": [
+            "after-phase",
+            "after-elimination",
+            "manual"
+          ]
+        },
+        "winnerTeamIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "allowShared": {
+          "type": "boolean"
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "id",
+        "when",
+        "checkpoint",
+        "winnerTeamIds",
+        "priority",
+        "allowShared",
+        "ruleRefs"
+      ]
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "playerCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "roleId": {
+                "$ref": "#/$defs/id"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "roleId",
+              "count"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 500
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "playerCount",
+        "roles"
+      ]
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "engineContract": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "familyId": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "requiredCapabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 100,
+          "uniqueItems": true
+        },
+        "execution": {
+          "enum": [
+            "manual",
+            "assisted",
+            "automatic"
+          ]
+        },
+        "teams": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/team"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/role"
+          },
+          "minItems": 1,
+          "maxItems": 500
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phase"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "initialPhaseId": {
+          "$ref": "#/$defs/id"
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/preset"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "winRules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/winRule"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "engineContract",
+        "id",
+        "familyId",
+        "version",
+        "name",
+        "description",
+        "requiredCapabilities",
+        "execution",
+        "teams",
+        "roles",
+        "phases",
+        "initialPhaseId",
+        "presets",
+        "winRules",
+        "provenance"
+      ]
+    },
+    "playerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "player": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "initialRoleId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roleId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "initialTeamId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "teamId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "rights": {
+          "$ref": "#/$defs/rights"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "initialRoleId",
+        "roleId",
+        "initialTeamId",
+        "teamId",
+        "status",
+        "rights"
+      ]
+    },
+    "seat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "playerId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "number",
+        "playerId"
+      ]
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playerId": {
+          "$ref": "#/$defs/id"
+        },
+        "roleId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "playerId",
+        "roleId"
+      ]
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playerId": {
+          "$ref": "#/$defs/id"
+        },
+        "abilityId": {
+          "$ref": "#/$defs/id"
+        },
+        "uses": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "targetHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "phaseInstanceId": {
+                "$ref": "#/$defs/id"
+              },
+              "playerIds": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "minItems": 0,
+                "maxItems": 10000
+              }
+            },
+            "required": [
+              "phaseInstanceId",
+              "playerIds"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "playerId",
+        "abilityId",
+        "uses",
+        "targetHistory"
+      ]
+    },
+    "phaseInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "phaseId": {
+          "$ref": "#/$defs/id"
+        },
+        "number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "startedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "announced": {
+          "type": "boolean"
+        },
+        "correctionPending": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "phaseId",
+        "number",
+        "startedAt",
+        "resolved",
+        "announced"
+      ]
+    },
+    "intent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "phaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "actorPlayerId": {
+          "$ref": "#/$defs/id"
+        },
+        "abilityId": {
+          "$ref": "#/$defs/id"
+        },
+        "declaredTargets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "submittedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "act",
+            "pass"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "phaseInstanceId",
+        "actorPlayerId",
+        "abilityId",
+        "declaredTargets",
+        "submittedAt",
+        "ruleRefs"
+      ]
+    },
+    "disclosure": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "audience": {
+              "enum": [
+                "moderator",
+                "public"
+              ]
+            }
+          },
+          "required": [
+            "audience"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "audience": {
+              "const": "player"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "audience",
+            "playerId"
+          ]
+        }
+      ]
+    },
+    "disclosureRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "role",
+            "observation",
+            "announcement"
+          ]
+        },
+        "audience": {
+          "$ref": "#/$defs/disclosure"
+        },
+        "factId": {
+          "$ref": "#/$defs/id"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "audience",
+        "factId",
+        "at",
+        "sequence"
+      ]
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "playerId": {
+          "$ref": "#/$defs/id"
+        },
+        "subjectPlayerId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20000
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "fact": {
+          "$ref": "#/$defs/observationFact"
+        },
+        "phaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "intentId": {
+          "$ref": "#/$defs/id"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "playerId",
+        "subjectPlayerId",
+        "text",
+        "ruleRefs"
+      ],
+      "dependentRequired": {
+        "fact": [
+          "phaseInstanceId",
+          "intentId",
+          "at"
+        ],
+        "phaseInstanceId": [
+          "fact",
+          "intentId",
+          "at"
+        ],
+        "intentId": [
+          "fact",
+          "phaseInstanceId",
+          "at"
+        ],
+        "at": [
+          "fact",
+          "phaseInstanceId",
+          "intentId"
+        ]
+      }
+    },
+    "vote": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "voterId": {
+          "$ref": "#/$defs/id"
+        },
+        "targetId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "phaseInstanceId",
+        "voterId",
+        "targetId"
+      ]
+    },
+    "manualChange": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "set-status"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            }
+          },
+          "required": [
+            "kind",
+            "playerId",
+            "status"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "set-team"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            },
+            "teamId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "playerId",
+            "teamId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "set-role"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            },
+            "roleId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "playerId",
+            "roleId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "set-rights"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            },
+            "rights": {
+              "$ref": "#/$defs/rights"
+            }
+          },
+          "required": [
+            "kind",
+            "playerId",
+            "rights"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "set-uses"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            },
+            "abilityId": {
+              "$ref": "#/$defs/id"
+            },
+            "uses": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "required": [
+            "kind",
+            "playerId",
+            "abilityId",
+            "uses"
+          ]
+        }
+      ]
+    },
+    "ruling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "phaseInstanceId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issueCodes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/manualChange"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "kind": {
+          "const": "correction"
+        }
+      },
+      "required": [
+        "id",
+        "phaseInstanceId",
+        "issueCodes",
+        "reason",
+        "at",
+        "effects"
+      ]
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "winners",
+            "draw",
+            "cancelled",
+            "no-winner"
+          ]
+        },
+        "winnerTeamIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "winnerPlayerIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "basis": {
+          "enum": [
+            "rule",
+            "manual"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "kind",
+        "winnerTeamIds",
+        "winnerPlayerIds",
+        "basis",
+        "reason",
+        "ruleRefs"
+      ]
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ]
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "reason"
+      ]
+    },
+    "publicState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playerStatuses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "playerId": {
+                "$ref": "#/$defs/id"
+              },
+              "status": {
+                "$ref": "#/$defs/status"
+              }
+            },
+            "required": [
+              "playerId",
+              "status"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "announcement": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "playerStatuses",
+        "announcement",
+        "outcome"
+      ]
+    },
+    "timer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 604800000
+        },
+        "remainingMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 604800000
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "moderator"
+          ]
+        }
+      },
+      "required": [
+        "durationMs",
+        "remainingMs",
+        "running",
+        "deadline",
+        "visibility"
+      ]
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifecycle": {
+          "enum": [
+            "setup",
+            "active",
+            "paused",
+            "finished",
+            "archived"
+          ]
+        },
+        "archivedFrom": {
+          "anyOf": [
+            {
+              "enum": [
+                "setup",
+                "active",
+                "paused",
+                "finished"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timer": {
+          "$ref": "#/$defs/timer"
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/player"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seat"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "allocationMethod": {
+          "enum": [
+            "unassigned",
+            "random",
+            "ordered",
+            "manual"
+          ]
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/phaseInstance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          },
+          "minItems": 0,
+          "maxItems": 50000
+        },
+        "intents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/intent"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "minItems": 0,
+          "maxItems": 20000
+        },
+        "votes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vote"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "rulings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruling"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publicState": {
+          "$ref": "#/$defs/publicState"
+        },
+        "phaseResolution": {
+          "$ref": "#/$defs/phaseResolution"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "lifecycle",
+        "archivedFrom",
+        "timer",
+        "players",
+        "seats",
+        "allocationMethod",
+        "phase",
+        "resources",
+        "intents",
+        "observations",
+        "votes",
+        "rulings",
+        "notes",
+        "overrides",
+        "outcome",
+        "publicState"
+      ]
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commandId": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "disclosureSequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "before": {
+          "$ref": "#/$defs/position"
+        },
+        "after": {
+          "$ref": "#/$defs/position"
+        }
+      },
+      "required": [
+        "commandId",
+        "revision",
+        "disclosureSequence",
+        "before",
+        "after"
+      ]
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifecycle": {
+          "enum": [
+            "setup",
+            "active",
+            "paused",
+            "finished",
+            "archived"
+          ]
+        },
+        "archivedFrom": {
+          "anyOf": [
+            {
+              "enum": [
+                "setup",
+                "active",
+                "paused",
+                "finished"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timer": {
+          "$ref": "#/$defs/timer"
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/player"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seat"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "allocationMethod": {
+          "enum": [
+            "unassigned",
+            "random",
+            "ordered",
+            "manual"
+          ]
+        },
+        "phase": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/phaseInstance"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          },
+          "minItems": 0,
+          "maxItems": 50000
+        },
+        "intents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/intent"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/observation"
+          },
+          "minItems": 0,
+          "maxItems": 20000
+        },
+        "votes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vote"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "rulings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ruling"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/note"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/override"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/outcome"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publicState": {
+          "$ref": "#/$defs/publicState"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "engineContract": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "lastSequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "scenario": {
+          "$ref": "#/$defs/scenario"
+        },
+        "mode": {
+          "enum": [
+            "standard",
+            "custom",
+            "distributor"
+          ]
+        },
+        "presetId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disclosures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/disclosureRecord"
+          },
+          "minItems": 0,
+          "maxItems": 50000
+        },
+        "undoStack": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checkpoint"
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "redoStack": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/checkpoint"
+          },
+          "minItems": 0,
+          "maxItems": 50
+        },
+        "phaseResolution": {
+          "$ref": "#/$defs/phaseResolution"
+        },
+        "historyPolicy": {
+          "const": "budgeted-v1"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "lifecycle",
+        "archivedFrom",
+        "timer",
+        "players",
+        "seats",
+        "allocationMethod",
+        "phase",
+        "resources",
+        "intents",
+        "observations",
+        "votes",
+        "rulings",
+        "notes",
+        "overrides",
+        "outcome",
+        "publicState",
+        "schemaVersion",
+        "engineContract",
+        "id",
+        "revision",
+        "lastSequence",
+        "createdAt",
+        "updatedAt",
+        "scenario",
+        "mode",
+        "presetId",
+        "disclosures",
+        "undoStack",
+        "redoStack"
+      ]
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "rename-game"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "type",
+            "name"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "set-category"
+            },
+            "category": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "category"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "set-players"
+            },
+            "players": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/playerInput"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "seats": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/seat"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "type",
+            "players",
+            "seats"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "set-seating"
+            },
+            "seats": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/seat"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            }
+          },
+          "required": [
+            "type",
+            "seats"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "set-allocation"
+            },
+            "allocation": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/allocation"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "method": {
+              "enum": [
+                "random",
+                "ordered",
+                "manual"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "allocation",
+            "method"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "start-game",
+                "pause-game",
+                "resume-game",
+                "archive-game",
+                "unarchive-game",
+                "pause-timer",
+                "resume-timer",
+                "reset-timer",
+                "resolve-phase",
+                "undo-command",
+                "redo-command"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "start-timer"
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 604800000
+            },
+            "visibility": {
+              "enum": [
+                "public",
+                "moderator"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "durationMs",
+            "visibility"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "advance-phase"
+            },
+            "nextPhaseId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "type",
+            "nextPhaseId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "record-intent"
+            },
+            "intent": {
+              "$ref": "#/$defs/intent"
+            }
+          },
+          "required": [
+            "type",
+            "intent"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "remove-intent"
+            },
+            "intentId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "type",
+            "intentId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "announce-phase-result"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "record-vote"
+            },
+            "voterId": {
+              "$ref": "#/$defs/id"
+            },
+            "targetId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/id"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "voterId",
+            "targetId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "record-manual-ruling"
+            },
+            "rulingId": {
+              "$ref": "#/$defs/id"
+            },
+            "issueCodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/manualChange"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            },
+            "resolvesPhase": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "rulingId",
+            "issueCodes",
+            "reason",
+            "effects",
+            "resolvesPhase"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "record-role-disclosure"
+            },
+            "playerId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "type",
+            "playerId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "set-note"
+            },
+            "note": {
+              "$ref": "#/$defs/note"
+            }
+          },
+          "required": [
+            "type",
+            "note"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "finish-game"
+            },
+            "outcome": {
+              "$ref": "#/$defs/outcome"
+            }
+          },
+          "required": [
+            "type",
+            "outcome"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "record-correction"
+            },
+            "rulingId": {
+              "$ref": "#/$defs/id"
+            },
+            "issueCodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "minItems": 0,
+              "maxItems": 100
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            },
+            "effects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/manualChange"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "type",
+            "rulingId",
+            "issueCodes",
+            "reason",
+            "effects"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "record-observation-disclosure"
+            },
+            "observationId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "type",
+            "observationId"
+          ]
+        }
+      ]
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gameId": {
+          "$ref": "#/$defs/id"
+        },
+        "commandId": {
+          "$ref": "#/$defs/id"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "actor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "moderator",
+                "system"
+              ]
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "command": {
+          "$ref": "#/$defs/command"
+        }
+      },
+      "required": [
+        "gameId",
+        "commandId",
+        "expectedRevision",
+        "at",
+        "actor",
+        "command"
+      ]
+    },
+    "create": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "commandId": {
+          "$ref": "#/$defs/id"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "scenario": {
+          "$ref": "#/$defs/scenario"
+        },
+        "mode": {
+          "enum": [
+            "standard",
+            "custom",
+            "distributor"
+          ]
+        },
+        "presetId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/playerInput"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seat"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "historyPolicy": {
+          "const": "budgeted-v1"
+        }
+      },
+      "required": [
+        "id",
+        "commandId",
+        "at",
+        "name",
+        "scenario",
+        "mode",
+        "presetId",
+        "players",
+        "seats"
+      ]
+    },
+    "setup": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "standard",
+            "custom",
+            "distributor"
+          ]
+        },
+        "presetId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/playerInput"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "seats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/seat"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "allocation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allocation"
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        }
+      },
+      "required": [
+        "mode",
+        "presetId",
+        "players",
+        "seats",
+        "allocation"
+      ]
+    },
+    "jsonValue": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "engineContract": {
+          "const": "1.0.0"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "gameId": {
+          "$ref": "#/$defs/id"
+        },
+        "commandId": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "batchSize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2000
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "type": {
+          "enum": [
+            "game.created",
+            "game.renamed",
+            "game.category-set",
+            "setup.players-set",
+            "setup.seating-set",
+            "setup.allocation-set",
+            "game.started",
+            "game.paused",
+            "game.resumed",
+            "game.archived",
+            "game.unarchived",
+            "timer.started",
+            "timer.paused",
+            "timer.resumed",
+            "timer.reset",
+            "phase.advanced",
+            "intent.recorded",
+            "intent.removed",
+            "phase.resolved",
+            "phase.announced",
+            "vote.recorded",
+            "ruling.recorded",
+            "role.disclosed",
+            "note.set",
+            "game.finished",
+            "history.undone",
+            "history.redone",
+            "ruling.corrected",
+            "observation.disclosed"
+          ]
+        },
+        "disclosure": {
+          "$ref": "#/$defs/disclosure"
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/createdEventPayload"
+            },
+            {
+              "$ref": "#/$defs/commandEventPayload"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "engineContract",
+        "id",
+        "gameId",
+        "commandId",
+        "sequence",
+        "revision",
+        "index",
+        "batchSize",
+        "at",
+        "type",
+        "disclosure",
+        "ruleRefs",
+        "payload"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "game.created"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/createdEventPayload"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "payload": {
+                "$ref": "#/$defs/commandEventPayload"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "createdEventPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input",
+        "state"
+      ],
+      "properties": {
+        "input": {
+          "$ref": "#/$defs/create"
+        },
+        "state": {
+          "$ref": "#/$defs/game"
+        }
+      }
+    },
+    "commandEventPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command",
+        "actor",
+        "position",
+        "disclosures"
+      ],
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/command"
+        },
+        "actor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "moderator",
+                "system"
+              ]
+            },
+            "id": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "disclosures": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/disclosureRecord"
+          }
+        }
+      }
+    },
+    "observationFact": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "role"
+            },
+            "roleId": {
+              "$ref": "#/$defs/id"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "kind",
+            "roleId",
+            "label"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "team"
+            },
+            "teamId": {
+              "$ref": "#/$defs/id"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "kind",
+            "teamId",
+            "label"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "status"
+            },
+            "status": {
+              "$ref": "#/$defs/status"
+            }
+          },
+          "required": [
+            "kind",
+            "status"
+          ]
+        }
+      ]
+    },
+    "resolvedEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "intentId": {
+          "$ref": "#/$defs/id"
+        },
+        "declaredTargets": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "effectiveTargets": {
+          "type": "array",
+          "maxItems": 10000,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "applied",
+            "no-op",
+            "blocked",
+            "invalid",
+            "needs-ruling"
+          ]
+        },
+        "explanationKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "ruleRefs": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "disclosure": {
+          "$ref": "#/$defs/disclosure"
+        },
+        "effectKind": {
+          "type": "string",
+          "enum": [
+            "eliminate",
+            "revive",
+            "change-team",
+            "observe",
+            "intent"
+          ]
+        },
+        "effectIndex": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targetId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "beforeValue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "afterValue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observationId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "intentId",
+        "declaredTargets",
+        "effectiveTargets",
+        "status",
+        "explanationKey",
+        "ruleRefs",
+        "disclosure",
+        "effectKind",
+        "effectIndex",
+        "targetId",
+        "beforeValue",
+        "afterValue",
+        "observationId"
+      ]
+    },
+    "phaseResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "mode": {
+          "const": "sequential"
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "effects": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "$ref": "#/$defs/resolvedEffect"
+          }
+        },
+        "observationIds": {
+          "type": "array",
+          "maxItems": 2000,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "phaseInstanceId",
+        "mode",
+        "at",
+        "effects",
+        "observationIds"
+      ]
+    }
+  }
+}

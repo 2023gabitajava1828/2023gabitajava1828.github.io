@@ -1,0 +1,52 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mafia-platform@0.1.0-internal check:release
+> node scripts/release-gate.mjs
+
+PUBLIC RELEASE BLOCKED (pre-publish)
+The build is not a release candidate
+Public release is not allowed
+The exact release catalog is not finalized
+F01: pending
+F02: pending
+F03: pending
+F04: pending
+F05: pending
+F06: pending
+F07: pending
+F08: pending
+F09: pending
+F10: pending
+F11: pending
+F12: pending
+F13: pending
+F14: pending
+F15: pending
+F16: pending
+F17: pending
+F18: pending
+F19: pending
+F20: pending
+F21: pending
+F22: pending
+F23: pending
+F24: pending
+F25: pending
+F26: pending
+F27: pending
+F28: pending
+F29: pending
+F30: pending
+security-import: partial
+privacy-projection: partial
+offline-cold-browser: partial
+multi-tab-browser: partial
+android-device: pending
+ios-device: pending
+desktop-matrix: partial
+accessibility-manual: partial
+performance-100: partial
+moderator-study: pending
+novice-study: pending
+source-rules-review: partial
+github-pages-path: pending

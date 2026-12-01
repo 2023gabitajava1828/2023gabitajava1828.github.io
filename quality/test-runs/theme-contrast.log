@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mafia-platform@0.1.0-internal check:themes
+> node scripts/check-theme-contrast.mjs
+
+225/225 theme-token contrast checks passed.
+Lowest text ratio: 5.041:1

@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-11-23T19:54:23.668264+00:00",
+  "scope": "Add user-supplied Dadestan scenario to research catalog and role registry; no engine or release-scope change.",
+  "baseSourceCommit": "82fbec39c638b46dee8c93092727a52125e6a6e4",
+  "catalog": {
+    "scenarios": 31,
+    "roleVersions": 199,
+    "sources": 78,
+    "addedScenarios": 1,
+    "addedRoleTypes": 9,
+    "rosterSeats": 10,
+    "mafiaSeats": 3,
+    "citizenSeats": 7
+  },
+  "dossier": {
+    "rules": 36,
+    "openIssues": 20,
+    "fields": 20,
+    "sourceId": "CLD-S01",
+    "publicationVerified": false,
+    "originalImagesViewed": false,
+    "runtimeDefinition": false,
+    "transcriptBodySha256": "d32023aa23f17fba6b43e411b4d62af087f1e1dd72f7553f1b2169520d597d34"
+  },
+  "verification": {
+    "scopedTestsPassed": 4,
+    "scopedTestsTotal": 4,
+    "testFiles": 1,
+    "report": "quality/test-runs/dadestan-vitest.json",
+    "prior381TestSuiteRerun": false,
+    "typecheck": "passed as part of npm run build",
+    "staticBuild": "passed",
+    "assetHashVerification": "passed",
+    "newBrowserOfflineTest": "not run; prior checkpoint browser evidence is not a test of this new build",
+    "baselineCatalogRecordsUnchanged": true,
+    "protectedFileHashesUnchanged": [
+      {
+        "path": "research/baseline/competitors.json",
+        "sha256": "aea489777ed03aa7db3f639ef4c32890087bdd7b3d3da87c12f1f66d2353ffa7"
+      },
+      {
+        "path": "research/baseline/overview.json",
+        "sha256": "5e5083b6c3003727ba5110101f8b2359a593c577f155085cc015c63c4f853ccd"
+      },
+      {
+        "path": "research/baseline/provenance.json",
+        "sha256": "1a017ef884afb0bff44d76db02c3fd030d078272d69de29258eda8ba51b4872b"
+      },
+      {
+        "path": "research/baseline/questions.json",
+        "sha256": "582f506febe11b8af39a54b5ebca2734232fc64f9590015b6e480387e4688dd1"
+      },
+      {
+        "path": "research/baseline/research-report-v0.md",
+        "sha256": "843ab547b6bcbe3f302278e49c2c87063d31d016e07613bec22f645a5a1f4fd7"
+      },
+      {
+        "path": "research/baseline/roles.json",
+        "sha256": "687198e1d73750ad29352269fae1fb497494b810d7ae27f56e6e121a8d0c7b2d"
+      },
+      {
+        "path": "research/baseline/scenarios.json",
+        "sha256": "0dfe1dcc401c2c3ec0a0a2afdc9984e2ea833c8d7b3cf4f87400e1f664831ead"
+      },
+      {
+        "path": "research/baseline/sources.json",
+        "sha256": "7f127122b8d15dc990b17aaa2d54edb55c7e5fdcbaa478fb6f85e58d3c0da8e8"
+      },
+      {
+        "path": "src/domain/engine.ts",
+        "sha256": "5a82f2c3311d5850066fc203ae8618504e23656f7915b893b8ae2471b2fa6cef"
+      },
+      {
+        "path": "src/domain/engine.worker.ts",
+        "sha256": "2051e8feed0deb61b9b044f848b79408b4958dfb33e97c09c03bea371f89959d"
+      },
+      {
+        "path": "src/domain/generated/helpers.js",
+        "sha256": "dc86f70c2fcfa6bb9aff315a018868bd96b11580fb596830f3c150a7afa30f21"
+      },
+      {
+        "path": "src/domain/generated/validators.d.ts",
+        "sha256": "30c001c0c0022e8d49b823af6c0403d62c7de9838cfa7b80035b96cc39c8b929"
+      },
+      {
+        "path": "src/domain/generated/validators.js",
+        "sha256": "cd6ec786dc1725318927d5751295e7f27a4bd3b989b870b807ee76af8737117c"
+      },
+      {
+        "path": "src/domain/history.ts",
+        "sha256": "00a99ed0ad2d95d30e10838f86c587e938743dd7bbb0f917aa07316c1be245d0"
+      },
+      {
+        "path": "src/domain/index.ts",
+        "sha256": "055e922dfc3b48901dff943f41274861fefd2dedee97c709adca7f35661911d5"
+      },
+      {
+        "path": "src/domain/projections.ts",
+        "sha256": "8a824369acd234827ce962f9187d450df50814b0fde8412a5d6a0df5593930eb"
+      },
+      {
+        "path": "src/domain/replay.ts",
+        "sha256": "cdc0e6b8034a12f6c0e4a8895b224ac97f733409089b768ef460f43590ee9035"
+      },
+      {
+        "path": "src/domain/resolver.ts",
+        "sha256": "f4429cf4cdcc8e16dade6963a7215d40d09e942af740d4f4d6ca3abca642053a"
+      },
+      {
+        "path": "src/domain/rules.ts",
+        "sha256": "8241b85b37d3aab2d3ed9fa1cd997cb529c8a6d4e99584ea9f6238f7993c8240"
+      },
+      {
+        "path": "src/domain/safety.ts",
+        "sha256": "85d820006e7cd3772a61d0272046aa681613a511f22ebeea89aba726342e50f9"
+      },
+      {
+        "path": "src/domain/targets.ts",
+        "sha256": "46fe3ac2e6bea5b0af30ecf66c5318d266742b9587f07fdc938d8dc7fe04e6be"
+      },
+      {
+        "path": "src/domain/types.ts",
+        "sha256": "8cbc794417fedcd1ddc28e51fb09bca19a14930c074f7849311ae2fcd8442e05"
+      },
+      {
+        "path": "src/domain/validation.ts",
+        "sha256": "fc7ccc52a41f739036139c1e0192ae37dd9ffa00ca37914f4b7f7f4578af2912"
+      },
+      {
+        "path": "src/storage/backup.ts",
+        "sha256": "ee7b7ad12ecedfa25a688d5142ac8c67616965d9d03e5f27fcf534007231fbbb"
+      },
+      {
+        "path": "src/storage/crypto.ts",
+        "sha256": "f5619db297c80a1ab1fa53f98af30b5c35fb8eb7ac4599bc65eb2efa425fc2dc"
+      },
+      {
+        "path": "src/storage/errors.ts",
+        "sha256": "16220d89f94e9b452cb6e856126827d7c997503fea6b2777cbdb05482f4ef897"
+      },
+      {
+        "path": "src/storage/index.ts",
+        "sha256": "110f610374113d8fef4b65cea9be0647a83b094d8cb3ba7c512e34af05065d73"
+      },
+      {
+        "path": "src/storage/json.ts",
+        "sha256": "d1856fe198c2c80adefb1212c8121d3db3c574ac3198130c84cfc750ec5b05ab"
+      },
+      {
+        "path": "src/storage/operation.ts",
+        "sha256": "1e4f0ddc8277786246f2630a68bc4b5bd7c690fbe2a7a934852ff20e4729e1a6"
+      },
+      {
+        "path": "src/storage/schema.ts",
+        "sha256": "0bd119f5c4902bfd638f74fa2feb197f2ac24355afff38c7862081e642c45e42"
+      },
+      {
+        "path": "src/storage/store.ts",
+        "sha256": "2c8be263130ad081d859ee7c2a162a39574928f72e92b4dae261d4ad41e5186b"
+      },
+      {
+        "path": "src/storage/types.ts",
+        "sha256": "0914eb47f5533e1b14112667e8c2aa4bc13bcf9cafd0bd5afb8b6105fd9b6990"
+      },
+      {
+        "path": "schemas/command.schema.json",
+        "sha256": "ce67e9ca054b8230b16e06e35ddcd7c238b1b48fa005ae01c4510212d70afe72"
+      },
+      {
+        "path": "schemas/create-game.schema.json",
+        "sha256": "e06003dec40f610b20f01b67b862b1c718baef367f65691a875363c2d8732109"
+      },
+      {
+        "path": "schemas/event.schema.json",
+        "sha256": "f21a1da2e25369decd12d8181b7daa775ed8b2617821358616d6db5c314871ef"
+      },
+      {
+        "path": "schemas/game.schema.json",
+        "sha256": "9a0375ecfe640f57d34b419d7377c2ee0d8a2956d6891d856e2ddb489d1f0ef9"
+      },
+      {
+        "path": "schemas/generate-validators.mjs",
+        "sha256": "7186d2db65ef426003b6e1a7d1caf784e1a7de032e42b032145f2468e442aa8f"
+      },
+      {
+        "path": "schemas/scenario.schema.json",
+        "sha256": "25b768da64162d984c9f4eb91f5bea127bab09be16a60ea9ba82f33a00ec53f0"
+      },
+      {
+        "path": "schemas/setup.schema.json",
+        "sha256": "a3d58a8d3e7bc539822493b547b4d2e3b2e7c35af56ae5006b6e13bfff0710f4"
+      }
+    ],
+    "provenanceAndRuleReferencesChecked": true,
+    "originalUnverifiedPanahbanRecordUnchanged": true
+  },
+  "build": {
+    "buildId": "661b90f7a436bb719ce2",
+    "essentialFiles": 44,
+    "essentialBytes": 2478393,
+    "buildLog": "quality/test-runs/dadestan-build.log"
+  },
+  "release": {
+    "publicReleaseAllowed": false,
+    "gateResult": "blocked as expected",
+    "committedCandidateListChanged": false,
+    "automaticScenarioCountAdded": 0
+  }
+}

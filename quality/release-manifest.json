@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "phase": "internal-development",
+  "publicReleaseAllowed": false,
+  "catalogCommitmentFinalized": false,
+  "features": [
+    {
+      "id": "F01",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F02",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F03",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json"
+      ],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F04",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F05",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json"
+      ],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F06",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json"
+      ],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F07",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F08",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F09",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F10",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F11",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F12",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F13",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F14",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F15",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F16",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F17",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F18",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F19",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F20",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F21",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F22",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F23",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F24",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F25",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F26",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F27",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F28",
+      "status": "pending",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ],
+      "implementationStatus": "partial"
+    },
+    {
+      "id": "F29",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "internal"
+    },
+    {
+      "id": "F30",
+      "status": "pending",
+      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
+      "implementationStatus": "partial"
+    }
+  ],
+  "validation": [
+    {
+      "id": "unit-domain",
+      "status": "passed",
+      "evidence": ["quality/test-runs/recovery-vitest.json"],
+      "verifiedAt": "2026-11-23T23:41:02Z"
+    },
+    {
+      "id": "unit-storage",
+      "status": "passed",
+      "evidence": ["quality/test-runs/recovery-vitest.json"],
+      "verifiedAt": "2026-11-23T23:41:02Z"
+    },
+    {
+      "id": "security-import",
+      "status": "partial",
+      "evidence": ["quality/feature-evidence.md", "quality/browser-evidence.md"]
+    },
+    {
+      "id": "privacy-projection",
+      "status": "partial",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "quality/browser-evidence.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json"
+      ]
+    },
+    {
+      "id": "offline-cold-browser",
+      "status": "partial",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "quality/browser-evidence.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ]
+    },
+    {
+      "id": "multi-tab-browser",
+      "status": "partial",
+      "evidence": ["quality/feature-evidence.md", "quality/browser-evidence.md"]
+    },
+    {
+      "id": "android-device",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "ios-device",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "desktop-matrix",
+      "status": "partial",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "quality/browser-evidence.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json",
+        "quality/loading-recovery-review-2026-11-23.md"
+      ]
+    },
+    {
+      "id": "accessibility-manual",
+      "status": "partial",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "quality/browser-evidence.md",
+        "quality/launch-cleanup-review-2026-11-23.md",
+        "quality/launch-cleanup-evidence.json",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ]
+    },
+    {
+      "id": "performance-100",
+      "status": "partial",
+      "evidence": ["quality/feature-evidence.md", "quality/browser-evidence.md"]
+    },
+    {
+      "id": "moderator-study",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "novice-study",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "source-rules-review",
+      "status": "partial",
+      "evidence": [
+        "quality/feature-evidence.md",
+        "quality/browser-evidence.md",
+        "quality/scenario-research-review-2026-11-23.md",
+        "quality/scenario-research-evidence-2026-11-23.json"
+      ]
+    },
+    {
+      "id": "github-pages-path",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "github-pages-url",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "checkpointDate": "2026-11-23",
+  "offlineBuildId": "8035aeacb27fffb761cf"
+}

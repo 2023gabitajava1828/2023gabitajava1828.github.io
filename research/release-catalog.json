@@ -1,0 +1,627 @@
+{
+  "format": "mafia-research-release-catalog/1",
+  "createdAt": "2026-11-23",
+  "updatedAt": "2026-11-23",
+  "finalized": false,
+  "purpose": "فهرست تصمیم مشروط انتشار؛ نه بسته داده اجرایی و نه تعهد عمومی تعداد",
+  "publicScenarioCountCommitment": null,
+  "runtimeSupportCountCommitment": null,
+  "baselineChanged": false,
+  "priorEvidenceFiles": [
+    "research/research_delta.json",
+    "research/dossiers/onuww-base.json",
+    "research/dossiers/ayaw-looney-base.json"
+  ],
+  "levels": {
+    "L1": "هویت سناریو/نسخه با منبع اولیه قابل انتساب شناسایی شده؛ این سطح به معنای خواندن یا کامل بودن قواعد نیست.",
+    "L2": "قواعد و راهنمای کامل همان نسخه؛ همه موارد لازم برای اجرای گرداننده مشخص.",
+    "L3": "اعتبارسنجی مستقل قواعد/استثناها و مثال‌های همان نسخه انجام شده.",
+    "L4": "اجرای خودکار همان نسخه با Golden Test مستقل انجام و قبول شده.",
+    "L0": "سرنخ پژوهشی بدون هویت اولیه کافی؛ خارج از کاتالوگ آماده اجرا."
+  },
+  "levelPolicy": "خواندن کامل منبع، پرشدن فرم۲۰فیلدی، قبولی schema و قابلیت primitive موتور به‌تنهایی سطح L2/L3/L4 ایجاد نمی‌کنند. L2 راهنمای کامل همان پروفایل؛ L3 بازبینی قواعد/نمونه‌ها؛ L4 اجرای خودکار همان محدوده با oracle مستقل.",
+  "approvalGates": [
+    {
+      "id": "G01",
+      "gate": "نسخه/دامنه و منابع اولیه pinned؛ اختلاف بدون ادغام پنهان"
+    },
+    {
+      "id": "G02",
+      "gate": "راهنمای کامل پروفایل انتخابی و قرارداد محلی صریح در موارد لازم"
+    },
+    {
+      "id": "G03",
+      "gate": "بازبینی مستقل قواعد و تمرین با گردانندگان انسانی؛ ثبت نتیجه"
+    },
+    {
+      "id": "G04",
+      "gate": "برای خودکار: Golden Test مستقل، استثناها، محرمانگی و بازیابی"
+    },
+    {
+      "id": "G05",
+      "gate": "مجوز و انتساب متن/تصویر، جدا از قابل مشاهده بودن منبع؛ دارایی بدون مجوز وارد نشود"
+    },
+    {
+      "id": "G06",
+      "gate": "تایید صریح release scope و تست نسخه واقعی برنامه"
+    }
+  ],
+  "candidates": [
+    {
+      "candidateId": "plotkin-werewolf-web-observed-2026-11-23",
+      "baselineResearchIds": ["ww_plotkin"],
+      "versionBasis": "بخش قواعد پایه صفحه Plotkin در مشاهده ۲۰۲۶/۱۱/۲۳؛ گونه‌های Possible Variations خارج از این نسخه",
+      "rulesEditionEstablished": "observed_source_text_no_numbered_edition",
+      "proposedLabel": "Werewolf ، Andrew Plotkin base web text, observed 2026-11-23",
+      "current": {
+        "researchLevel": "L1",
+        "statementFa": "L1 با متن پایه خوانده‌شده؛ راهنمای داخلی کامل و اعتبارسنجی مستقل هنوز ساخته نشده",
+        "executableDefinition": false,
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "statementFa": "L2 سپس L3؛ L4 فقط پس از Golden Test همان قواعد",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q28", "Q34"],
+      "decisionFa": "نخستین نامزد تکمیل پرونده، بدون وعده خودکار بودن فعلی",
+      "sourceRefs": [
+        {
+          "id": "C21",
+          "url": "https://eblong.com/zarf/werewolf.html",
+          "title": "Werewolf",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن خوانده شد"
+        },
+        {
+          "id": "D09",
+          "url": "https://eblong.com/zarf/werewolf.html",
+          "title": "Werewolf ، The Rules",
+          "accessedAt": "2026-11-23",
+          "accessType": "متن منبع اصلی بازخوانی شد"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      }
+    },
+    {
+      "candidateId": "onuw-bezier-english-base-rulebook-3ed5be0765f5",
+      "baselineResearchIds": ["onuw_base_2015"],
+      "versionBasis": "فایل rulebook اصلی hash3ed5be… و starter hash16b053…؛ تاریخ ویرایش رسمی نامعلوم، گسترش‌ها خارج‌اند.",
+      "rulesEditionEstablished": "artifact_pinned_official_edition_date_unknown",
+      "proposedLabel": "One Night Ultimate Werewolf ، Bezier English base, pinned publisher files",
+      "current": {
+        "researchLevel": "L1 with fully read primary files and structured guide draft",
+        "statementFa": "۲۰فیلد و نقش‌های پایه ثبت‌اند؛ تعارض‌ها و تفسیرهای ترکیبی بازند.",
+        "executableDefinition": false,
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "level": "L2 then L3 after scoped independent review",
+        "starterScope": "starter presets 3/4/5 from publisher guide",
+        "fullBaseCondition": "Open issues O01–O07 must be resolved or explicitly scoped as documented manual decisions.",
+        "automaticLevel": "L4 only for exact supported mechanics after source-specific independent Golden Tests; not promised",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q29", "Q31", "Q34"],
+      "decisionFa": "بسته‌های الحاقی و ترکیب‌های مبهم از عنوان نسخه پایه نتیجه‌گیری نشوند",
+      "sourceRefs": [
+        {
+          "id": "ONUW-S01",
+          "url": "https://beziergames.com/products/one-night-ultimate-werewolf",
+          "title": "One Night Ultimate Werewolf ، Bezier Games",
+          "accessedAt": "2026-11-23",
+          "accessType": "web_text_read",
+          "sha256": null
+        },
+        {
+          "id": "ONUW-S02",
+          "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_rules-updated_for_BGG.pdf?337=",
+          "title": "One Night Ultimate Werewolf ، publisher base role rulebook",
+          "accessedAt": "2026-11-23",
+          "accessType": "public_pdf_download_and_all_pages_visually_read",
+          "sha256": "3ed5be0765f50779139a4cec7dd765ded77a1d68cc6473c919375b9a067986a4"
+        },
+        {
+          "id": "ONUW-S03",
+          "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_Getting_Started_for_BGG.pdf?v=1687188092",
+          "title": "One Night Ultimate Werewolf ، Getting Started Guide",
+          "accessedAt": "2026-11-23",
+          "accessType": "public_pdf_download_and_all_pages_visually_read",
+          "sha256": "16b053afb9243aa15b2f1c59078acb6522983300f426648b11e982e63c7895ed"
+        },
+        {
+          "id": "ONUW-S04",
+          "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_Online_Narration.pdf?v=1665571388",
+          "title": "Narration for One Night Ultimate Werewolf roles",
+          "accessedAt": "2026-11-23",
+          "accessType": "public_pdf_download_and_all_pages_visually_read",
+          "sha256": "0f6f1037aba67581cb9d30afead6d6423e744c3e98b585109b017c78bbbd381b"
+        },
+        {
+          "id": "ONUW-S05",
+          "url": "https://cdn.shopify.com/s/files/1/0740/4855/files/Wake_Order_5.0.pdf?38=",
+          "title": "Complete Wake Order List ، Wake_Order_5.0",
+          "accessedAt": "2026-11-23",
+          "accessType": "public_pdf_download_and_all_pages_visually_read",
+          "sha256": "5e6797011c61ffdd2d74cd082b05397ed8fcca391ee255624ff17cdbe8f89989"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      },
+      "dossier": "research/dossiers/onuww-base.json",
+      "blockerIssueIds": ["O01", "O02", "O03", "O04", "O05", "O06", "O07"]
+    },
+    {
+      "candidateId": "mafia-persian-classic10-source-observed-2026-11-23",
+      "baselineResearchIds": ["fa_classic_mp10"],
+      "versionBasis": "نسخه توصیف‌شده بات، نه کلاسیک جهانی",
+      "rulesEditionEstablished": "publisher_specific_description_not_global_classic",
+      "proposedLabel": "کلاسیک ده‌نفره ، شرح Mafia Persian در منابع ثبت‌شده",
+      "current": {
+        "researchLevel": "L1",
+        "statementFa": "L1 و قواعد جزئی",
+        "executableDefinition": false,
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "statementFa": "L2 پس از بستن Q01؛ L3/L4 وابسته به اعتبارسنجی و آزمون",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q01", "Q34"],
+      "decisionFa": "نامزد فارسی کم‌دامنه‌تر برای تکمیل؛ وضعیت فعلی کامل نیست",
+      "sourceRefs": [
+        {
+          "id": "P01",
+          "url": "https://t.me/s/mafia_persian_ch",
+          "title": "مافیا پرشین، کانال رسمی",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن خوانده شد"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      }
+    },
+    {
+      "candidateId": "doncomplex-capo-teaching-2024-10-21",
+      "baselineResearchIds": ["fa_capo"],
+      "versionBasis": "همان رویداد آموزشی ۲۰۲۴؛ نسخه فیلم‌نت ۲۰۲۵ و نسخه رفقا پرونده‌های مستقل تا اثبات همسانی",
+      "rulesEditionEstablished": false,
+      "proposedLabel": "کاپو ، آموزش Don Complex منتشرشده 2024-10-21",
+      "current": {
+        "researchLevel": "L1",
+        "statementFa": "L1، هویت/منبع؛ قواعد ویدیو خوانده نشده",
+        "executableDefinition": false,
+        "independentGoldenTests": false,
+        "metadataOnly": true
+      },
+      "conditionalTarget": {
+        "statementFa": "L2 فقط پس از استخراج زمان‌دار، بررسی نسخه و نمونه داوری؛ L4 اکنون قابل تعهد نیست",
+        "approved": false,
+        "requiredBeforeGuide": "محتوای آموزش/رونوشت زمان‌دار، ترکیب، رأی، برد و استثناهای همان نسخه خوانده و بررسی شود."
+      },
+      "blockerQuestionIds": ["Q05", "Q34"],
+      "decisionFa": "تعهد فعلی فقط رکورد پژوهشی؛ اطمینان منبع با اطمینان قواعد اشتباه نشود",
+      "sourceRefs": [
+        {
+          "id": "D01",
+          "url": "https://www.youtube.com/watch?v=LhuB7gyFAaI",
+          "title": "ایونت دعوتی / آموزشی سناریو کاپو",
+          "accessedAt": "2026-11-23",
+          "accessType": "metadata عمومی صفحه و توضیحات؛ محتوای صوتی/تصویری و رونوشت خوانده نشده"
+        },
+        {
+          "id": "D02",
+          "url": "https://t.me/s/Doncafe_mafia?before=2146",
+          "title": "اعلان آموزش کاپو در کانال دن‌کامپلکس",
+          "accessedAt": "2026-11-23",
+          "accessType": "متن صفحه عمومی خوانده شد"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      }
+    },
+    {
+      "candidateId": "legendary-mythic12-primary-roster-observed-2026-11-23",
+      "baselineResearchIds": ["fa_mythic12"],
+      "versionBasis": "فهرست ۱۲نفره سایت سازنده؛ قواعد آموزشی مافیاپرشین نسبت ثانویه دارند",
+      "rulesEditionEstablished": false,
+      "proposedLabel": "میتیک ۱۲نفره ، فهرست Legendary در مشاهده ثبت‌شده",
+      "current": {
+        "researchLevel": "L1",
+        "statementFa": "L1 با نقش‌های شناسایی‌شده و شرح جزئی ثانویه",
+        "executableDefinition": false,
+        "independentGoldenTests": false,
+        "primaryRosterSecondaryMechanics": true
+      },
+      "conditionalTarget": {
+        "statementFa": "L2 پس از قاعده‌نامه اصلی/تطبیق نقش‌به‌نقش؛ سپس L3 و آزمون",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q13", "Q34"],
+      "decisionFa": "قواعد ثانویه با برچسب روشن؛ هم‌نامی مجوز ادغام با ده‌نفره نیست",
+      "sourceRefs": [
+        {
+          "id": "P18a",
+          "url": "https://mafialegendary.com/scenarios/%D9%85%DB%8C%D8%AA%DB%8C%DA%A9",
+          "title": "لجندری، میتیک",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "فهرست نقش خوانده شد؛ خود سایت شرح توانایی را آتی می‌نامد"
+        },
+        {
+          "id": "P10",
+          "url": "https://tgmafia.com/mafia-game/mafia-scenario/mythic/",
+          "title": "میتیک مافیا پرشین",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن خوانده شد؛ بازخوانی مستقیم عمومی با urllib در ۲۰۲۶/۱۱/۲۳ موفق؛ ابزار وب در تلاش دوم timeout"
+        },
+        {
+          "id": "S08",
+          "url": "https://github.com/mafia-guys/Mythic",
+          "title": "مخزن Mythic جامعه",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن مخزن خوانده شد"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      }
+    },
+    {
+      "candidateId": "legendary-mythic10-tournament-2026-07-22",
+      "baselineResearchIds": ["fa_mythic10"],
+      "versionBasis": "شرح رسمی ویدیوی تورنمنت؛ این تاریخ، تاریخ نسخه قواعد نیست",
+      "rulesEditionEstablished": false,
+      "proposedLabel": "میتیک ۱۰نفره ، اعلان تورنمنت Legendary 2026",
+      "current": {
+        "researchLevel": "L1",
+        "statementFa": "L1 فقط هویت و تعداد اعلام‌شده",
+        "executableDefinition": false,
+        "independentGoldenTests": false,
+        "metadataOnly": true
+      },
+      "conditionalTarget": {
+        "statementFa": "سطح هدف تا استخراج دک و قواعد قابل تثبیت نیست",
+        "approved": false,
+        "requiredBeforeGuide": "تثبیت دک و نسخه قواعد؛ تاریخ ویدیو جای تاریخ ویرایش نیست."
+      },
+      "blockerQuestionIds": ["Q14", "Q34"],
+      "decisionFa": "به‌عنوان سناریوی آماده اجرا یا خودکار منتشر نشود",
+      "sourceRefs": [
+        {
+          "id": "P19",
+          "url": "https://www.youtube.com/watch?v=65isyU7BgIA",
+          "title": "لجندری، میتیک ۱۰",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "توضیحات ویدیو؛ رونوشت بررسی نشده"
+        },
+        {
+          "id": "D07",
+          "url": "https://www.youtube.com/watch?v=65isyU7BgIA",
+          "title": "تورنمنت میتیک، گروه دوم، نیمه‌نهایی اول",
+          "accessedAt": "2026-11-23",
+          "accessType": "metadata و description عمومی؛ رونوشت و بازی مشاهده نشد"
+        },
+        {
+          "id": "D08",
+          "url": "https://www.youtube.com/watch?v=E0MEA2l60p8",
+          "title": "تورنمنت میتیک، گروه دوم، نیمه‌نهایی دوم",
+          "accessedAt": "2026-11-23",
+          "accessType": "نتیجه جست‌وجو شامل title/author/description؛ ویدیو مشاهده نشد"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      }
+    },
+    {
+      "candidateId": "mafia-persian-bazpors-historical-post919",
+      "baselineResearchIds": ["fa_bazpors"],
+      "versionBasis": "اصلاح تاریخی پست ۹۱۹ جدا از متن متغیر وب؛ همسانی نسخه فعلی نامعلوم",
+      "rulesEditionEstablished": "historical_correction_only_full_version_unpinned",
+      "proposedLabel": "بازپرس ، گونه تاریخی Mafia Persian، پست 919",
+      "current": {
+        "researchLevel": "L1",
+        "statementFa": "L1 با محدودیت هدف مستند در همان پست",
+        "executableDefinition": false,
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "statementFa": "L2 پس از تثبیت نسخه، دک و زمان خرید؛ سپس آزمون",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q09", "Q34"],
+      "decisionFa": "دو منبع تاریخی/فعلی در یک نسخه اجرایی آمیخته نشوند",
+      "sourceRefs": [
+        {
+          "id": "P08",
+          "url": "https://tgmafia.com/mafia-game/mafia-scenario/bazpors/",
+          "title": "بازپرس مافیا پرشین",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن خوانده شد؛ بازخوانی مستقیم عمومی با urllib در ۲۰۲۶/۱۱/۲۳ موفق؛ ابزار وب در تلاش دوم timeout"
+        },
+        {
+          "id": "D06",
+          "url": "https://t.me/mafia_persian_ch/919",
+          "title": "افزودن و اصلاح بازپرس در مافیاپرشین",
+          "accessedAt": "2026-11-23",
+          "accessType": "متن عمومی پست در نمای کانال؛ مقصد پایدار پست با click تعیین شد"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      }
+    },
+    {
+      "candidateId": "ayaw-looney-english-pdf-8bcdfcfd56f8",
+      "baselineResearchIds": ["ayaw_looney"],
+      "proposedLabel": "Are You A Werewolf? ، Looney Labs English base, pinned rule sheet",
+      "versionBasis": "PDF ناشر با SHA256 8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26؛ تاریخ رسمی ویرایش نامعلوم.",
+      "rulesEditionEstablished": "artifact_pinned_official_edition_date_unknown",
+      "dossier": "research/dossiers/ayaw-looney-base.json",
+      "current": {
+        "researchLevel": "L1 with fully read primary rulebook and structured guide draft",
+        "limitedIndependentEvidenceReview": true,
+        "humanModeratorReview": false,
+        "executableDefinition": false,
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "level": "L2 after explicit profile and independent review; L3 after rule-example validation",
+        "automaticLevel": "not_committed",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q30", "Q34"],
+      "blockerIssueIds": ["O01", "O02", "O03", "O04", "O05"],
+      "decisionFa": "نامزد راهنمای کم‌دامنه؛ گزینه‌های توصیه‌ای را جدا نگه دارد. انتخاب پنهان قواعد رأی و زمان‌بندی، رفع ابهام محسوب نمی‌شود.",
+      "sourceRefs": [
+        {
+          "id": "AYAW-S01",
+          "url": "https://www.looneylabs.com/lit/rules/are-you-werewolf-rules",
+          "title": "Are You A Werewolf? Rules ، Looney Labs",
+          "accessedAt": "2026-11-23",
+          "accessType": "web_text_read",
+          "sha256": null
+        },
+        {
+          "id": "AYAW-S02",
+          "url": "https://www.looneylabs.com/sites/default/files/literature/AYAW-Rules.pdf",
+          "title": "AYAW-Rules.pdf ، English publisher rule sheet",
+          "accessedAt": "2026-11-23",
+          "accessType": "public_pdf_download_and_all_pages_visually_read",
+          "sha256": "8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26"
+        },
+        {
+          "id": "AYAW-S03",
+          "url": "https://www.looneylabs.com/games/werewolf",
+          "title": "Are you a Werewolf? ، Looney Labs product page",
+          "accessedAt": "2026-11-23",
+          "accessType": "web_text_read",
+          "sha256": null
+        },
+        {
+          "id": "AYAW-S04",
+          "url": "https://faq.looneylabs.com/other-card-board-games/ayaw",
+          "title": "Are You A Werewolf FAQ ، Looney Labs",
+          "accessedAt": "2026-11-23",
+          "accessType": "web_text_read_after_initial_502_retry",
+          "sha256": null
+        },
+        {
+          "id": "AYAW-S05",
+          "url": "https://www.wunderland.com/LooneyLabs/Werewolf/",
+          "title": "The Official Are You A Werewolf? Home Page ، Wunderland",
+          "accessedAt": "2026-11-23",
+          "accessType": "web_text_read",
+          "sha256": null
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "PDF و تصویر ناشر در bundle نیستند؛ نمایش خلاصه مستقل و ارجاع، ادعای مجوز ترجمه/آرت نیست."
+      }
+    }
+  ],
+  "researchQueues": [
+    {
+      "candidateId": "zodiac-publisher-edition-unresolved",
+      "baselineResearchIds": ["fa_zodiac"],
+      "versionBasis": "فصل/ویرایش سازنده هنوز تثبیت نشده؛ این کلید صف پژوهش است و نسخه محصول نیست",
+      "rulesEditionEstablished": false,
+      "proposedLabel": "zodiac-publisher-edition-unresolved",
+      "current": {
+        "researchLevel": "L1",
+        "statementFa": "L1 و چند تفسیر ناسازگار",
+        "executableDefinition": false,
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "statementFa": "تا تعیین مرجع و حل اختلاف، هدف اجرای خودکار قابل تعهد نیست",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q03", "Q34"],
+      "decisionFa": "پیروزی مستقل و اثر تفنگ از تفسیر انتخابی پنهان ساخته نشود",
+      "sourceRefs": [
+        {
+          "id": "P06",
+          "url": "https://tgmafia.com/mafia-game/mafia-scenario/zodiac/",
+          "title": "زودیاک مافیا پرشین",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن خوانده شد؛ بازخوانی مستقیم عمومی با urllib در ۲۰۲۶/۱۱/۲۳ موفق؛ ابزار وب در تلاش دوم timeout"
+        },
+        {
+          "id": "P22",
+          "url": "https://t.me/s/filimo?before=15523",
+          "title": "فیلیمو، زودیاک ۲",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن اعلان"
+        },
+        {
+          "id": "S03a",
+          "url": "https://whiteshow.online/scenarios/zodiac",
+          "title": "WhiteShow، زودیاک",
+          "accessedAt": "2026-11-23T00:00:00",
+          "accessType": "متن نمایه/شرح"
+        },
+        {
+          "id": "D10",
+          "url": "https://mafia.farid.one/scenario-zodiac",
+          "title": "سناریو زودیاک ، اپ مافیا",
+          "accessedAt": "2026-11-23",
+          "accessType": "متن صفحه و پرسش‌ها خوانده شد"
+        },
+        {
+          "id": "D11",
+          "url": "https://vigiato.net/p/452575",
+          "title": "آموزش بازی مافیا زودیاک",
+          "accessedAt": "2026-11-23",
+          "accessType": "متن نتیجه جست‌وجو با بخش شرایط برد و کی‌آس"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "خلاصه مستقل قواعد با ارجاع؛ متن/تصویر ناشر از دسترسی عمومی مجوز نمی‌گیرد."
+      },
+      "queueReason": "مرجع نسخه قواعد هنوز احراز نشده؛ این رکورد تعهد نسخه یا محصول آماده نیست."
+    },
+    {
+      "candidateId": "dadestan-club-lahijan-user-transcription-2026-11-23",
+      "baselineResearchIds": [],
+      "researchIds": ["fa_dadestan_club_lahijan"],
+      "versionBasis": "رونویسی یازده تصویر ارائه‌شده کاربر؛ نسخه ناشر نامعلوم و recordRevision=2 صرفا ویرایش پرونده محلی است.",
+      "rulesEditionEstablished": false,
+      "proposedLabel": "دادستان، نام درج‌شده CLUB LAHIJAN",
+      "current": {
+        "researchLevel": "L0",
+        "statementFa": "قواعد جزئی از رونویسی کاربر؛ منبع اولیه مستقل احراز نشده",
+        "executableDefinition": false,
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "statementFa": "پس از دسترسی به منبع اصلی، تثبیت نسخه و رفع ابهام‌ها تعیین می‌شود؛ اجرای خودکار تعهد نشده است.",
+        "approved": false
+      },
+      "dossier": "research/dossiers/dadestan-club-lahijan.json",
+      "blockerQuestionIds": [
+        "CLD-O01",
+        "CLD-O02",
+        "CLD-O03",
+        "CLD-O04",
+        "CLD-O05",
+        "CLD-O06",
+        "CLD-O07",
+        "CLD-O08",
+        "CLD-O09",
+        "CLD-O10",
+        "CLD-O11",
+        "CLD-O12",
+        "CLD-O13",
+        "CLD-O14",
+        "CLD-O15",
+        "CLD-O16",
+        "CLD-O17",
+        "CLD-O18",
+        "CLD-O19",
+        "CLD-O20"
+      ],
+      "sourceRefs": [
+        {
+          "id": "CLD-S01",
+          "url": "",
+          "title": "رونویسی کاربر از تصاویر دادستان CLUB LAHIJAN",
+          "accessedAt": "2026-11-23",
+          "accessType": "متن ارائه‌شده خوانده شد؛ تصاویر اصلی مشاهده نشده‌اند"
+        },
+        {
+          "id": "USR-PANAHBAN-20261123",
+          "url": "",
+          "title": "تصریح کاربر درباره یکی بودن نام مورد نظر پناهبان و دادستان",
+          "accessedAt": "2026-11-23",
+          "accessType": "پیام مستقیم کاربر؛ تایید هویت مورد نظر، بدون تایید قواعد"
+        }
+      ],
+      "releaseApproved": false,
+      "queueReason": "افزودن به کاتالوگ به درخواست کاربر؛ فهرست تعهد هشت نامزد قبلی تغییر نمی‌کند.",
+      "decisionFa": "نام احتمالی پناهبان با تصریح کاربر به همین پرونده ارجاع داده شد و مدخل مستقل حذف شد؛ نقش پناه‌بان حفظ شده است. شرط برد، نصاب، تقدم اثر و نسبت روایت‌های دیگر هنوز نباید حدس زده شوند.",
+      "currentReview": "research/scenario-questions.generated.md"
+    }
+  ],
+  "unverifiedIdentities": [
+    {
+      "name": "Coolly Teacher",
+      "identityVerified": false,
+      "baselineQuestionId": "Q24",
+      "status": "unresolved_no_new_verifiable_identifier",
+      "catalogEligibility": "discovery record only; no rules or creator invented",
+      "needed": "لینک مستقیم، تصویر یا شناسه انتساب‌پذیر؛ عدم یافتن اثبات نبودن نیست."
+    }
+  ],
+  "projectReferences": [
+    {
+      "id": "moderator-workshop",
+      "version": "1.0.0",
+      "provenance": "project-reference",
+      "ruleSource": "docs/workshop-rules.md",
+      "researchLevel": "not_applicable_to_external_research_catalog",
+      "executionScope": "night sequential; day manual; explicit finish",
+      "tests": "tests/scenarios/workshop.test.ts ، 25 targeted tests passed on 2026-11-23",
+      "notClaims": [
+        "official external scenario",
+        "balanced",
+        "automatic day voting",
+        "whole-game external Golden certification"
+      ],
+      "countsTowardResearchedScenarioPromise": false
+    }
+  ],
+  "prohibitedClaims": [
+    "all named scenarios complete",
+    "guaranteed scenario count for public release",
+    "publisher rulebook accessibility grants republication rights",
+    "source identity means source rules were read",
+    "simulator/schema validation equals Golden Test",
+    "approved platform development means this release scope is finalized"
+  ],
+  "nextReview": "تعیین پروفایل و بستن موانع نامزدها؛ بازنگری catalog با شواهد جدید، بدون بازنویسی baseline.",
+  "identityResolutions": [
+    {
+      "name": "پناهبان",
+      "retiredResearchId": "unknown_panahban",
+      "replacementResearchId": "fa_dadestan_club_lahijan",
+      "basis": "user-clarification",
+      "sourceId": "USR-PANAHBAN-20261123",
+      "baselineQuestionId": "Q25",
+      "status": "resolved_user_intent",
+      "decisionFa": "کاربر تصریح کرد نام مورد نظر او همان سناریوی دادستان است. مدخل مستقل حذف شد و نقش پناه‌بان دادستان باقی ماند. این تصمیم، قواعد یا انتساب ناشر را تایید نمی‌کند."
+    }
+  ]
+}

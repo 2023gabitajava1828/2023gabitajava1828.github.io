@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mafia-platform@0.1.0-internal check:assets
+> node scripts/check-assets.mjs
+
+Verified 40 local assets and hashes; no external HTML/CSS asset references.

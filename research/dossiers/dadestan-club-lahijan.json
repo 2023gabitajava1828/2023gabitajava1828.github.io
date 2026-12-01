@@ -1,0 +1,2146 @@
+{
+  "dossierFormat": "research-dossier/1",
+  "dossierId": "dadestan-club-lahijan",
+  "createdAt": "2026-11-23",
+  "lastUpdatedAt": "2026-11-23",
+  "language": "fa",
+  "purpose": "افزودن داده پژوهشی از رونویسی کاربر؛ بسته سناریوی اجرایی نیست",
+  "scenarioIdBaseline": "fa_dadestan_club_lahijan",
+  "scenarioName": "دادستان / Prosecutor Scenario، CLUB LAHIJAN",
+  "recordRevision": 2,
+  "publishedEdition": null,
+  "editionDate": null,
+  "editionDateReason": "لینک، تاریخ و شماره نسخه منتشرشده ارائه نشده‌اند. recordRevision=2 شماره ویرایش محلی این پرونده است و نسخه ناشر نیست.",
+  "official": false,
+  "runtimeScenarioDefinitionCreated": false,
+  "automaticSupport": false,
+  "sourcePolicy": "منبع CLD-S01 فقط رونویسی کاربر است. اصل تصاویر مشاهده نشده؛ شماره تصویر در ارجاع‌ها محل متن ارسالی است. نام CLUB LAHIJAN در متن وجود دارد، ولی طراح و ناشر مستقل احراز نشده‌اند.",
+  "identityBoundary": "کاربر در ۲۰۲۶-۱۱-۲۳ تصریح کرد منظورش از نام قبلی پناهبان همین سناریوی دادستان است. مدخل مستقل قبلی از کاتالوگ جاری حذف شد. نقش پناه‌بان در تصویر ۶ حفظ می‌شود. این توضیح، قوانین نامشخص یا رابطه نسخه CLUB LAHIJAN با روایت‌های دیگر را تایید نمی‌کند. [USR-PANAHBAN-20261123]",
+  "copyrightPolicy": "فقط متن ارائه‌شده کاربر و شرح تحریری قواعد نگهداری می‌شود. هیچ تصویر، نشان یا طراحی کارت ناشر وارد خروجی نشده؛ مجوز دارایی‌های اصلی از دسترسی به رونویسی استنباط نمی‌شود.",
+  "twentyFields": [
+    {
+      "fieldNumber": 1,
+      "fieldKey": "names",
+      "titleFa": "نام‌ها",
+      "status": "supplied_names_original_unverified",
+      "data": {
+        "name": "دادستان",
+        "nameEn": "PROSECUTOR SCENARIO",
+        "aliases": ["Prosecutor", "دادستان CLUB LAHIJAN"],
+        "faNameIsOfficial": false
+      },
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 1 از ۱۱",
+          "slide": 1
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 11 از ۱۱",
+          "slide": 11
+        }
+      ]
+    },
+    {
+      "fieldNumber": 2,
+      "fieldKey": "creator_publisher",
+      "titleFa": "سازنده و ناشر",
+      "status": "branding_only_creator_unverified",
+      "data": {
+        "publisher": "CLUB LAHIJAN؛ فقط نام درج‌شده در متن",
+        "designers": null,
+        "official": false
+      },
+      "openIssueIds": ["CLD-O20"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 1 از ۱۱",
+          "slide": 1
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 11 از ۱۱",
+          "slide": 11
+        }
+      ]
+    },
+    {
+      "fieldNumber": 3,
+      "fieldKey": "sources_dates",
+      "titleFa": "منابع و تاریخ‌ها",
+      "status": "user_transcription_no_original_url",
+      "data": {
+        "sourceIds": ["CLD-S01"],
+        "sourceRead": "رونویسی کاربر از تصاویر؛ اصل تصاویر دیده نشده",
+        "publicationDate": null,
+        "url": "",
+        "accessedAt": "2026-11-23",
+        "originalImagesViewed": false
+      },
+      "openIssueIds": ["CLD-O20"]
+    },
+    {
+      "fieldNumber": 4,
+      "fieldKey": "versions_differences",
+      "titleFa": "نسخه و تفاوت‌ها",
+      "status": "published_edition_unknown",
+      "data": {
+        "officialEditionNumber": null,
+        "recordRevision": 2,
+        "recordRevisionIsPublisherVersion": false,
+        "versionsCompared": []
+      },
+      "openIssueIds": ["CLD-O20"]
+    },
+    {
+      "fieldNumber": 5,
+      "fieldKey": "player_counts_compositions",
+      "titleFa": "تعداد و ترکیب",
+      "status": "team_totals_explicit_roster_counts_reconstructed",
+      "data": {
+        "players": 10,
+        "teams": {
+          "مافیا": 3,
+          "شهروند": 7
+        },
+        "distinctRoleTypes": 9,
+        "cards": [
+          {
+            "id": "CLD-R01",
+            "name": "رئیس مافیا",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          },
+          {
+            "id": "CLD-R02",
+            "name": "نابودگر",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          },
+          {
+            "id": "CLD-R03",
+            "name": "تردست",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          },
+          {
+            "id": "CLD-R04",
+            "name": "کارآگاه",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          },
+          {
+            "id": "CLD-R05",
+            "name": "پناه‌بان",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          },
+          {
+            "id": "CLD-R06",
+            "name": "تک‌تیرانداز",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          },
+          {
+            "id": "CLD-R07",
+            "name": "دکتر",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          },
+          {
+            "id": "CLD-R08",
+            "name": "شهروند ساده",
+            "cards": 2,
+            "countEvidence": "explicit_two_citizens"
+          },
+          {
+            "id": "CLD-R09",
+            "name": "دادستان",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+          }
+        ],
+        "compositionFormulaIsEditorialArithmetic": true,
+        "moderatorIncludedExplicitly": null,
+        "standardPresetTablePublished": false
+      },
+      "ruleIds": ["CLD-Q01", "CLD-Q31"],
+      "noteFa": "عدد ۱۰ حاصل جمع ۳ و ۷ است؛ تک‌نسخه بودن هشت نقش دیگر از حضور نقش‌ها و جمع تیم‌ها بازسازی شده. فقط تعداد دو شهروند ساده جداگانه صریح است."
+    },
+    {
+      "fieldNumber": 6,
+      "fieldKey": "roles_teams_abilities",
+      "titleFa": "نقش‌ها، تیم و توانایی",
+      "status": "descriptive_roles_partial_rules",
+      "data": {
+        "roles": [
+          {
+            "id": "CLD-R01",
+            "name": "رئیس مافیا",
+            "nameEn": "MAFIA BOSS",
+            "team": "مافیا",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "تصمیم نهایی شات شب؛ استعلام منفی کارآگاه؛ مصونیت از تک‌تیرانداز. [CLD-S01، تصاویر ۲ و ۳]",
+            "ruleIds": ["CLD-Q02", "CLD-Q03", "CLD-Q04"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 2 از ۱۱",
+                "slide": 2
+              },
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 3 از ۱۱",
+                "slide": 3
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R02",
+            "name": "نابودگر",
+            "nameEn": "DESTROYER",
+            "team": "مافیا",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "هر شب حدس نقش یک نفر؛ حدس درست با لایک گرداننده و خروج نابودگر و هدف در روز بعد همراه است؛ شهروند ساده نیز قابل حدس است. [CLD-S01، تصویر ۴]",
+            "ruleIds": ["CLD-Q05", "CLD-Q06", "CLD-Q07", "CLD-Q08", "CLD-Q09"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 2 از ۱۱",
+                "slide": 2
+              },
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 4 از ۱۱",
+                "slide": 4
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R03",
+            "name": "تردست",
+            "nameEn": "TRICKSTER",
+            "team": "مافیا",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "دستکاری استعلام هر شب با منع هدف تکراری در دو شب متوالی؛ امان‌نامه پس از دادستان، بدون امکان امان‌دادن به خود. [CLD-S01، تصویر ۵]",
+            "ruleIds": ["CLD-Q10", "CLD-Q11", "CLD-Q12", "CLD-Q13", "CLD-Q14", "CLD-Q15", "CLD-Q16"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 2 از ۱۱",
+                "slide": 2
+              },
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 5 از ۱۱",
+                "slide": 5
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R04",
+            "name": "کارآگاه",
+            "nameEn": "DETECTIVE",
+            "team": "شهروند",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "هر شب استعلام یک نفر؛ نتیجه طبق شرح عمومی تصویر ۶، همراه با استثناهای رئیس و تردست. [CLD-S01، تصاویر ۳، ۵ و ۶]",
+            "ruleIds": ["CLD-Q17", "CLD-Q18", "CLD-Q03", "CLD-Q11", "CLD-Q12"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 6 از ۱۱",
+                "slide": 6
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R05",
+            "name": "پناه‌بان",
+            "nameEn": "GUARDIAN",
+            "team": "شهروند",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "پیش از مافیا بیدار می‌شود؛ یک بار به دیگری پناه پیشنهاد می‌کند؛ پذیرش با هدف است، توانایی شب او متوقف و در برابر شات مافیا و تک‌تیرانداز محافظت می‌شود. [CLD-S01، تصویر ۶]",
+            "ruleIds": ["CLD-Q19", "CLD-Q20", "CLD-Q21", "CLD-Q22", "CLD-Q23", "CLD-Q24"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 6 از ۱۱",
+                "slide": 6
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R06",
+            "name": "تک‌تیرانداز",
+            "nameEn": "SNIPER",
+            "team": "شهروند",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "یک شات در بازی، بدون فایربک؛ رئیس مصون است و دکتر یا پناه‌بان می‌تواند شات را خنثی کند. [CLD-S01، تصویر ۷]",
+            "ruleIds": ["CLD-Q25", "CLD-Q26", "CLD-Q27", "CLD-Q28", "CLD-Q04"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 7 از ۱۱",
+                "slide": 7
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R07",
+            "name": "دکتر",
+            "nameEn": "DOCTOR",
+            "team": "شهروند",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "هر شب یک نفر را از شات شب نجات می‌دهد؛ دو بار امکان نجات خود دارد؛ می‌تواند شات تک‌تیرانداز را بی‌اثر کند. [CLD-S01، تصویر ۷]",
+            "ruleIds": ["CLD-Q29", "CLD-Q30", "CLD-Q28"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 7 از ۱۱",
+                "slide": 7
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R08",
+            "name": "شهروند ساده",
+            "nameEn": "SIMPLE CITIZEN",
+            "team": "شهروند",
+            "cards": 2,
+            "countEvidence": "explicit_two_citizens",
+            "description": "دو بازیکن با این نقش؛ قابلیت شبانه اختصاصی ندارند و در تحلیل و کشف مافیا مشارکت می‌کنند. [CLD-S01، تصویر ۸]",
+            "ruleIds": ["CLD-Q31", "CLD-Q09"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 8 از ۱۱",
+                "slide": 8
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          },
+          {
+            "id": "CLD-R09",
+            "name": "دادستان",
+            "nameEn": "PROSECUTOR",
+            "team": "شهروند",
+            "cards": 1,
+            "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+            "description": "در فاز پایان روز اول پیش از رای‌گیری هدفی را بی‌نیاز از حدنصاب به دفاعیه می‌فرستد؛ امان‌نامه یا دفاعیه خود دادستان اکت را منحل می‌کند. [CLD-S01، تصاویر ۹ و ۱۰]",
+            "ruleIds": ["CLD-Q32", "CLD-Q33", "CLD-Q34", "CLD-Q35", "CLD-Q36", "CLD-Q16"],
+            "evidence": [
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 9 از ۱۱",
+                "slide": 9
+              },
+              {
+                "sourceId": "CLD-S01",
+                "locator": "رونویسی تصویر 10 از ۱۱",
+                "slide": 10
+              }
+            ],
+            "automaticSupport": false,
+            "runtimeDefinition": false
+          }
+        ]
+      },
+      "ruleIds": [
+        "CLD-Q02",
+        "CLD-Q03",
+        "CLD-Q04",
+        "CLD-Q05",
+        "CLD-Q06",
+        "CLD-Q07",
+        "CLD-Q08",
+        "CLD-Q09",
+        "CLD-Q10",
+        "CLD-Q11",
+        "CLD-Q12",
+        "CLD-Q13",
+        "CLD-Q14",
+        "CLD-Q15",
+        "CLD-Q16",
+        "CLD-Q17",
+        "CLD-Q18",
+        "CLD-Q19",
+        "CLD-Q20",
+        "CLD-Q21",
+        "CLD-Q22",
+        "CLD-Q23",
+        "CLD-Q24",
+        "CLD-Q25",
+        "CLD-Q26",
+        "CLD-Q27",
+        "CLD-Q28",
+        "CLD-Q29",
+        "CLD-Q30",
+        "CLD-Q31",
+        "CLD-Q32",
+        "CLD-Q33",
+        "CLD-Q34",
+        "CLD-Q35",
+        "CLD-Q36"
+      ],
+      "roleIds": [
+        "CLD-R01",
+        "CLD-R02",
+        "CLD-R03",
+        "CLD-R04",
+        "CLD-R05",
+        "CLD-R06",
+        "CLD-R07",
+        "CLD-R08",
+        "CLD-R09"
+      ]
+    },
+    {
+      "fieldNumber": 7,
+      "fieldKey": "role_limits_duplicates",
+      "titleFa": "تکرار و محدودیت نقش",
+      "status": "only_two_simple_citizens_explicit",
+      "data": {
+        "simpleCitizenCards": 2,
+        "duplicatePermissionOtherRoles": null,
+        "otherPlayerCountCompositions": null
+      },
+      "ruleIds": ["CLD-Q31"],
+      "openIssueIds": ["CLD-O12"]
+    },
+    {
+      "fieldNumber": 8,
+      "fieldKey": "setup_introduction",
+      "titleFa": "شروع و معارفه",
+      "status": "opening_unspecified_special_day_one_known",
+      "data": {
+        "setup": null,
+        "introductionNight": null,
+        "knownSpecialPhase": "پایان روز اول پیش از رای‌گیری؛ دادستان"
+      },
+      "ruleIds": ["CLD-Q32"],
+      "openIssueIds": ["CLD-O19"]
+    },
+    {
+      "fieldNumber": 9,
+      "fieldKey": "wake_order",
+      "titleFa": "ترتیب بیداری",
+      "status": "relative_order_only",
+      "data": {
+        "wakeOrderRuleIds": ["CLD-Q19", "CLD-Q14", "CLD-Q32"],
+        "knownRelations": [
+          "پناه‌بان پیش از تیم مافیا",
+          "دادستان پیش از تردست در فاز امان‌نامه",
+          "دادستان در پایان روز اول پیش از رای‌گیری"
+        ],
+        "completeWakeOrder": null
+      },
+      "ruleIds": ["CLD-Q19", "CLD-Q14", "CLD-Q32"],
+      "openIssueIds": ["CLD-O10", "CLD-O13", "CLD-O14"]
+    },
+    {
+      "fieldNumber": 10,
+      "fieldKey": "effect_order",
+      "titleFa": "ترتیب اثرها",
+      "status": "effect_order_unresolved",
+      "data": {
+        "effectOrderRuleIds": [
+          "CLD-Q06",
+          "CLD-Q08",
+          "CLD-Q16",
+          "CLD-Q18",
+          "CLD-Q22",
+          "CLD-Q23",
+          "CLD-Q28",
+          "CLD-Q36"
+        ],
+        "completeEffectOrder": null,
+        "destroyerRemoval": "روز بعد؛ لحظه و تقدم دقیق نامعلوم",
+        "manualDecisionRequired": true
+      },
+      "ruleIds": ["CLD-Q06", "CLD-Q08", "CLD-Q16", "CLD-Q18", "CLD-Q22", "CLD-Q23", "CLD-Q28", "CLD-Q36"],
+      "openIssueIds": ["CLD-O02", "CLD-O03", "CLD-O04", "CLD-O05", "CLD-O06", "CLD-O07", "CLD-O08", "CLD-O10"]
+    },
+    {
+      "fieldNumber": 11,
+      "fieldKey": "speech_challenge_defense_vote",
+      "titleFa": "صحبت، چالش، دفاع و رأی",
+      "status": "partial_defense_rules",
+      "data": {
+        "speech": null,
+        "challenge": null,
+        "defenseDuration": null,
+        "voteProcedure": null,
+        "knownDefenseRules": ["CLD-Q33", "CLD-Q34", "CLD-Q35", "CLD-Q36", "CLD-Q16"]
+      },
+      "ruleIds": ["CLD-Q33", "CLD-Q34", "CLD-Q35", "CLD-Q36", "CLD-Q16"],
+      "openIssueIds": ["CLD-O06", "CLD-O07", "CLD-O18", "CLD-O19"]
+    },
+    {
+      "fieldNumber": 12,
+      "fieldKey": "thresholds_ties_elimination",
+      "titleFa": "نصاب، تساوی و حذف",
+      "status": "threshold_named_not_defined",
+      "data": {
+        "ordinaryThreshold": null,
+        "tieRule": null,
+        "eliminationVote": null,
+        "selfVote": null,
+        "forcedDefenseRule": "دادستان بدون نیاز به نصاب، با استثناهای ثبت‌شده"
+      },
+      "ruleIds": ["CLD-Q33", "CLD-Q34", "CLD-Q36", "CLD-Q16"],
+      "openIssueIds": ["CLD-O06", "CLD-O07", "CLD-O18"]
+    },
+    {
+      "fieldNumber": 13,
+      "fieldKey": "action_uses_targets_limits",
+      "titleFa": "زمان، تعداد و هدف اکشن",
+      "status": "explicit_limits_with_consumption_gaps",
+      "data": {
+        "limits": [
+          "پناه‌بان: یک بار در کل بازی؛ بدون خودهدف‌گیری",
+          "تک‌تیرانداز: یک شات در بازی",
+          "دکتر: دو خودنجات در بازی، یک نجات هر شب",
+          "تردست: عدم تکرار متوالی هدف استعلام؛ بدون خودامان‌نامه",
+          "نابودگر: هر شب حدس نقش یک نفر",
+          "کارآگاه: هر شب استعلام یک نفر",
+          "دادستان: زمان بیان‌شده روز اول؛ تعداد کل نامعلوم"
+        ]
+      },
+      "ruleIds": [
+        "CLD-Q05",
+        "CLD-Q13",
+        "CLD-Q15",
+        "CLD-Q17",
+        "CLD-Q20",
+        "CLD-Q24",
+        "CLD-Q25",
+        "CLD-Q29",
+        "CLD-Q30",
+        "CLD-Q32"
+      ],
+      "openIssueIds": ["CLD-O11", "CLD-O12", "CLD-O13", "CLD-O14", "CLD-O15", "CLD-O17"]
+    },
+    {
+      "fieldNumber": 14,
+      "fieldKey": "interactions",
+      "titleFa": "تعامل‌ها",
+      "status": "explicit_interactions_with_unresolved_edges",
+      "data": {
+        "explicitInteractionRuleIds": [
+          "CLD-Q03",
+          "CLD-Q04",
+          "CLD-Q11",
+          "CLD-Q12",
+          "CLD-Q16",
+          "CLD-Q18",
+          "CLD-Q21",
+          "CLD-Q22",
+          "CLD-Q23",
+          "CLD-Q28",
+          "CLD-Q35",
+          "CLD-Q36"
+        ],
+        "unknownInteractions": [
+          "ناتویی و حفاظت",
+          "پناه رئیس و شات جمعی",
+          "امان‌نامه و نصاب عادی",
+          "استعلام رئیس تحت تردست",
+          "مرگ عامل پیش از اجرای اثر"
+        ]
+      },
+      "ruleIds": [
+        "CLD-Q03",
+        "CLD-Q04",
+        "CLD-Q11",
+        "CLD-Q12",
+        "CLD-Q16",
+        "CLD-Q18",
+        "CLD-Q21",
+        "CLD-Q22",
+        "CLD-Q23",
+        "CLD-Q28",
+        "CLD-Q35",
+        "CLD-Q36"
+      ],
+      "openIssueIds": ["CLD-O04", "CLD-O05", "CLD-O06", "CLD-O07", "CLD-O08", "CLD-O10", "CLD-O16", "CLD-O17"]
+    },
+    {
+      "fieldNumber": 15,
+      "fieldKey": "win_conditions",
+      "titleFa": "شرایط برد",
+      "status": "not_supplied",
+      "data": {
+        "teamWinConditions": null,
+        "individualWinConditions": null,
+        "jointWin": null,
+        "evaluationTiming": null,
+        "defaultParityRuleApplied": false
+      },
+      "openIssueIds": ["CLD-O01"]
+    },
+    {
+      "fieldNumber": 16,
+      "fieldKey": "exceptions_ambiguities",
+      "titleFa": "استثناها و حالت مبهم",
+      "status": "open_issue_register",
+      "data": {
+        "openIssueCount": 20,
+        "sourceIsCompleteRulebook": false
+      },
+      "openIssueIds": [
+        "CLD-O01",
+        "CLD-O02",
+        "CLD-O03",
+        "CLD-O04",
+        "CLD-O05",
+        "CLD-O06",
+        "CLD-O07",
+        "CLD-O08",
+        "CLD-O09",
+        "CLD-O10",
+        "CLD-O11",
+        "CLD-O12",
+        "CLD-O13",
+        "CLD-O14",
+        "CLD-O15",
+        "CLD-O16",
+        "CLD-O17",
+        "CLD-O18",
+        "CLD-O19",
+        "CLD-O20"
+      ]
+    },
+    {
+      "fieldNumber": 17,
+      "fieldKey": "conflicting_sources_moderator_decisions",
+      "titleFa": "اختلاف‌ها و تصمیم گرداننده",
+      "status": "intra_transcription_tensions_unresolved",
+      "data": {
+        "conflicts": [
+          "شرح عمومی استعلام در برابر استثناهای رئیس/تردست",
+          "عبارت کشتن در شب در برابر خروج روز بعد نابودگر",
+          "عدم ورود هدف دارای امان‌نامه در برابر ورود با نصاب رای عادی"
+        ],
+        "moderatorProfile": "فقط تصمیم محلی صریح با منشأ جدا؛ به منبع اصلی نسبت داده نشود"
+      },
+      "openIssueIds": ["CLD-O02", "CLD-O05", "CLD-O06"],
+      "conflictIds": ["CLD-C01", "CLD-C02", "CLD-C03"]
+    },
+    {
+      "fieldNumber": 18,
+      "fieldKey": "complexity",
+      "titleFa": "پیچیدگی",
+      "status": "editorial_estimate_not_validated",
+      "data": {
+        "estimate": "متوسط تا زیاد؛ ارزیابی تحریری",
+        "reasonFa": "دستکاری استعلام، پذیرش پناه، دو توانایی تردست، حذف معوق و فاز مخصوص دادستان.",
+        "humanPlaytest": false
+      },
+      "ruleIds": ["CLD-Q08", "CLD-Q10", "CLD-Q14", "CLD-Q21", "CLD-Q22", "CLD-Q32"]
+    },
+    {
+      "fieldNumber": 19,
+      "fieldKey": "engine_support",
+      "titleFa": "پشتیبانی موتور",
+      "status": "research_only_no_runtime",
+      "data": {
+        "supportNow": "مرجع پژوهشی/دستی ناقص؛ شروع استاندارد یا اجرای خودکار ندارد",
+        "currentResearchLevel": "شناسایی از رونویسی کاربر؛ منبع اصلی هنوز احراز نشده",
+        "runtimeScenarioDefinitionCreated": false,
+        "automaticSupport": false,
+        "official": false,
+        "automatedPhasesTested": 0,
+        "goldenTestsExecuted": false,
+        "manualDecisionRequired": true,
+        "finalReleaseCommitment": false
+      },
+      "openIssueIds": [
+        "CLD-O01",
+        "CLD-O02",
+        "CLD-O03",
+        "CLD-O04",
+        "CLD-O05",
+        "CLD-O06",
+        "CLD-O07",
+        "CLD-O08",
+        "CLD-O09",
+        "CLD-O10",
+        "CLD-O18"
+      ]
+    },
+    {
+      "fieldNumber": 20,
+      "fieldKey": "practical_examples",
+      "titleFa": "مثال عملی",
+      "status": "editorial_partial_examples_not_golden",
+      "data": {
+        "scopeUse": "مثال تحریری فقط برای عبارت صریح؛ دور کامل بازی یا زمان‌بندی موتور نیست",
+        "completeRoundExampleAvailable": false
+      },
+      "exampleIds": ["CLD-E01", "CLD-E02", "CLD-E03"]
+    }
+  ],
+  "roles": [
+    {
+      "id": "CLD-R01",
+      "name": "رئیس مافیا",
+      "nameEn": "MAFIA BOSS",
+      "team": "مافیا",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "تصمیم نهایی شات شب؛ استعلام منفی کارآگاه؛ مصونیت از تک‌تیرانداز. [CLD-S01، تصاویر ۲ و ۳]",
+      "ruleIds": ["CLD-Q02", "CLD-Q03", "CLD-Q04"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 2 از ۱۱",
+          "slide": 2
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R02",
+      "name": "نابودگر",
+      "nameEn": "DESTROYER",
+      "team": "مافیا",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "هر شب حدس نقش یک نفر؛ حدس درست با لایک گرداننده و خروج نابودگر و هدف در روز بعد همراه است؛ شهروند ساده نیز قابل حدس است. [CLD-S01، تصویر ۴]",
+      "ruleIds": ["CLD-Q05", "CLD-Q06", "CLD-Q07", "CLD-Q08", "CLD-Q09"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 2 از ۱۱",
+          "slide": 2
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R03",
+      "name": "تردست",
+      "nameEn": "TRICKSTER",
+      "team": "مافیا",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "دستکاری استعلام هر شب با منع هدف تکراری در دو شب متوالی؛ امان‌نامه پس از دادستان، بدون امکان امان‌دادن به خود. [CLD-S01، تصویر ۵]",
+      "ruleIds": ["CLD-Q10", "CLD-Q11", "CLD-Q12", "CLD-Q13", "CLD-Q14", "CLD-Q15", "CLD-Q16"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 2 از ۱۱",
+          "slide": 2
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R04",
+      "name": "کارآگاه",
+      "nameEn": "DETECTIVE",
+      "team": "شهروند",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "هر شب استعلام یک نفر؛ نتیجه طبق شرح عمومی تصویر ۶، همراه با استثناهای رئیس و تردست. [CLD-S01، تصاویر ۳، ۵ و ۶]",
+      "ruleIds": ["CLD-Q17", "CLD-Q18", "CLD-Q03", "CLD-Q11", "CLD-Q12"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R05",
+      "name": "پناه‌بان",
+      "nameEn": "GUARDIAN",
+      "team": "شهروند",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "پیش از مافیا بیدار می‌شود؛ یک بار به دیگری پناه پیشنهاد می‌کند؛ پذیرش با هدف است، توانایی شب او متوقف و در برابر شات مافیا و تک‌تیرانداز محافظت می‌شود. [CLD-S01، تصویر ۶]",
+      "ruleIds": ["CLD-Q19", "CLD-Q20", "CLD-Q21", "CLD-Q22", "CLD-Q23", "CLD-Q24"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R06",
+      "name": "تک‌تیرانداز",
+      "nameEn": "SNIPER",
+      "team": "شهروند",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "یک شات در بازی، بدون فایربک؛ رئیس مصون است و دکتر یا پناه‌بان می‌تواند شات را خنثی کند. [CLD-S01، تصویر ۷]",
+      "ruleIds": ["CLD-Q25", "CLD-Q26", "CLD-Q27", "CLD-Q28", "CLD-Q04"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R07",
+      "name": "دکتر",
+      "nameEn": "DOCTOR",
+      "team": "شهروند",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "هر شب یک نفر را از شات شب نجات می‌دهد؛ دو بار امکان نجات خود دارد؛ می‌تواند شات تک‌تیرانداز را بی‌اثر کند. [CLD-S01، تصویر ۷]",
+      "ruleIds": ["CLD-Q29", "CLD-Q30", "CLD-Q28"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R08",
+      "name": "شهروند ساده",
+      "nameEn": "SIMPLE CITIZEN",
+      "team": "شهروند",
+      "cards": 2,
+      "countEvidence": "explicit_two_citizens",
+      "description": "دو بازیکن با این نقش؛ قابلیت شبانه اختصاصی ندارند و در تحلیل و کشف مافیا مشارکت می‌کنند. [CLD-S01، تصویر ۸]",
+      "ruleIds": ["CLD-Q31", "CLD-Q09"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 8 از ۱۱",
+          "slide": 8
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    },
+    {
+      "id": "CLD-R09",
+      "name": "دادستان",
+      "nameEn": "PROSECUTOR",
+      "team": "شهروند",
+      "cards": 1,
+      "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster",
+      "description": "در فاز پایان روز اول پیش از رای‌گیری هدفی را بی‌نیاز از حدنصاب به دفاعیه می‌فرستد؛ امان‌نامه یا دفاعیه خود دادستان اکت را منحل می‌کند. [CLD-S01، تصاویر ۹ و ۱۰]",
+      "ruleIds": ["CLD-Q32", "CLD-Q33", "CLD-Q34", "CLD-Q35", "CLD-Q36", "CLD-Q16"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "automaticSupport": false,
+      "runtimeDefinition": false
+    }
+  ],
+  "rules": [
+    {
+      "ruleId": "CLD-Q01",
+      "statementFa": "ترکیب معرفی‌شده شامل ۷ شهروند و ۳ مافیا است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 1 از ۱۱",
+          "slide": 1
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q02",
+      "statementFa": "تصمیم نهایی شات شب با رئیس مافیاست.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 2 از ۱۱",
+          "slide": 2
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q03",
+      "statementFa": "استعلام رئیس مافیا برای کارآگاه منفی است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q04",
+      "statementFa": "شات تک‌تیرانداز روی رئیس مافیا اثر ندارد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 2 از ۱۱",
+          "slide": 2
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q05",
+      "statementFa": "نابودگر هر شب می‌تواند نقش یک نفر را با قابلیت ناتویی حدس بزند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q06",
+      "statementFa": "متن نابودگر می‌گوید ناتویی برای کشتن در شب انجام می‌شود؛ این عبارت به‌تنهایی زمان حذف را تعیین نمی‌کند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q07",
+      "statementFa": "حدس صحیح نابودگر با لایک گرداننده همراه است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q08",
+      "statementFa": "در ناتویی صحیح، نابودگر در روز بعد خارج می‌شود و فرد نابودشده نیز همراه او خارج خواهد شد؛ لحظه دقیق روز مشخص نیست.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q09",
+      "statementFa": "قابلیت ناتویی روی تمام نقش‌ها، حتی شهروند ساده، قابل اجراست؛ این عبارت مجوز هدف‌گرفتن هر وضعیت بازیکن را تعیین نمی‌کند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q10",
+      "statementFa": "تردست هر شب استعلام یک نفر را برای کارآگاه معکوس می‌کند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q11",
+      "statementFa": "اگر هدف دستکاری تردست شهروند باشد، استعلام او برای کارآگاه مثبت می‌شود.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q12",
+      "statementFa": "اگر هدف دستکاری تردست هم‌تیمی مافیا باشد، استعلام او برای کارآگاه منفی می‌شود.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q13",
+      "statementFa": "تردست نمی‌تواند دو شب متوالی یک نفر را برای دستکاری استعلام انتخاب کند؛ متن حداکثر یک شب در میان را بیان می‌کند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q14",
+      "statementFa": "تردست پس از دادستان بیدار می‌شود و به یک نفر امان‌نامه می‌دهد؛ فراوانی و دوام امان‌نامه مشخص نیست.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q15",
+      "statementFa": "تردست نمی‌تواند به خودش امان‌نامه بدهد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q16",
+      "statementFa": "امان‌نامه روی هدف دادستان، اکت دادستان را خنثی می‌کند و متن می‌گوید هدف به دفاعیه نمی‌رود؛ نسبت آن با ورود به دفاعیه از رای عادی باز است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q17",
+      "statementFa": "کارآگاه هر شب استعلام یک نفر را می‌گیرد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q18",
+      "statementFa": "شرح کلی کارآگاه، مافیا یا شهروند تحت تاثیر تردست را لایک و سایر حالت‌ها را دیسلایک بیان می‌کند؛ استثناهای رئیس مافیا و هم‌تیمی تحت تاثیر تردست در بخش‌های ۳ و ۵ جدا آمده‌اند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q19",
+      "statementFa": "پناه‌بان هر شب پیش از تیم مافیا بیدار می‌شود.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q20",
+      "statementFa": "پناه‌بان فقط یک بار در کل بازی می‌تواند به یک نفر پناه بدهد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q21",
+      "statementFa": "پذیرش پناه را خود بازیکن هدف انتخاب می‌کند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q22",
+      "statementFa": "بازیکن پذیرنده پناه، قابلیت شبانه خود را در همان شب انجام نمی‌دهد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q23",
+      "statementFa": "بازیکن پذیرنده پناه در همان شب از شات مافیا و تک‌تیرانداز در امان است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q24",
+      "statementFa": "پناه‌بان نمی‌تواند به خودش پناه بدهد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q25",
+      "statementFa": "تک‌تیرانداز فقط یک شات در کل بازی دارد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q26",
+      "statementFa": "شات تک‌تیرانداز فایربک ندارد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q27",
+      "statementFa": "شات تک‌تیرانداز به هر بازیکنی جز رئیس مافیا باعث خروج می‌شود؛ حفاظت‌های صریح همان بخش استثنا هستند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q28",
+      "statementFa": "سیو دکتر یا پناه‌بان می‌تواند شات تک‌تیرانداز را بی‌اثر کند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q29",
+      "statementFa": "دکتر دو بار در طول بازی می‌تواند خودش را نجات دهد.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q30",
+      "statementFa": "دکتر هر شب یک نفر را از شات شب نجات می‌دهد؛ پوشش شات تک‌تیرانداز نیز در شرح آن نقش صریح است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q31",
+      "statementFa": "دو بازیکن شهروند ساده‌اند و قابلیت شبانه اختصاصی ندارند.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 8 از ۱۱",
+          "slide": 8
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q32",
+      "statementFa": "دادستان در پایان روز اول، پیش از رای‌گیری، در فاز مخصوص بیدار می‌شود و هدف خود را اعلام می‌کند؛ مخاطب اعلان و امکان تکرار در روزهای بعد مشخص نیست.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q33",
+      "statementFa": "هدف دادستان بدون نیاز به رسیدن به حدنصاب رای به دفاعیه می‌رود.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q34",
+      "statementFa": "در رای‌گیری عادی، بازیکنی که به حدنصاب برسد به دفاعیه می‌رود؛ مقدار حدنصاب بیان نشده است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q35",
+      "statementFa": "گرداننده اعلام نمی‌کند بازیکنی که با رای عادی به دفاعیه رسیده، هدف دادستان بوده است.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "runtimeDefinition": false
+    },
+    {
+      "ruleId": "CLD-Q36",
+      "statementFa": "اگر خود دادستان به دفاعیه برود، اکت او منحل می‌شود.",
+      "status": "explicit_in_user_transcription_original_unverified",
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "runtimeDefinition": false
+    }
+  ],
+  "examples": [
+    {
+      "exampleId": "CLD-E01",
+      "kind": "editorial_partial_interaction_not_golden",
+      "input": "تک‌تیرانداز رئیس مافیا را هدف گرفته است؛ هیچ نتیجه دیگری در مثال ادعا نمی‌شود.",
+      "expectedByRuleRefs": ["CLD-Q04"],
+      "limitedExpectedFact": "شات تک‌تیرانداز رئیس را خارج نمی‌کند.",
+      "notAsserted": ["زمان مصرف شات", "نتیجه سایر اکشن‌ها", "شرط برد"],
+      "engineExecuted": false
+    },
+    {
+      "exampleId": "CLD-E02",
+      "kind": "editorial_partial_interaction_not_golden",
+      "input": "بازیکن پیشنهاد پناه را پذیرفته است.",
+      "expectedByRuleRefs": ["CLD-Q21", "CLD-Q22", "CLD-Q23"],
+      "limitedExpectedFacts": [
+        "در همان شب قابلیت شبانه خود را انجام نمی‌دهد.",
+        "از شات مافیا و تک‌تیرانداز حفاظت می‌شود."
+      ],
+      "notAsserted": ["پوشش ناتویی", "اثر بر شات جمعی در صورت پناه رئیس", "مصرف در صورت رد پیشنهاد"],
+      "engineExecuted": false
+    },
+    {
+      "exampleId": "CLD-E03",
+      "kind": "editorial_ambiguous_case_no_oracle",
+      "input": "هدف دادستان امان‌نامه دارد و هم‌زمان حدنصاب رای عادی را آورده است.",
+      "knownRuleRefs": ["CLD-Q16", "CLD-Q34"],
+      "openIssueIds": ["CLD-O06"],
+      "expectedAutomaticResult": "not_asserted",
+      "engineExecuted": false
+    }
+  ],
+  "openIssues": [
+    {
+      "issueId": "CLD-O01",
+      "priority": "P0",
+      "questionFa": "شرط برد تیم‌ها و زمان بررسی برد، از جمله خروج هم‌زمان آخرین اعضا، چیست؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 1 از ۱۱",
+          "slide": 1
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 11 از ۱۱",
+          "slide": 11
+        }
+      ],
+      "neededEvidence": "قاعده‌نامه همان نسخه یا پاسخ قابل انتساب سازنده؛ هیچ شرط برابری یا حذف همه مافیا از عرف کپی نشود.",
+      "releaseHandling": "شرط برد خودکار تعریف نشود؛ پیش از جلسه دستی تصمیم ثبت شود."
+    },
+    {
+      "issueId": "CLD-O02",
+      "priority": "P0",
+      "questionFa": "ناتویی نابودگر چه زمانی موثر و خروج دو نفر دقیقا در کدام بخش روز بعد است؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "neededEvidence": "توضیح نسبت عبارت کشتن در شب با خروج روز بعد و مثال زمان‌بندی.",
+      "releaseHandling": "حذف شبانه یا ابتدای روز به‌صورت پیش‌فرض ساخته نشود."
+    },
+    {
+      "issueId": "CLD-O03",
+      "priority": "P0",
+      "questionFa": "ناتویی نابودگر افزون بر شات تیم مافیاست یا جای آن را می‌گیرد؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 2 از ۱۱",
+          "slide": 2
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "neededEvidence": "تصریح منبع اصلی درباره تعداد و استقلال اکشن‌های تیم.",
+      "releaseHandling": "اکشن دوم خودکار به تیم اضافه یا از آن کم نشود."
+    },
+    {
+      "issueId": "CLD-O04",
+      "priority": "P0",
+      "questionFa": "نجات دکتر، پناه، مصونیت رئیس یا خروج قبلی عامل/هدف چگونه بر ناتویی موفق اثر می‌گذارد؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "neededEvidence": "ماتریس تعامل و نمونه داوری مستقل برای همین نسخه.",
+      "releaseHandling": "مصونیت‌های مربوط به شات به ناتویی تعمیم داده نشوند."
+    },
+    {
+      "issueId": "CLD-O05",
+      "priority": "P0",
+      "questionFa": "جدول کامل استعلام رئیس، مافیا و شهروند با/بدون تردست و تقدم استثناها چیست؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "neededEvidence": "تایید جدول نتیجه و معنای معکوس در برابر خروجی منفی صریح هم‌تیمی.",
+      "releaseHandling": "از تبدیل عبارت معکوس به toggle عمومی یا نادیده‌گرفتن استثناها خودداری شود."
+    },
+    {
+      "issueId": "CLD-O06",
+      "priority": "P0",
+      "questionFa": "امان‌نامه فقط ورود اجباری دادستان را لغو می‌کند یا مانع ورود با حدنصاب رای عادی هم می‌شود؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "neededEvidence": "مثال هدفی که هم امان‌نامه دارد و هم نصاب رای عادی را می‌آورد.",
+      "releaseHandling": "فهرست دفاعیه در این حالت خودکار محاسبه نشود."
+    },
+    {
+      "issueId": "CLD-O07",
+      "priority": "P0",
+      "questionFa": "انحلال اکت هنگام ورود خود دادستان به دفاعیه در چه مرحله‌ای و با چه بازمحاسبه‌ای انجام می‌شود؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "neededEvidence": "رویه گام‌به‌گام فاز مخصوص، رای و تعیین فهرست دفاعیه.",
+      "releaseHandling": "نوبت و حذف نام هدف با حدس تثبیت نشود."
+    },
+    {
+      "issueId": "CLD-O08",
+      "priority": "P0",
+      "questionFa": "پناه روی تصمیم شات جمعی مافیا، چند توانایی یک نقش و اثرهای از قبل ثبت‌شده چه اثری دارد؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "neededEvidence": "دامنه دقیق توقف قابلیت شبانه و مثال پناه‌گرفتن رئیس یا تردست.",
+      "releaseHandling": "توقف توانایی پذیرنده فقط به همان عبارت محدود است؛ اثر تیمی یا معوق حدس زده نشود."
+    },
+    {
+      "issueId": "CLD-O09",
+      "priority": "P0",
+      "questionFa": "هدف دادستان به چه کسی اعلام می‌شود و تایید حدس نابودگر برای چه کسانی قابل مشاهده است؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "neededEvidence": "رویه محرمانگی و اعلان عمومی/خصوصی همان نسخه.",
+      "releaseHandling": "هیچ نقش یا هدف محرمانه به نمای عمومی فرستاده نشود."
+    },
+    {
+      "issueId": "CLD-O10",
+      "priority": "P0",
+      "questionFa": "ترتیب کامل بیداری و ترتیب اثر دستکاری، استعلام، شات، نجات و خروج‌ها چیست؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "neededEvidence": "ترتیب کامل و مثال‌های برخورد اکشن‌های هم‌شب.",
+      "releaseHandling": "فقط روابط تقدم صریح نمایش داده شود؛ auto flow ساخته نشود."
+    },
+    {
+      "issueId": "CLD-O11",
+      "priority": "P1",
+      "questionFa": "پناه با پیشنهاد مصرف می‌شود یا با پذیرش، و پس از رد چه اتفاقی می‌افتد؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "neededEvidence": "قاعده مصرف و امکان پیشنهاد دوباره پس از رد.",
+      "releaseHandling": "شمارنده یک‌بارمصرف در موتور از روی حدس کم نشود."
+    },
+    {
+      "issueId": "CLD-O12",
+      "priority": "P1",
+      "questionFa": "هدف‌های مجاز هر توانایی از نظر خود، هم‌تیمی، زنده/حذف‌شده و تکرار چه محدودیت‌هایی دارند؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        }
+      ],
+      "neededEvidence": "محدودیت صریح هر توانایی؛ منع خودپناه و خودامان از متن معلوم است.",
+      "releaseHandling": "محدودیت یک نقش به نقش دیگر تعمیم داده نشود."
+    },
+    {
+      "issueId": "CLD-O13",
+      "priority": "P1",
+      "questionFa": "دادستان پس از روز اول نیز اکشن دارد یا توانایی محدود به همان روز است؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        }
+      ],
+      "neededEvidence": "تصریح تعداد استفاده و روزهای مجاز.",
+      "releaseHandling": "فقط زمان بیان‌شده ثبت شود؛ یک‌بارمصرف یا هرروزه بودن قطعی اعلام نشود."
+    },
+    {
+      "issueId": "CLD-O14",
+      "priority": "P1",
+      "questionFa": "امان‌نامه تردست چند بار قابل استفاده است، چقدر دوام دارد و آیا محدودیت تکرار هدف استعلام به آن هم مربوط است؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        }
+      ],
+      "neededEvidence": "توضیح جداگانه امان‌نامه، دوام و انتخاب هدف دو توانایی.",
+      "releaseHandling": "محدودیت شب‌درمیان فعلا فقط برای دستکاری استعلام ثبت شود."
+    },
+    {
+      "issueId": "CLD-O15",
+      "priority": "P1",
+      "questionFa": "حدس نادرست نابودگر چه پیامد و مصرفی دارد؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        }
+      ],
+      "neededEvidence": "قاعده حدس اشتباه، تکرار و تایید گرداننده.",
+      "releaseHandling": "مصرف یا خروج برای حدس غلط ساخته نشود."
+    },
+    {
+      "issueId": "CLD-O16",
+      "priority": "P1",
+      "questionFa": "پس از خروج رئیس یا در شب پذیرش پناه، تصمیم شات مافیا با چه کسی است؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        }
+      ],
+      "neededEvidence": "قاعده جانشینی و استقلال اکشن تیمی.",
+      "releaseHandling": "جانشین یا شات خودکار تعیین نشود."
+    },
+    {
+      "issueId": "CLD-O17",
+      "priority": "P1",
+      "questionFa": "نجات دکتر در برابر چند شات، تکرار نجات دیگران و زمان مصرف خودنجات چگونه است؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        }
+      ],
+      "neededEvidence": "قاعده شدت حفاظت و مصرف در مثال‌های برخورد.",
+      "releaseHandling": "محافظت به همه نوع مرگ یا تعداد نامحدود ضربه تعمیم داده نشود."
+    },
+    {
+      "issueId": "CLD-O18",
+      "priority": "P0",
+      "questionFa": "حدنصاب دفاع و خروج، مخرج شمارش، خودرای، تساوی و تعداد مراحل رای‌گیری چیست؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "neededEvidence": "رویه کامل رای همان نسخه.",
+      "releaseHandling": "نصاب و حذف روز خودکار تعریف نشود؛ تصمیم پیش از جلسه لازم است."
+    },
+    {
+      "issueId": "CLD-O19",
+      "priority": "P1",
+      "questionFa": "شب معارفه، ترتیب آغاز، زمان صحبت/چالش/دفاع و افشای نقش حذف‌شده چگونه‌اند؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 1 از ۱۱",
+          "slide": 1
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        }
+      ],
+      "neededEvidence": "قاعده‌نامه یا آموزش کامل همان نسخه.",
+      "releaseHandling": "روال سناریوی دیگر به این نسخه نسبت داده نشود."
+    },
+    {
+      "issueId": "CLD-O20",
+      "priority": "P2",
+      "questionFa": "اصل یازده تصویر، نشانی انتشار، هویت طراح و تاریخ/شماره ویرایش چیست؟",
+      "status": "open",
+      "sourceIds": ["CLD-S01"],
+      "evidence": [
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 1 از ۱۱",
+          "slide": 1
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 2 از ۱۱",
+          "slide": 2
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 3 از ۱۱",
+          "slide": 3
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 4 از ۱۱",
+          "slide": 4
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 5 از ۱۱",
+          "slide": 5
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 6 از ۱۱",
+          "slide": 6
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 7 از ۱۱",
+          "slide": 7
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 8 از ۱۱",
+          "slide": 8
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 9 از ۱۱",
+          "slide": 9
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 10 از ۱۱",
+          "slide": 10
+        },
+        {
+          "sourceId": "CLD-S01",
+          "locator": "رونویسی تصویر 11 از ۱۱",
+          "slide": 11
+        }
+      ],
+      "neededEvidence": "اصل تصاویر یا لینک مستقیم و اطلاعات نسخه از صاحب منبع.",
+      "releaseHandling": "انتساب و تاریخ نامعلوم بماند؛ recordRevision نسخه ناشر نیست."
+    }
+  ],
+  "conflicts": [
+    {
+      "conflictId": "CLD-C01",
+      "sourceIds": ["CLD-S01"],
+      "ruleIds": ["CLD-Q03", "CLD-Q11", "CLD-Q12", "CLD-Q18"],
+      "summaryFa": "شرح عمومی کارآگاه در تصویر ۶ همه استثناهای رئیس و دستکاری هم‌تیمی را در همان جمله نمی‌آورد؛ هیچ جدول اجرایی یکپارچه تایید نشده است.",
+      "decision": "هر عبارت با محل خود حفظ شود؛ معنای معکوس به toggle عمومی تبدیل نشود.",
+      "openIssueIds": ["CLD-O05"]
+    },
+    {
+      "conflictId": "CLD-C02",
+      "sourceIds": ["CLD-S01"],
+      "ruleIds": ["CLD-Q06", "CLD-Q08"],
+      "summaryFa": "ناتویی برای کشتن در شب توصیف شده، اما خروج هر دو نفر در روز بعد ذکر شده است.",
+      "decision": "اقدام شب و خروج روز جدا ثبت شوند؛ لحظه دقیق حدس زده نشود.",
+      "openIssueIds": ["CLD-O02"]
+    },
+    {
+      "conflictId": "CLD-C03",
+      "sourceIds": ["CLD-S01"],
+      "ruleIds": ["CLD-Q16", "CLD-Q34"],
+      "summaryFa": "عدم ورود هدف دارای امان‌نامه به دفاعیه در کنار ورود هر بازیکن دارای نصاب عادی آمده؛ تقدم صریح نیست.",
+      "decision": "لغو ورود اجباری در برابر مصونیت از رای عادی حل‌نشده باقی بماند.",
+      "openIssueIds": ["CLD-O06"]
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "CLD-S01",
+      "title": "دادستان، رونویسی ارائه‌شده کاربر از یازده تصویر CLUB LAHIJAN",
+      "url": "",
+      "accessedAt": "2026-11-23",
+      "accessType": "user-provided-carousel-transcription; original images not provided or viewed",
+      "publicationDate": null,
+      "publicationDateStatus": "تاریخ دریافت متن با تاریخ انتشار منبع یکی نیست؛ نسخه و زمان انتشار نامعلوم‌اند.",
+      "verified": false,
+      "localPath": "research/sources/club-lahijan-dadestan-transcription.md",
+      "readCoverage": {
+        "suppliedTranscriptSectionsRead": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+        "originalImagesViewed": false,
+        "originalImageCountViewed": 0,
+        "videoViewed": false
+      },
+      "transcriptUtf8Sha256": "d32023aa23f17fba6b43e411b4d62af087f1e1dd72f7553f1b2169520d597d34",
+      "sha256Scope": "Exact transcript body between source document audit markers, without appended newline; not an original-image hash."
+    },
+    {
+      "sourceId": "USR-PANAHBAN-20261123",
+      "title": "توضیح مستقیم کاربر درباره نام پناهبان و دادستان",
+      "url": "",
+      "accessedAt": "2026-11-23",
+      "accessType": "پیام مستقیم کاربر؛ شاهد منظور او از نام قبلی، نه منبع قواعد ناشر",
+      "publicationDate": "2026-11-23",
+      "verified": true
+    }
+  ],
+  "releaseAssessment": {
+    "currentResearchLevel": "identified_from_user_transcription_original_source_unverified",
+    "rulesCompleteness": "partial",
+    "executionMode": "manual-reference-only",
+    "standardModeStartAllowed": false,
+    "automaticSupport": {
+      "status": "none",
+      "goldenTestsExecuted": false
+    },
+    "releaseCommitmentChanged": false,
+    "manualUseBoundary": "برای مطالعه و یادداشت گرداننده قابل استفاده است. پیش از جلسه Custom/دستی باید تصمیم‌های باز جلسه ثبت شوند؛ هیچ پروفایل فرضی به ناشر نسبت داده نشود.",
+    "prohibitedClaims": [
+      "official verified source",
+      "complete moderator guide",
+      "validated full rules",
+      "automated execution",
+      "published v1.0",
+      "balanced composition",
+      "earlier unknown Panahban scenario resolved"
+    ],
+    "numericResearchLevel": "L0",
+    "numericResearchLevelReason": "انتساب به منبع اولیه مستقل احراز نشده؛ هویت و قواعد از رونویسی کاربر ثبت شده‌اند."
+  },
+  "accessAudit": {
+    "kind": "user-provided-carousel-transcription",
+    "receivedAt": "2026-11-23",
+    "transcriptSectionsRead": 11,
+    "suppliedSectionNumbers": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "originalImagesViewed": false,
+    "originalImagesProvided": false,
+    "originalImageCountViewed": 0,
+    "primarySourceIndependentlyVerified": false,
+    "onlineSourceVisited": false,
+    "videoViewed": false,
+    "ocrPerformed": false,
+    "sourceUrlProvided": false,
+    "sourcePublicationDateProvided": false
+  },
+  "documentChecks": {
+    "fieldCount": 20,
+    "distinctRoleCount": 9,
+    "reconstructedPlayerCount": 10,
+    "mafiaSeats": 3,
+    "citizenSeats": 7,
+    "ruleCount": 36,
+    "openIssueCount": 20,
+    "originalImagesVerified": false,
+    "independentRulesOracle": false,
+    "engineExecuted": false,
+    "goldenTestsExecuted": false,
+    "humanModeratorReview": false
+  },
+  "inventory": {
+    "playerCount": 10,
+    "mafiaCount": 3,
+    "citizenCount": 7,
+    "distinctRoleTypes": 9,
+    "roster": [
+      {
+        "roleId": "CLD-R01",
+        "count": 1,
+        "teamId": "mafia",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      },
+      {
+        "roleId": "CLD-R02",
+        "count": 1,
+        "teamId": "mafia",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      },
+      {
+        "roleId": "CLD-R03",
+        "count": 1,
+        "teamId": "mafia",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      },
+      {
+        "roleId": "CLD-R04",
+        "count": 1,
+        "teamId": "citizen",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      },
+      {
+        "roleId": "CLD-R05",
+        "count": 1,
+        "teamId": "citizen",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      },
+      {
+        "roleId": "CLD-R06",
+        "count": 1,
+        "teamId": "citizen",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      },
+      {
+        "roleId": "CLD-R07",
+        "count": 1,
+        "teamId": "citizen",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      },
+      {
+        "roleId": "CLD-R08",
+        "count": 2,
+        "teamId": "citizen",
+        "countEvidence": "explicit_two_citizens"
+      },
+      {
+        "roleId": "CLD-R09",
+        "count": 1,
+        "teamId": "citizen",
+        "countEvidence": "editorial_reconstruction_from_team_totals_and_named_roster"
+      }
+    ],
+    "compositionStatus": "team_totals_and_two_simple_citizens_explicit_other_single_counts_editorial_arithmetic",
+    "evidence": [
+      {
+        "sourceId": "CLD-S01",
+        "locator": "رونویسی تصویر ۱ از ۱۱: ۷ شهروند و ۳ مافیا",
+        "slide": 1
+      },
+      {
+        "sourceId": "CLD-S01",
+        "locator": "رونویسی تصویر ۸ از ۱۱: دو شهروند ساده",
+        "slide": 8
+      }
+    ],
+    "publishedPresetVerified": false
+  },
+  "publication": {
+    "version": null,
+    "publicationDate": null,
+    "url": "",
+    "publisherNameAsSupplied": "CLUB LAHIJAN",
+    "verifiedDesigner": null,
+    "primarySourceVerified": false
+  }
+}

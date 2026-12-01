@@ -1,0 +1,772 @@
+{
+  "schemaVersion": 1,
+  "reportDate": "2026-11-23",
+  "reportTimezone": "Etc/UTC",
+  "recordedAt": "2026-11-23T22:20:12Z",
+  "baselineCommit": "bdaaafbf05e2c812cf992f93232b98b3b0412ca6",
+  "phase": "internal-development",
+  "sourceFingerprint": "569d027717ec14855e956b79e06c563df9470d2b0735f8534ecb2cd26ef072a0",
+  "sourceFingerprintMethod": "SHA-256 of UTF-8 compact JSON sourceInputs with sorted keys; entries sorted by path. Runtime, public assets, schemas, build scripts/configuration and all research JSON inputs; no generated evidence self-reference.",
+  "sourceInputs": [
+    {
+      "path": "index.html",
+      "sha256": "0e9f8b50ea3e1e26ff80de2323cead8db6bd2ac6fce5dc4f7c38b3cb9e821539"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "3aada6fadc3216e50a8e5cb5efaa447f690f5b032649d95fe30c1f92904cabc6"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2a6fa0272ad153d29ef2ff35be2f1ee4662ef4a9dcb8a55da735940c6e35c210"
+    },
+    {
+      "path": "public/.nojekyll",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "public/icon-180.png",
+      "sha256": "97c62c9ab7f77189745ff3e806b892aec1cf4bacd541d0accbf20086c180e0f2"
+    },
+    {
+      "path": "public/icon-192.png",
+      "sha256": "53ba0f82b679d1f5a44a5900e313654716cdd9f27d15bbc08de2153957f0662a"
+    },
+    {
+      "path": "public/icon-512.png",
+      "sha256": "dc61a1e698817a5ef768b0f1c04e8709998e12c3fcdb3568b323fd66ea091a94"
+    },
+    {
+      "path": "public/icon.svg",
+      "sha256": "c6818ebea4856d24502147583b467ed5dae66654df5c214c64194d23f2b37b56"
+    },
+    {
+      "path": "public/licenses/THIRD-PARTY-NOTICES.txt",
+      "sha256": "3204a5b037539b3480feef12707852a63692d666f615bd2af611ad87f92c3c66"
+    },
+    {
+      "path": "public/licenses/_fontsource_noto-sans-arabic.txt",
+      "sha256": "91053c23e8a0fe5fc9b5fdbe5ff74ceffd66f6f996c123f1a6ca4c23487c1fff"
+    },
+    {
+      "path": "public/licenses/ajv.txt",
+      "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+    },
+    {
+      "path": "public/licenses/idb.txt",
+      "sha256": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708"
+    },
+    {
+      "path": "public/licenses/inventory.json",
+      "sha256": "7d0605169157d079ca1b75ef9af51d52d43ecfd2a91edc3649ba644b34904197"
+    },
+    {
+      "path": "public/licenses/react-dom.txt",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "public/licenses/react.txt",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "public/licenses/scheduler.txt",
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "public/licenses/vite.txt",
+      "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
+    },
+    {
+      "path": "public/manifest.webmanifest",
+      "sha256": "fb2875a13e860c83705655433f7ced722a11d6cb877ac8db30242a207f3cb5a7"
+    },
+    {
+      "path": "research/additions/capo-detective.json",
+      "sha256": "068d3aeca2c61173472dbbf99000d507b30344afea677b26c41a8aea184c91cb"
+    },
+    {
+      "path": "research/additions/club-lahijan-dadestan.json",
+      "sha256": "840fb66fd7fbec48f1e704566fd9e90ff6bef1d5e24212827aab9d3abc1e1995"
+    },
+    {
+      "path": "research/additions/looney-core-roles.json",
+      "sha256": "687a3b065a078bdcdd4d0bcb341e1e7f80faa5edd6c6b574fbee358bbcf21d45"
+    },
+    {
+      "path": "research/baseline/competitors.json",
+      "sha256": "aea489777ed03aa7db3f639ef4c32890087bdd7b3d3da87c12f1f66d2353ffa7"
+    },
+    {
+      "path": "research/baseline/overview.json",
+      "sha256": "5e5083b6c3003727ba5110101f8b2359a593c577f155085cc015c63c4f853ccd"
+    },
+    {
+      "path": "research/baseline/provenance.json",
+      "sha256": "1a017ef884afb0bff44d76db02c3fd030d078272d69de29258eda8ba51b4872b"
+    },
+    {
+      "path": "research/baseline/questions.json",
+      "sha256": "582f506febe11b8af39a54b5ebca2734232fc64f9590015b6e480387e4688dd1"
+    },
+    {
+      "path": "research/baseline/roles.json",
+      "sha256": "687198e1d73750ad29352269fae1fb497494b810d7ae27f56e6e121a8d0c7b2d"
+    },
+    {
+      "path": "research/baseline/scenarios.json",
+      "sha256": "0dfe1dcc401c2c3ec0a0a2afdc9984e2ea833c8d7b3cf4f87400e1f664831ead"
+    },
+    {
+      "path": "research/baseline/sources.json",
+      "sha256": "7f127122b8d15dc990b17aaa2d54edb55c7e5fdcbaa478fb6f85e58d3c0da8e8"
+    },
+    {
+      "path": "research/dossiers/ayaw-looney-base.json",
+      "sha256": "99b8e732d1a82f555594513b0ac287749b7d90638ae41c59f3eb01e14a125e00"
+    },
+    {
+      "path": "research/dossiers/dadestan-club-lahijan.json",
+      "sha256": "008947e041b79073c8e413e33ab93e18eab6af2ba567bea2db35d769c94e98eb"
+    },
+    {
+      "path": "research/dossiers/onuww-base.json",
+      "sha256": "d309af99b82b1d522512039f0b546fa13ec1ed2d0755ee56fca5394f89a7ce6f"
+    },
+    {
+      "path": "research/release-catalog.json",
+      "sha256": "9c67655c106762cfeb3239349eaa61c749d616a4c6d28eb173c5db86a96b7fe7"
+    },
+    {
+      "path": "research/research_delta.json",
+      "sha256": "b70e2d130d8d1bd0bf30718e024fc87b5ebdbfabfe2ccc39578ce0ee2a60f919"
+    },
+    {
+      "path": "research/updates/core-rules-2026-11-23.json",
+      "sha256": "d14a3c791ff5992732d2894d03fe5c2ff9ed8b4c6c445d96d4227ce16aff6486"
+    },
+    {
+      "path": "research/updates/english-rules-2026-11-23.json",
+      "sha256": "4f5236d1744e9c6cf9697c7114105f86c5bf7eecdebb06279940a0af3490885b"
+    },
+    {
+      "path": "research/updates/extended-rules-2026-11-23.json",
+      "sha256": "89e979983790ef4297d1b72cf2fbeea13704e9a58002019ec0789d295171b7e9"
+    },
+    {
+      "path": "research/updates/identity-2026-11-23.json",
+      "sha256": "ada66f59bab0219407a0fb2a83a370875bc14a6ac3d4a1723100d2b040273c5c"
+    },
+    {
+      "path": "research/updates/zz-core-fields-2026-11-23.json",
+      "sha256": "524a2b94e3eb46ca1c6f285840cb3f3e2c672dbe7026c5bdc993192eaf4505ed"
+    },
+    {
+      "path": "research/updates/zz-extended-fields-2026-11-23.json",
+      "sha256": "d17a1c177b6e8dd7e363e95eae5ce535de227407f7b3265f08784c8782e2b412"
+    },
+    {
+      "path": "schemas/command.schema.json",
+      "sha256": "ce67e9ca054b8230b16e06e35ddcd7c238b1b48fa005ae01c4510212d70afe72"
+    },
+    {
+      "path": "schemas/create-game.schema.json",
+      "sha256": "e06003dec40f610b20f01b67b862b1c718baef367f65691a875363c2d8732109"
+    },
+    {
+      "path": "schemas/event.schema.json",
+      "sha256": "f21a1da2e25369decd12d8181b7daa775ed8b2617821358616d6db5c314871ef"
+    },
+    {
+      "path": "schemas/game.schema.json",
+      "sha256": "9a0375ecfe640f57d34b419d7377c2ee0d8a2956d6891d856e2ddb489d1f0ef9"
+    },
+    {
+      "path": "schemas/generate-validators.mjs",
+      "sha256": "7186d2db65ef426003b6e1a7d1caf784e1a7de032e42b032145f2468e442aa8f"
+    },
+    {
+      "path": "schemas/scenario.schema.json",
+      "sha256": "25b768da64162d984c9f4eb91f5bea127bab09be16a60ea9ba82f33a00ec53f0"
+    },
+    {
+      "path": "schemas/setup.schema.json",
+      "sha256": "a3d58a8d3e7bc539822493b547b4d2e3b2e7c35af56ae5006b6e13bfff0710f4"
+    },
+    {
+      "path": "scripts/build-offline.mjs",
+      "sha256": "80b453461e7da8bfdd7687c0c9807be6e3c611a3267fd4a5ec519a17d3497601"
+    },
+    {
+      "path": "scripts/check-assets.mjs",
+      "sha256": "7d00ad9f8d775cde4d824443f54e3c6efd24a1deb4e168fd8b17d1f0918c8cd5"
+    },
+    {
+      "path": "scripts/check-theme-contrast.mjs",
+      "sha256": "221e723ba722ea1114cde3042f330c5751bfedfb9d5a22f0ced3257b53816c34"
+    },
+    {
+      "path": "scripts/collect-licenses.mjs",
+      "sha256": "732aac157218c91224334bdb5419a5b2dcf6321fc355b9451ed7b06878eb3a4e"
+    },
+    {
+      "path": "scripts/release-gate.mjs",
+      "sha256": "904ea47291190eefe93c269cd8c45c943128a527a0f29bf37a5b8f616e524580"
+    },
+    {
+      "path": "scripts/research-audit.mjs",
+      "sha256": "7e1063f1a663702d4670bc8f5dee21833ea91e004e49174ed135a5916762d361"
+    },
+    {
+      "path": "scripts/research-updates.mjs",
+      "sha256": "75932cf672c7db63d1b6214d63bd1512dfff0b149847032912592505a0e8c904"
+    },
+    {
+      "path": "scripts/sync-research.mjs",
+      "sha256": "52e9ad012b34f67758132b8d22ad0d96813641b730451a2329f70d1d6630ac12"
+    },
+    {
+      "path": "src/app/App.tsx",
+      "sha256": "8d4116fa47cc281657473ef170a2f9595cff8bd5f2b7d28558b2e570b4934d18"
+    },
+    {
+      "path": "src/app/AppProvider.tsx",
+      "sha256": "5631a73145ecbb32b90f4a8b7a3c3e6bc512218149da260ef75b97ae69be2e93"
+    },
+    {
+      "path": "src/app/draftQueue.ts",
+      "sha256": "df0610048098828492488b2b5203e2077ce98c94d691c2abc9cf1cbfbe6b7fa2"
+    },
+    {
+      "path": "src/app/engineClient.ts",
+      "sha256": "cc118652a90fcdae43cbea276601ff7c2ff78726427b556b9f9b20caa6a8feca"
+    },
+    {
+      "path": "src/app/history.ts",
+      "sha256": "3546de9ac288c5109b164f8209ab690774d59c3cc1725ae1d5cf619dcbd11bbe"
+    },
+    {
+      "path": "src/app/public-channel.ts",
+      "sha256": "f433275cc8ac55d0598414a4b169b96ac707722950dfeac4590763203c8a4c01"
+    },
+    {
+      "path": "src/app/refreshQueue.ts",
+      "sha256": "d11d45b89770c35e8550890f52a7869cd7412d5cbb0c26e74cdb483c498b04e8"
+    },
+    {
+      "path": "src/app/setup.ts",
+      "sha256": "b3e21f1c6a8f88eb978661cfee71e6780c4535a1c899becc6bcd47856898a808"
+    },
+    {
+      "path": "src/app/statistics.ts",
+      "sha256": "1dfe08a210f959d855743295f40bcd83b0f03d60a7fa40a7c901284978dc82d7"
+    },
+    {
+      "path": "src/app/useDraft.ts",
+      "sha256": "c5ae4507a8e08e6134c922dc45321c017213f7dafab30b8d823695f5e967a1d6"
+    },
+    {
+      "path": "src/app/useGameCalculation.ts",
+      "sha256": "76300602e2bc50746a5bd47c37ef9e51f13808a1275011ec7f489bebd99cac4b"
+    },
+    {
+      "path": "src/app/useModeratorNote.ts",
+      "sha256": "62b4b70364fafcc4424574f53ab59ee8d766a91e5c111327bc30a2bf6ac40ae0"
+    },
+    {
+      "path": "src/app/utilities.ts",
+      "sha256": "cae3a094449659192ca824c43ea37de13b80b3c26dea270357aa9eb937831e5b"
+    },
+    {
+      "path": "src/app/validation.ts",
+      "sha256": "e3efdbc7aa3046edd72e62447d00c7a635d6dc8c3f1849b45fe37e13191a5942"
+    },
+    {
+      "path": "src/data/manual-scenario.ts",
+      "sha256": "d88daeb8c9d8398047260db314c4fe4d6e41dc7e4641c95e548c679c3b822813"
+    },
+    {
+      "path": "src/data/research.generated.json",
+      "sha256": "1ddc25139f737afd47dfd07cb8175d51ed938ff0f00a98091e93ebf36a8508ce"
+    },
+    {
+      "path": "src/data/workshop-scenario.ts",
+      "sha256": "3c530040016a150556f2a50b508e4c9dbd1af05696ea4d10e110afc3c3564501"
+    },
+    {
+      "path": "src/domain/engine.ts",
+      "sha256": "5a82f2c3311d5850066fc203ae8618504e23656f7915b893b8ae2471b2fa6cef"
+    },
+    {
+      "path": "src/domain/engine.worker.ts",
+      "sha256": "2051e8feed0deb61b9b044f848b79408b4958dfb33e97c09c03bea371f89959d"
+    },
+    {
+      "path": "src/domain/generated/helpers.js",
+      "sha256": "dc86f70c2fcfa6bb9aff315a018868bd96b11580fb596830f3c150a7afa30f21"
+    },
+    {
+      "path": "src/domain/generated/validators.d.ts",
+      "sha256": "30c001c0c0022e8d49b823af6c0403d62c7de9838cfa7b80035b96cc39c8b929"
+    },
+    {
+      "path": "src/domain/generated/validators.js",
+      "sha256": "cd6ec786dc1725318927d5751295e7f27a4bd3b989b870b807ee76af8737117c"
+    },
+    {
+      "path": "src/domain/history.ts",
+      "sha256": "00a99ed0ad2d95d30e10838f86c587e938743dd7bbb0f917aa07316c1be245d0"
+    },
+    {
+      "path": "src/domain/index.ts",
+      "sha256": "055e922dfc3b48901dff943f41274861fefd2dedee97c709adca7f35661911d5"
+    },
+    {
+      "path": "src/domain/projections.ts",
+      "sha256": "8a824369acd234827ce962f9187d450df50814b0fde8412a5d6a0df5593930eb"
+    },
+    {
+      "path": "src/domain/replay.ts",
+      "sha256": "cdc0e6b8034a12f6c0e4a8895b224ac97f733409089b768ef460f43590ee9035"
+    },
+    {
+      "path": "src/domain/resolver.ts",
+      "sha256": "f4429cf4cdcc8e16dade6963a7215d40d09e942af740d4f4d6ca3abca642053a"
+    },
+    {
+      "path": "src/domain/rules.ts",
+      "sha256": "8241b85b37d3aab2d3ed9fa1cd997cb529c8a6d4e99584ea9f6238f7993c8240"
+    },
+    {
+      "path": "src/domain/safety.ts",
+      "sha256": "85d820006e7cd3772a61d0272046aa681613a511f22ebeea89aba726342e50f9"
+    },
+    {
+      "path": "src/domain/targets.ts",
+      "sha256": "46fe3ac2e6bea5b0af30ecf66c5318d266742b9587f07fdc938d8dc7fe04e6be"
+    },
+    {
+      "path": "src/domain/types.ts",
+      "sha256": "8cbc794417fedcd1ddc28e51fb09bca19a14930c074f7849311ae2fcd8442e05"
+    },
+    {
+      "path": "src/domain/validation.ts",
+      "sha256": "fc7ccc52a41f739036139c1e0192ae37dd9ffa00ca37914f4b7f7f4578af2912"
+    },
+    {
+      "path": "src/features/BackupPanel.tsx",
+      "sha256": "3f0f7668721b9cb2df3e39d0325ebb2531f7eeaf6f8d7f8587881d8a86766be5"
+    },
+    {
+      "path": "src/features/BuilderPage.tsx",
+      "sha256": "e42c45e40eae156b8070cdef01896aa8deb09e9be95c35357ae5a423de8f99df"
+    },
+    {
+      "path": "src/features/Dashboard.tsx",
+      "sha256": "90ff47c4408e98ad59851324206b82a71f6b77728bcc9feb6180e29b15b37bd2"
+    },
+    {
+      "path": "src/features/GameHistory.tsx",
+      "sha256": "37ceb9e24bd7ab57a60b21f9716dd71fe96b9bc2d8a1a927b05a145ecd9d7aec"
+    },
+    {
+      "path": "src/features/GamePage.tsx",
+      "sha256": "7df88b3a6ca78e4c277097e40c515470d157aeb36cc22adfde27431897c93f03"
+    },
+    {
+      "path": "src/features/GroupsPage.tsx",
+      "sha256": "90430430a8dfccde22336d11a43212dddd4b1242ef8e722d6f546f351f5acd0a"
+    },
+    {
+      "path": "src/features/LearningPage.tsx",
+      "sha256": "3722c54cae14855eeca00e02e3ebadc20baece066ae9cf939343279983de34e1"
+    },
+    {
+      "path": "src/features/LibraryPage.tsx",
+      "sha256": "5dbd5eaf084d900ad92abec54241811b1360716ff1eacc7d972f50575fdabaea"
+    },
+    {
+      "path": "src/features/ModeratorControls.tsx",
+      "sha256": "149b3e37c9a8196407e3e866450b3cb34f7458ab58aef64c0c5c999baf980aac"
+    },
+    {
+      "path": "src/features/PrivateCards.tsx",
+      "sha256": "05d5cf51c005c25622bd14061138ec889ce90667d1ca71741f07131150ab056c"
+    },
+    {
+      "path": "src/features/PublicDisplay.tsx",
+      "sha256": "4249cd851d9c70d27b82c549a6cbfce967f19435ebee8ba3c322a815932f8eae"
+    },
+    {
+      "path": "src/features/SettingsPage.tsx",
+      "sha256": "281570d4fbee4fb49f296dbacf0ab8755a9811da6dfee73fa94ffcd3fe2b11b0"
+    },
+    {
+      "path": "src/features/SetupPage.tsx",
+      "sha256": "f7d0bafbd6bb9c8c785aff6cf06fcb895a17bacf5aeb56d3d7df2992a33fb45e"
+    },
+    {
+      "path": "src/features/StatsPage.tsx",
+      "sha256": "b912653c8ed38b1c9c60e1962b1fdc5b2736d7d57fc4489b49989386d85667f4"
+    },
+    {
+      "path": "src/features/catalog/BuilderControls.tsx",
+      "sha256": "adf880c1ba00c5c031e2c4c0a3ce0c7b6484229ab86f195eca0deb4c16035eb4"
+    },
+    {
+      "path": "src/features/catalog/DossierPanel.tsx",
+      "sha256": "e2bc2ddbbb61f77ad89600dc101f5d17154498679a8dd3370eaa7e415110ccec"
+    },
+    {
+      "path": "src/features/catalog/QuestionsPanel.tsx",
+      "sha256": "d952010bc81c9764497bca695ac49e5ef60eccdcfe31a3b422633873acad83af"
+    },
+    {
+      "path": "src/features/catalog/ScenarioGlyph.tsx",
+      "sha256": "9a2c528faf06b53e9163d0d9bc6c31e9a01f46ab8021eb24297283ecf5abc6a9"
+    },
+    {
+      "path": "src/features/catalog/builtins.ts",
+      "sha256": "b66ec6a72d47bf9b69d47f59ae46d2c29253b40d3d208bf73ccefb64fb9698e7"
+    },
+    {
+      "path": "src/features/catalog/catalog.css",
+      "sha256": "3db460cdedf6645aacc15e3954b751644cf6d59afafb837c250532b10fa7c327"
+    },
+    {
+      "path": "src/features/catalog/displayNames.ts",
+      "sha256": "9076e42ee3fe5539eb934cb4b6f63cd8e412afbdbeea4cc2e6d9f62d89cd78d1"
+    },
+    {
+      "path": "src/features/catalog/drafts.ts",
+      "sha256": "de9de5139949642b26fba7cf726176ca637d3f2c2bf1e79834a409c3a2e84b81"
+    },
+    {
+      "path": "src/features/catalog/packages.ts",
+      "sha256": "84b0b6775f8f9ecee44e28ce5f4e0b3cc9142ff1a56d73da05092dcb886c3c91"
+    },
+    {
+      "path": "src/features/catalog/punctuation.ts",
+      "sha256": "9279159f59574a72360858efa4c2a5053d22aa42269ff6a57b5282314f1b4a58"
+    },
+    {
+      "path": "src/features/catalog/research.ts",
+      "sha256": "090750ccc2bba97cc5b820774e81f6848e9600968f0dc40031f0b2331b66e404"
+    },
+    {
+      "path": "src/features/setup/RolePicker.tsx",
+      "sha256": "53bdd670365350392faf824a1d46c76840132f6846cc416879dbccbce52b3170"
+    },
+    {
+      "path": "src/main.tsx",
+      "sha256": "f513b0735206e178de820b8acb8f5b70d4e4e3d43ebf04368a917dd7c614e640"
+    },
+    {
+      "path": "src/offline/client.ts",
+      "sha256": "98210075e56dd27091205b4151fa180434beeb2e7b64035e55815f8e1b314d3d"
+    },
+    {
+      "path": "src/offline/service-worker.template.js",
+      "sha256": "030554e1eca2120c021ba8cc993818d9feb2f1941138685abbae6077748efb83"
+    },
+    {
+      "path": "src/release/gates.ts",
+      "sha256": "1c6bb129f0e71d93779a2749b8c058162866534db66987f6dcc3a5ffc3f6391b"
+    },
+    {
+      "path": "src/storage/backup.ts",
+      "sha256": "ee7b7ad12ecedfa25a688d5142ac8c67616965d9d03e5f27fcf534007231fbbb"
+    },
+    {
+      "path": "src/storage/crypto.ts",
+      "sha256": "f5619db297c80a1ab1fa53f98af30b5c35fb8eb7ac4599bc65eb2efa425fc2dc"
+    },
+    {
+      "path": "src/storage/errors.ts",
+      "sha256": "16220d89f94e9b452cb6e856126827d7c997503fea6b2777cbdb05482f4ef897"
+    },
+    {
+      "path": "src/storage/index.ts",
+      "sha256": "110f610374113d8fef4b65cea9be0647a83b094d8cb3ba7c512e34af05065d73"
+    },
+    {
+      "path": "src/storage/json.ts",
+      "sha256": "d1856fe198c2c80adefb1212c8121d3db3c574ac3198130c84cfc750ec5b05ab"
+    },
+    {
+      "path": "src/storage/operation.ts",
+      "sha256": "1e4f0ddc8277786246f2630a68bc4b5bd7c690fbe2a7a934852ff20e4729e1a6"
+    },
+    {
+      "path": "src/storage/schema.ts",
+      "sha256": "0bd119f5c4902bfd638f74fa2feb197f2ac24355afff38c7862081e642c45e42"
+    },
+    {
+      "path": "src/storage/store.ts",
+      "sha256": "2c8be263130ad081d859ee7c2a162a39574928f72e92b4dae261d4ad41e5186b"
+    },
+    {
+      "path": "src/storage/types.ts",
+      "sha256": "0914eb47f5533e1b14112667e8c2aa4bc13bcf9cafd0bd5afb8b6105fd9b6990"
+    },
+    {
+      "path": "src/ui/DocumentReader.tsx",
+      "sha256": "85d6304fa892b1538c119c8e943748697fada90b67bbc501751db03c221a7304"
+    },
+    {
+      "path": "src/ui/Icons.tsx",
+      "sha256": "ad09262996967ae6d62326b36e30d7e641c965380ea2eacb4625a2b9441f8f72"
+    },
+    {
+      "path": "src/ui/RoleArtPicker.tsx",
+      "sha256": "fa46d83e19235e15872585ea26b67fbb280b78ca1bd3de309c7b86f517402657"
+    },
+    {
+      "path": "src/ui/RoleGlyph.tsx",
+      "sha256": "57fbc74f9f8ad09f550228e7745b38e79680aa9d36757d6d558d857b0f229678"
+    },
+    {
+      "path": "src/ui/ThemePicker.tsx",
+      "sha256": "30f3409999783ca75a802606ccac9b7f0c1901c780027a9c62a27bc2ae804f70"
+    },
+    {
+      "path": "src/ui/Timer.tsx",
+      "sha256": "4e3ec42b9429983fc24b8b4f524e52daf3783b142d0d83d00f09ebfb8b9705a9"
+    },
+    {
+      "path": "src/ui/WorkspaceGate.tsx",
+      "sha256": "0e17616bee5fec82b53362c4afbc498fe668cbe069205768da53d97e1bb08caa"
+    },
+    {
+      "path": "src/ui/components.tsx",
+      "sha256": "1b3f60e208e97d63bbab5275bcc55304509e3b75b248cf931442316b0b1dc1d8"
+    },
+    {
+      "path": "src/ui/engineMessages.ts",
+      "sha256": "6ee6d3d2dc83619ab998dd3b38c17e6403f505429ecbbb99acb0cf929324a367"
+    },
+    {
+      "path": "src/ui/fonts.css",
+      "sha256": "ab1591051dc285d9cc0e559025edef6a0edc058067ef43ac84b2fc7141c097c8"
+    },
+    {
+      "path": "src/ui/noticeContext.tsx",
+      "sha256": "c67ba6c306c17d88e07b97acc01665549600f31e1cd6ca5464c865d850a80db3"
+    },
+    {
+      "path": "src/ui/preferences.tsx",
+      "sha256": "a475bee6908a329cf1e42e51e317484f99f3978c80643c9ca4773fde661b87b0"
+    },
+    {
+      "path": "src/ui/role-art-base.tsx",
+      "sha256": "473938cecb2447e732d386e921177f670cddb13d4921b1f2846e89e4329b13f0"
+    },
+    {
+      "path": "src/ui/role-art-identities.tsx",
+      "sha256": "8036c927936f09a1a4981920ee4d210d2f6a81cc701f127df16fbbafee6935de"
+    },
+    {
+      "path": "src/ui/role-art-palette.ts",
+      "sha256": "7e22c0b92fbae5e606590bec4a5438ff4cf02886842a07895e79d9e2b63182a9"
+    },
+    {
+      "path": "src/ui/role-art-picker.css",
+      "sha256": "1c4f6a95113650f478e72c41d808edfbe2d2af21f66738db6b7c43a2320f4090"
+    },
+    {
+      "path": "src/ui/role-art-registry.ts",
+      "sha256": "cc7c3c680e89f152e600f129b5f9ecc2f271136eac0ae3d30368665683d09162"
+    },
+    {
+      "path": "src/ui/styles.css",
+      "sha256": "d24534fa9e9f4f39cec12125f7336b1c8b76e1a53b317a96017afe485fe99efd"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "0ad470c8d5352aaaabd49eeb15f8c7e070e37488f30aafe08d5e049056ca31dc"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "6f5a9439f1a648b5e1f794ddb4da7f87c0a80769c22ef51e0547848da568115e"
+    },
+    {
+      "path": "vitest.config.ts",
+      "sha256": "4df699750f051daea13e243380a2793c054eb3fefd4b69e688d81aedd1ecb840"
+    }
+  ],
+  "catalog": {
+    "scenarios": 30,
+    "roles": 202,
+    "sourceRecords": 199,
+    "questions": 177,
+    "questionStatuses": {
+      "open": 127,
+      "resolved": 8,
+      "requires-edition": 19,
+      "conflicting": 23
+    },
+    "unresolvedQuestions": 169,
+    "fieldReviewLocations": 837,
+    "fieldReviewStatuses": {
+      "partial": 221,
+      "missing": 616
+    },
+    "fieldAuditMethod": "Explicit missing-value and uncertainty-marker inventory, plus reviewed questions. A partial field can contain both established facts and unresolved details. Flags do not determine rules or support.",
+    "searchLogEntries": 24,
+    "allRecordsRemainResearch": true,
+    "sourceCountMeaning": "Reference records, not independent publishers; includes user, art and search-log evidence.",
+    "addedRoleIds": [
+      "AYAW-R-WOLF",
+      "AYAW-R-VILLAGER",
+      "CAPO-R-DETECTIVE"
+    ],
+    "retiredScenarioId": "unknown_panahban",
+    "retirement": {
+      "replacementId": "fa_dadestan_club_lahijan",
+      "sourceId": "USR-PANAHBAN-20261123",
+      "reason": "منظور کاربر از نام قبلی پناهبان، سناریوی دادستان است. نقش پناه‌بان در دادستان حفظ می‌شود."
+    },
+    "guardianRolePreserved": "CLD-R05",
+    "questionReport": "research/scenario-questions.generated.md"
+  },
+  "art": {
+    "ownedIllustrations": 128,
+    "refinedExistingIllustrations": 25,
+    "roleRecordsMapped": 202,
+    "scenarioCoverMappings": 29,
+    "unknownIdentityCover": "search",
+    "source": "docs/icon-system.md",
+    "externalArtworkAdded": false
+  },
+  "automated": {
+    "testResult": "quality/test-runs/research-vitest.json",
+    "tests": 446,
+    "passed": 446,
+    "failed": 0,
+    "pending": 0,
+    "files": 43,
+    "typecheck": "passed during build",
+    "build": "quality/test-runs/research-build.log",
+    "assetCheck": "quality/test-runs/research-assets.log",
+    "themeCheck": "quality/test-runs/research-themes.log",
+    "themeTokenPairsPassed": 300,
+    "minimumTextTokenContrast": 5.041,
+    "limitation": "Tests validate implemented behaviors and data boundaries. They do not certify all external rules, accessibility or physical devices.",
+    "reportFormattingFollowup": "Report renderer trims trailing whitespace and identifies unspecified source limits explicitly; final runtime data unchanged.",
+    "reportFormattingFollowupEvidence": {
+      "file": "quality/test-runs/research-report-format.log",
+      "passedTests": 11,
+      "files": 1,
+      "runtimeDataChanged": false
+    }
+  },
+  "build": {
+    "id": "b2bba6f4ecc6439df51f",
+    "essentialFiles": 40,
+    "totalBytes": 2726510,
+    "entry": "./assets/index-BinK95KP.js",
+    "chunkSizeWarningRemains": true,
+    "temporaryQaHarnessBundled": false
+  },
+  "browser": {
+    "browser": "Cloud Chromium",
+    "previewUrl": "http://127.0.0.1:4173/",
+    "publicDeployment": false,
+    "dataAndArtChecks": [
+      "30 current scenario records; no standalone Panahban option",
+      "202 role records; all nine Dadestan identities visible",
+      "Dark and light artwork reviewed",
+      "Question/source panel and scenario filtering work",
+      "Escape closes modal and restores focus",
+      "No U+2014 in inspected rendered text"
+    ],
+    "narrowLayout": {
+      "buildId": "30796af8efa74d022f66",
+      "outerIframeWidth": 390,
+      "pageClientWidth": 375,
+      "pageScrollWidth": 375,
+      "modalClientWidth": 320,
+      "modalScrollWidth": 320,
+      "languages": [
+        "fa",
+        "en"
+      ],
+      "limit": "Same UI before export-filter-only correction; iframe viewport, not a physical phone."
+    },
+    "originUnavailable": {
+      "buildId": "b2bba6f4ecc6439df51f",
+      "method": "Prepared profile. Stopped the managed preview server, confirmed stopped status, then reloaded the existing app tab. No browser process restart or network-emulation switch.",
+      "entryObserved": "./assets/index-BinK95KP.js",
+      "passed": [
+        "App reload",
+        "Role library and nine Dadestan illustrations",
+        "Question overview and selected scenario details",
+        "Zodiac and Dadestan research JSON downloads"
+      ],
+      "exports": [
+        {
+          "scope": "zodiac",
+          "format": "mafia-research-review",
+          "questions": 8,
+          "roles": 11,
+          "sources": 6,
+          "aliases": [],
+          "bytes": 43152,
+          "sha256": "c950648292dc1f514022a95f69878970123ad104e0013ccc2d727d842731ac0c",
+          "parsedAndChecked": true
+        },
+        {
+          "scope": "dadestan",
+          "format": "mafia-research-review",
+          "questions": 21,
+          "roles": 9,
+          "sources": 5,
+          "aliases": [
+            "unknown_panahban"
+          ],
+          "bytes": 61638,
+          "sha256": "61595b4d687eb2f15cf299e7792915cb31e6794556adea972df303a2652c6290",
+          "parsedAndChecked": true
+        }
+      ],
+      "restoredPreview": true,
+      "limitation": "Origin-unavailable prepared-profile check only; not cold process, full network-offline matrix, eviction, physical device, every lazy route or GitHub Pages."
+    },
+    "completeExportEarlierSameData": {
+      "buildId": "30796af8efa74d022f66",
+      "format": "mafia-research-review",
+      "questions": 177,
+      "fieldGaps": 837,
+      "scenarios": 30,
+      "roles": 202,
+      "usedSources": 167,
+      "searchLogEntries": 24,
+      "bytes": 832964,
+      "scope": "Downloaded and parsed with origin server stopped; final build changed only per-scenario alias/source filtering."
+    },
+    "finalLanguage": "fa",
+    "finalTheme": "dark",
+    "realPlayerDataCreatedOrDeleted": false
+  },
+  "unchangedContracts": {
+    "paths": [
+      "src/domain",
+      "src/storage",
+      "schemas",
+      "package.json",
+      "package-lock.json",
+      "research/baseline"
+    ],
+    "verifiedAgainstBaseline": true
+  },
+  "release": {
+    "publicReleaseAllowed": false,
+    "catalogCommitmentFinalized": false,
+    "deploymentPerformed": false,
+    "status": "blocked",
+    "gateReport": "quality/test-runs/research-release-gate.log",
+    "remainingReference": "docs/open-issues.md",
+    "questionAnswersAllComplete": false,
+    "gateExitCode": 1,
+    "gateMessage": "PUBLIC RELEASE BLOCKED (pre-publish)"
+  }
+}

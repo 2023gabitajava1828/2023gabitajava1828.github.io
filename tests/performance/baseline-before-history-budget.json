@@ -1,0 +1,200 @@
+{
+  "observedAt": "2026-11-23T17:58:17.301Z",
+  "environment": "Node 24.22.3, Vite SSR, linux/x64",
+  "limits": {
+    "jsonDepth": 32,
+    "jsonNodes": 500000,
+    "jsonStringUnits": 16777216,
+    "scenarioStringUnits": 1048576,
+    "predicateDepth": 16,
+    "predicateNodes": 2000,
+    "evaluationSteps": 100000,
+    "resolvedEffects": 2000,
+    "historyCheckpoints": 50
+  },
+  "profiles": [
+    {
+      "profile": "100-players-100-votes",
+      "playerCount": 100,
+      "resourceCount": 1,
+      "acceptedCommands": 100,
+      "failure": null,
+      "checkpoints": [
+        {
+          "commands": 20,
+          "snapshot": {
+            "nodes": 89145,
+            "stringUnits": 835092,
+            "bytes": 1346300
+          },
+          "history": {
+            "nodes": 86940,
+            "stringUnits": 814180,
+            "bytes": 1312725
+          },
+          "undoCount": 22,
+          "redoCount": 0,
+          "eventLogBytes": 710650,
+          "validationMs": 72.2,
+          "valid": true,
+          "meanMs": 97.52,
+          "p50Ms": 102.28,
+          "p95Ms": 230.08,
+          "maxMs": 230.08
+        },
+        {
+          "commands": 50,
+          "snapshot": {
+            "nodes": 206328,
+            "stringUnits": 1946759,
+            "bytes": 3123379
+          },
+          "history": {
+            "nodes": 204003,
+            "stringUnits": 1924557,
+            "bytes": 3087914
+          },
+          "undoCount": 50,
+          "redoCount": 0,
+          "eventLogBytes": 1667755,
+          "validationMs": 131.69,
+          "valid": true,
+          "meanMs": 191.28,
+          "p50Ms": 186.06,
+          "p95Ms": 354.99,
+          "maxMs": 372.12
+        },
+        {
+          "commands": 80,
+          "snapshot": {
+            "nodes": 218448,
+            "stringUnits": 2076910,
+            "bytes": 3314135
+          },
+          "history": {
+            "nodes": 216003,
+            "stringUnits": 2053418,
+            "bytes": 3276780
+          },
+          "undoCount": 50,
+          "redoCount": 0,
+          "eventLogBytes": 2681560,
+          "validationMs": 135.17,
+          "valid": true,
+          "meanMs": 243.31,
+          "p50Ms": 289.74,
+          "p95Ms": 372.12,
+          "maxMs": 525.92
+        },
+        {
+          "commands": 100,
+          "snapshot": {
+            "nodes": 226528,
+            "stringUnits": 2163778,
+            "bytes": 3441409
+          },
+          "history": {
+            "nodes": 224003,
+            "stringUnits": 2139425,
+            "bytes": 3402791
+          },
+          "undoCount": 50,
+          "redoCount": 0,
+          "eventLogBytes": 3388949,
+          "validationMs": 194.49,
+          "valid": true,
+          "meanMs": 264.87,
+          "p50Ms": 304.61,
+          "p95Ms": 409.13,
+          "maxMs": 525.92
+        }
+      ],
+      "finalSnapshot": {
+        "nodes": 226528,
+        "stringUnits": 2163778,
+        "bytes": 3441409
+      },
+      "finalUndoCount": 50,
+      "eventLogBytes": 3388949,
+      "meanMs": 264.87,
+      "p50Ms": 304.61,
+      "p95Ms": 409.13,
+      "maxMs": 525.92
+    },
+    {
+      "profile": "100-players-5-abilities-100-intents",
+      "playerCount": 100,
+      "resourceCount": 500,
+      "acceptedCommands": 64,
+      "failure": {
+        "attemptedCommand": 65,
+        "status": "rejected",
+        "issues": [
+          {
+            "code": "DATA_LIMIT",
+            "severity": "error",
+            "messageKey": "engine.data_limit",
+            "path": ["undoStack", 49, "after", "resources", 438]
+          }
+        ]
+      },
+      "checkpoints": [
+        {
+          "commands": 20,
+          "snapshot": {
+            "nodes": 202944,
+            "stringUnits": 1971880,
+            "bytes": 3050685
+          },
+          "history": {
+            "nodes": 197825,
+            "stringUnits": 1921462,
+            "bytes": 2972832
+          },
+          "undoCount": 22,
+          "redoCount": 0,
+          "eventLogBytes": 1572363,
+          "validationMs": 194.79,
+          "valid": true,
+          "meanMs": 215.28,
+          "p50Ms": 202.26,
+          "p95Ms": 342.84,
+          "maxMs": 342.84
+        },
+        {
+          "commands": 50,
+          "snapshot": {
+            "nodes": 481512,
+            "stringUnits": 4743010,
+            "bytes": 7285632
+          },
+          "history": {
+            "nodes": 476003,
+            "stringUnits": 4687702,
+            "bytes": 7201059
+          },
+          "undoCount": 50,
+          "redoCount": 0,
+          "eventLogBytes": 3818733,
+          "validationMs": 377.55,
+          "valid": true,
+          "meanMs": 482.55,
+          "p50Ms": 452.29,
+          "p95Ms": 979.22,
+          "maxMs": 1127.5
+        }
+      ],
+      "finalSnapshot": {
+        "nodes": 499894,
+        "stringUnits": 4973208,
+        "bytes": 7602089
+      },
+      "finalUndoCount": 50,
+      "eventLogBytes": 4936031,
+      "meanMs": 592.62,
+      "p50Ms": 550.76,
+      "p95Ms": 1108.98,
+      "maxMs": 1211.85
+    }
+  ]
+}

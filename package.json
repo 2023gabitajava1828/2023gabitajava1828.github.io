@@ -1,0 +1,39 @@
+{
+  "name": "mafia-platform",
+  "version": "0.1.0-internal",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "start": "vite --host 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "node scripts/sync-research.mjs && node scripts/collect-licenses.mjs && tsc --noEmit && vite build && node scripts/build-offline.mjs",
+    "check:release": "node scripts/release-gate.mjs",
+    "check:assets": "node scripts/check-assets.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 5173",
+    "format": "prettier --write src tests scripts *.ts *.json docs quality/*.md",
+    "format:check": "prettier --check src tests scripts *.ts *.json docs quality/*.md",
+    "check:themes": "node scripts/check-theme-contrast.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-arabic": "5.3.0",
+    "idb": "8.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "ajv": "8.20.0",
+    "fake-indexeddb": "6.2.8",
+    "prettier": "3.6.2",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.1"
+  }
+}

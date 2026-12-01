@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/licenses/
+coverage/
+.sites-runtime/
+.env*
+*.log
+qa/screenshots/
+quality/test-runs/*.tmp
+!quality/test-runs/*.log

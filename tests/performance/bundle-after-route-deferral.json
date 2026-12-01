@@ -1,0 +1,168 @@
+{
+  "observedAt": "2026-11-23T20:29:00.414Z",
+  "baseline": {
+    "commit": "b39d9eb",
+    "buildId": "8f209ccbc2d49804895e",
+    "entry": "index-DuurG0hz.js",
+    "raw": 685338,
+    "gzip": 141316,
+    "essentialAssets": 44,
+    "totalBytes": 2489850,
+    "note": "Captured from the original dist before edits. The root integration build replaced dist while the controlled pair was measured; that newer build is recorded separately."
+  },
+  "limitations": "Controlled in-memory Vite build pair freezes all source files, then restores only App.tsx and AppProvider.tsx from baseline for the first profile. Other concurrent UI work is identical in both profiles. No dist files changed. Bytes/gzip are build sizes, not browser timing. Offline assembly must separately include every emitted chunk. pageJavaScriptBytes includes browser-page chunks, excludes the worker asset.",
+  "profiles": [
+    {
+      "mode": "same-tree-before-performance",
+      "entry": "assets/index-BXi68adk.js",
+      "entryRawBytes": 698699,
+      "entryGzipBytes": 146069,
+      "eagerJavaScriptBytes": 698699,
+      "eagerFiles": ["assets/index-BXi68adk.js"],
+      "publicDisplayInEager": true,
+      "chunks": [
+        {
+          "file": "assets/index-BXi68adk.js",
+          "bytes": 698699
+        },
+        {
+          "file": "assets/BuilderPage-CuNJNHBI.js",
+          "bytes": 56012
+        },
+        {
+          "file": "assets/GamePage-4aDdrZqG.js",
+          "bytes": 68643
+        },
+        {
+          "file": "assets/GroupsPage-CHMMDWZP.js",
+          "bytes": 13569
+        },
+        {
+          "file": "assets/LearningPage-B5dnkGPR.js",
+          "bytes": 38642
+        },
+        {
+          "file": "assets/LibraryPage-Cf79GN2G.js",
+          "bytes": 398060
+        },
+        {
+          "file": "assets/SettingsPage-9tevco9U.js",
+          "bytes": 24153
+        },
+        {
+          "file": "assets/SetupPage-Du3z92E7.js",
+          "bytes": 19564
+        },
+        {
+          "file": "assets/StatsPage-Cvh9JHHx.js",
+          "bytes": 26309
+        },
+        {
+          "file": "assets/builtins-CNPkw9p3.js",
+          "bytes": 4564
+        },
+        {
+          "file": "assets/manual-scenario-B4DOq8om.js",
+          "bytes": 1899
+        },
+        {
+          "file": "assets/setup-CPnGhuJ7.js",
+          "bytes": 773
+        },
+        {
+          "file": "assets/useDraft-Bosxgp83.js",
+          "bytes": 3132
+        },
+        {
+          "file": "assets/workshop-scenario-DjKGbtBv.js",
+          "bytes": 7720
+        }
+      ],
+      "pageJavaScriptBytes": 1361739
+    },
+    {
+      "mode": "same-tree-after-performance",
+      "entry": "assets/index-BRr4BNER.js",
+      "entryRawBytes": 688770,
+      "entryGzipBytes": 142673,
+      "eagerJavaScriptBytes": 688770,
+      "eagerFiles": ["assets/index-BRr4BNER.js"],
+      "publicDisplayInEager": false,
+      "chunks": [
+        {
+          "file": "assets/index-BRr4BNER.js",
+          "bytes": 688770
+        },
+        {
+          "file": "assets/BuilderPage-CSgVAp3a.js",
+          "bytes": 56007
+        },
+        {
+          "file": "assets/GamePage-DbR4Bmwe.js",
+          "bytes": 68740
+        },
+        {
+          "file": "assets/GroupsPage-CzKCmi7o.js",
+          "bytes": 13569
+        },
+        {
+          "file": "assets/LearningPage-BEWyTkas.js",
+          "bytes": 38647
+        },
+        {
+          "file": "assets/LibraryPage-DaXCtwgv.js",
+          "bytes": 398070
+        },
+        {
+          "file": "assets/PublicDisplay-ZW1Uc68N.js",
+          "bytes": 10347
+        },
+        {
+          "file": "assets/SettingsPage-6qiEXfGe.js",
+          "bytes": 24181
+        },
+        {
+          "file": "assets/SetupPage-DmVUW5sT.js",
+          "bytes": 19559
+        },
+        {
+          "file": "assets/StatsPage-BH31ualY.js",
+          "bytes": 26309
+        },
+        {
+          "file": "assets/Timer-C3juBcSY.js",
+          "bytes": 1646
+        },
+        {
+          "file": "assets/builtins-Do7Cvo2L.js",
+          "bytes": 4564
+        },
+        {
+          "file": "assets/manual-scenario-B4DOq8om.js",
+          "bytes": 1899
+        },
+        {
+          "file": "assets/setup-BGbFE4IG.js",
+          "bytes": 773
+        },
+        {
+          "file": "assets/useDraft-CsH8bVAM.js",
+          "bytes": 3132
+        },
+        {
+          "file": "assets/workshop-scenario-DjKGbtBv.js",
+          "bytes": 7720
+        }
+      ],
+      "pageJavaScriptBytes": 1363933
+    }
+  ],
+  "integrationBuildAtMeasurement": {
+    "buildId": "0e791f9510c74d847299",
+    "entry": "index-BRr4BNER.js",
+    "raw": 688770,
+    "gzip": 142673,
+    "essentialAssets": 40,
+    "totalBytes": 2236215
+  }
+}

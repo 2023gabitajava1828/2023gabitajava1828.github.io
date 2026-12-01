@@ -1,0 +1,114 @@
+{
+  "observedAt": "2026-11-23T20:28:37.048Z",
+  "environment": "Node 24.22.3, Vite SSR, fake-indexeddb, linux/x64",
+  "limitations": "Synthetic 100-game plain workspace, 12 players per game; measures refresh reads/decode/validation only. Excludes command computation, persistence write, real disk, encryption, DOM, browser scheduling and devices. Seven alternating measured rounds after one warmup per path; no user data.",
+  "fixture": {
+    "games": 100,
+    "playersPerGame": 12,
+    "snapshotBytes": 675690
+  },
+  "profiles": [
+    {
+      "path": "previous",
+      "repositoryListCalls": 8,
+      "repositoryReadCalls": 0,
+      "validatedDocuments": 200,
+      "meanMs": 541.99,
+      "samples": [
+        {
+          "round": 0,
+          "path": "previous",
+          "milliseconds": 658.8,
+          "checkedDocuments": 200
+        },
+        {
+          "round": 1,
+          "path": "previous",
+          "milliseconds": 508.31,
+          "checkedDocuments": 200
+        },
+        {
+          "round": 2,
+          "path": "previous",
+          "milliseconds": 504.42,
+          "checkedDocuments": 200
+        },
+        {
+          "round": 3,
+          "path": "previous",
+          "milliseconds": 526.44,
+          "checkedDocuments": 200
+        },
+        {
+          "round": 4,
+          "path": "previous",
+          "milliseconds": 500.26,
+          "checkedDocuments": 200
+        },
+        {
+          "round": 5,
+          "path": "previous",
+          "milliseconds": 551.24,
+          "checkedDocuments": 200
+        },
+        {
+          "round": 6,
+          "path": "previous",
+          "milliseconds": 544.45,
+          "checkedDocuments": 200
+        }
+      ]
+    },
+    {
+      "path": "current",
+      "repositoryListCalls": 0,
+      "repositoryReadCalls": 2,
+      "validatedDocuments": 2,
+      "meanMs": 6.53,
+      "samples": [
+        {
+          "round": 0,
+          "path": "current",
+          "milliseconds": 16.3,
+          "checkedDocuments": 2
+        },
+        {
+          "round": 1,
+          "path": "current",
+          "milliseconds": 5.06,
+          "checkedDocuments": 2
+        },
+        {
+          "round": 2,
+          "path": "current",
+          "milliseconds": 4.59,
+          "checkedDocuments": 2
+        },
+        {
+          "round": 3,
+          "path": "current",
+          "milliseconds": 5.55,
+          "checkedDocuments": 2
+        },
+        {
+          "round": 4,
+          "path": "current",
+          "milliseconds": 4.43,
+          "checkedDocuments": 2
+        },
+        {
+          "round": 5,
+          "path": "current",
+          "milliseconds": 4.37,
+          "checkedDocuments": 2
+        },
+        {
+          "round": 6,
+          "path": "current",
+          "milliseconds": 5.42,
+          "checkedDocuments": 2
+        }
+      ]
+    }
+  ]
+}

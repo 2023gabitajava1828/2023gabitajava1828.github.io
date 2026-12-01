@@ -1,0 +1,118 @@
+.role-art-field {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+  align-content: start;
+}
+
+.role-art-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.role-art-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: start;
+}
+
+.role-art-trigger > .role-glyph,
+.role-art-trigger > svg {
+  flex-shrink: 0;
+}
+
+.role-art-current {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.role-art-current > span {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+
+.role-art-dialog {
+  display: grid;
+  gap: 12px;
+}
+
+.role-art-search {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.role-art-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.role-art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 92px), 1fr));
+  gap: 10px;
+  max-block-size: min(55vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 8px;
+}
+
+.role-art-choice {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 8px;
+  min-inline-size: 0;
+  min-block-size: 112px;
+  padding: 12px 8px;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.role-art-choice:hover,
+.role-art-trigger:hover {
+  border-color: var(--accent);
+}
+
+.role-art-choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.role-art-selected {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  display: grid;
+  place-items: center;
+  inline-size: 22px;
+  block-size: 22px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.role-art-empty {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}

@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> mafia-platform@0.1.0-internal test
+> vitest run tests/integration tests/catalog --reporter=json --outputFile=quality/test-runs/ui-vitest.json
+
+JSON report written to /workspace/scratch/98886a21df6b/mafia-platform/quality/test-runs/ui-vitest.json

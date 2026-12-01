@@ -1,0 +1,51 @@
+{
+  "format": "mafia-research-update",
+  "version": 1,
+  "asOf": "2026-11-23",
+  "sources": [
+    {
+      "id": "USR-PANAHBAN-20261123",
+      "title": "توضیح کاربر درباره نام پناهبان و دادستان",
+      "publisher": "کاربر پروژه",
+      "url": "",
+      "sourceDate": "2026-11-23",
+      "accessedAt": "2026-11-23",
+      "access": "پیام مستقیم کاربر در همین گفتگو",
+      "relationship": "مرجع تعیین منظور کاربر از نام قبلی؛ منبع تایید قوانین ناشر نیست",
+      "limits": "کاربر تصریح کرد منظور قبلی از سناریوی پناهبان همان دادستان بوده است. این توضیح فقط پرونده تکراری را می‌بندد و قواعد نامشخص را تعیین نمی‌کند."
+    }
+  ],
+  "scenarioPatches": [
+    {
+      "id": "fa_dadestan_club_lahijan",
+      "fields": {
+        "18": "رونویسی کاربر، راهنمای ثانویه Farid و هویت انتشار ویدیوی وین کامپلکس بررسی شدند. متن یا صدای آموزش ویدیو دریافت نشده و همسانی نسخه‌ها قطعی نیست. کاربر روشن کرد نام قبلی پناهبان به همین دادستان اشاره می‌کرد؛ مدخل مستقل حذف شد و نقش حفظ شد. [CLD-S01؛ CORE-FARID-DADESTAN؛ CORE-WIN-DADESTAN-VIDEO؛ USR-PANAHBAN-20261123]"
+      },
+      "sourceIds": ["CLD-S01", "CORE-WIN-DADESTAN-VIDEO", "CORE-FARID-DADESTAN", "USR-PANAHBAN-20261123"]
+    }
+  ],
+  "rolePatches": [],
+  "retireScenarios": [
+    {
+      "id": "unknown_panahban",
+      "replacementId": "fa_dadestan_club_lahijan",
+      "sourceId": "USR-PANAHBAN-20261123",
+      "reason": "منظور کاربر از نام قبلی پناهبان، سناریوی دادستان است. نقش پناه‌بان در دادستان حفظ می‌شود."
+    }
+  ],
+  "questions": [
+    {
+      "id": "IDENTITY-Q01",
+      "scenarioId": "fa_dadestan_club_lahijan",
+      "topic": "هویت نام قبلی",
+      "priority": "P2",
+      "status": "resolved",
+      "questionFa": "آیا منظور کاربر از پناهبان یک سناریوی مستقل است؟",
+      "answerFa": "خیر. کاربر در پیام تازه مشخص کرد منظورش دادستان است؛ مدخل مستقل حذف شد و نقش پناه‌بان حفظ شد.",
+      "sourceIds": ["USR-PANAHBAN-20261123"],
+      "evidenceUrls": [],
+      "neededEvidence": "این ابهام درباره منظور کاربر با توضیح صریح او بسته شد؛ تایید قواعد به منابع خودش نیاز دارد."
+    }
+  ],
+  "searchLog": []
+}

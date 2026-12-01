@@ -1,0 +1,17 @@
+{
+  "recoveredAt": "2026-11-23",
+  "report": {
+    "file": "Mafia_Platform_Research_and_Specification.docx",
+    "library_file_id": "libfile_fde3_f-390510973e4881919b573f9ecdcde309_8c3e493090848191aa1b43ff7fa108fe",
+    "version": 0,
+    "sha256": "8970f8145b0a0b192a24b87f1baaf2a8e0bccb4c892d9127c68774393e636eb8",
+    "size": 82594
+  },
+  "register": {
+    "file": "Mafia_Research_Register.xlsx",
+    "library_file_id": "libfile_fde3_f-0882209058f88191a4dad9a78e80a1fd_8c3e493090848191aa1b43ff7fa108fe",
+    "version": 0,
+    "sha256": "0a5e51cd47355f70270f7deb548bb71fff6ce9bdab1c2a3244f6e564112d2e97",
+    "size": 72680
+  }
+}

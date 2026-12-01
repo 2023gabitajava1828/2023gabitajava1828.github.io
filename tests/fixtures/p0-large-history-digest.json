@@ -1,0 +1,13 @@
+{
+  "description": "Captured from legacy engine 1.0.0 before the opt-in budgeted history extension. Starting from p0-saved-game.snapshot, append 13 specified synthetic notes. Digests preserve original outputs without committing megabytes of repetitive fixture text.",
+  "baseFixture": "p0-saved-game.json",
+  "commandCount": 13,
+  "noteIdPrefix": "compat-large-",
+  "firstCodePoint": 65,
+  "noteLength": 20000,
+  "finalRevision": 18,
+  "undoCount": 13,
+  "snapshotBytes": 3704765,
+  "snapshotSha256": "350e3e98fd4daf84a49b2f85336fe640c938ec45ecfb4af7adfb4bb55cf5376a",
+  "eventsSha256": "26c51df380892a828c238f79e2fbb73afaa34b463f824d14d9712656b174674c"
+}

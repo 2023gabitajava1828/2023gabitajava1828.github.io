@@ -2,6 +2,15 @@ import type { EngineIssue, GameState, ScenarioDefinition } from '../domain/types
 import type { Language } from './preferences';
 
 const messages: Record<string, [string, string]> = {
+  GAME_NOT_FINISHED: [
+    'اصلاح نتیجه فقط برای بازی پایان‌یافته مجاز است.',
+    'Only a finished game can have its result corrected.',
+  ],
+  CORRECTION_REQUIRES_MANUAL_OUTCOME: [
+    'نتیجه اصلاحی را با دلیل گرداننده ثبت کن.',
+    'Record a corrected result with a moderator reason.',
+  ],
+  OUTCOME_UNCHANGED: ['نتیجه تازه با نتیجه فعلی یکسان است.', 'The new result matches the current result.'],
   EMPTY_NAME: ['نام خالی است.', 'A name is empty.'],
   SCHEMA_INVALID: [
     'ساختار داده با نسخه قرارداد سازگار نیست.',

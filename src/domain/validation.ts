@@ -962,6 +962,9 @@ export function validateEvent(input: unknown): ValidationResult {
   if (!validTimestamp(event.at)) return { valid: false, issues: [issue('INVALID_TIMESTAMP', ['at'])] };
   if (event.disclosure.audience !== 'moderator')
     return { valid: false, issues: [issue('EVENT_REQUIRES_PRIVATE_STORAGE', ['disclosure'])] };
+  const command = event.payload.command as unknown as CommandEnvelope['command'] | undefined;
+  if ((event.type === 'game.outcome-corrected') !== (command?.type === 'correct-outcome'))
+    return { valid: false, issues: [issue('EVENT_OUTCOME_CORRECTION', ['type'])] };
   return ok();
 }
 

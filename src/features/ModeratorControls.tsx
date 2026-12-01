@@ -858,27 +858,52 @@ export function VotingPanel({ game }: { game: GameState }) {
   );
 }
 
-export function FinishGameDialog({ game, onClose }: { game: GameState; onClose: () => void }) {
+export function FinishGameDialog({
+  game,
+  onClose,
+  correction = false,
+}: {
+  game: GameState;
+  onClose: () => void;
+  correction?: boolean;
+}) {
   const app = useApp();
   const { t, prefs } = usePrefs();
-  const [kind, setKind] = useState<GameOutcome['kind']>('winners'),
-    [teams, setTeams] = useState<string[]>([]),
-    [players, setPlayers] = useState<string[]>([]),
+  const [kind, setKind] = useState<GameOutcome['kind']>(
+      correction ? game.outcome?.kind || 'winners' : 'winners',
+    ),
+    [teams, setTeams] = useState<string[]>(correction ? [...(game.outcome?.winnerTeamIds || [])] : []),
+    [players, setPlayers] = useState<string[]>(correction ? [...(game.outcome?.winnerPlayerIds || [])] : []),
     [reason, setReason] = useState('');
-  const evaluationState = useGameCalculation(game, 'evaluateWin', true),
+  const evaluationState = useGameCalculation(game, 'evaluateWin', !correction),
     evaluation = evaluationState.value;
   const save = async (outcome: GameOutcome) => {
-    if (await app.command(game, { type: 'finish-game', outcome })) onClose();
+    const command = correction
+      ? { type: 'correct-outcome' as const, outcome, reason }
+      : { type: 'finish-game' as const, outcome };
+    if (await app.command(game, command)) onClose();
   };
   return (
-    <Modal title={t('ثبت نتیجه نهایی', 'Record final result')} onClose={onClose}>
+    <Modal
+      title={
+        correction
+          ? t('اصلاح نتیجه نهایی', 'Correct final result')
+          : t('ثبت نتیجه نهایی', 'Record final result')
+      }
+      onClose={onClose}
+    >
       <p>
-        {t(
-          'پایان بازی و نام برندگان در نمای عمومی دیده می‌شود. دلیل تصمیم در تاریخچه خصوصی می‌ماند.',
-          'Completion and winners are public. Your decision reason remains in private history.',
-        )}
+        {correction
+          ? t(
+              'نتیجه قبلی در تاریخچه حفظ می‌شود. نتیجه تازه و برندگان بلافاصله در آمار و نمای عمومی اعمال می‌شوند. دلیل اصلاح محرمانه می‌ماند.',
+              'The previous result stays in history. The new result and winners immediately update statistics and the public display. The correction reason stays private.',
+            )
+          : t(
+              'پایان بازی و نام برندگان در نمای عمومی دیده می‌شود. دلیل تصمیم در تاریخچه خصوصی می‌ماند.',
+              'Completion and winners are public. Your decision reason remains in private history.',
+            )}
       </p>
-      {evaluation?.status === 'resolved' && (
+      {!correction && evaluation?.status === 'resolved' && (
         <div className="info-callout">
           <p>{t('شرط برد تعریف‌شده برقرار است.', 'A defined victory condition is satisfied.')}</p>
           <Button onClick={() => void save(evaluation.outcome)} disabled={app.saving}>
@@ -886,7 +911,7 @@ export function FinishGameDialog({ game, onClose }: { game: GameState; onClose: 
           </Button>
         </div>
       )}
-      {evaluation?.status === 'needs-ruling' && (
+      {!correction && evaluation?.status === 'needs-ruling' && (
         <p className="help-text">
           {t(
             'قواعد برد برای تصمیم خودکار کافی نیستند. نتیجه را با دلیل ثبت کن.',
@@ -894,7 +919,7 @@ export function FinishGameDialog({ game, onClose }: { game: GameState; onClose: 
           )}
         </p>
       )}
-      {evaluationState.loading && (
+      {!correction && evaluationState.loading && (
         <p role="status">{t('بررسی شرط‌های برد…', 'Checking victory conditions…')}</p>
       )}
       <Field label={t('نوع نتیجه', 'Result type')}>
@@ -939,7 +964,13 @@ export function FinishGameDialog({ game, onClose }: { game: GameState; onClose: 
           </Field>
         </>
       )}
-      <Field label={t('دلیل نتیجه (محرمانه)', 'Result reason (private)')}>
+      <Field
+        label={
+          correction
+            ? t('دلیل اصلاح (محرمانه)', 'Correction reason (private)')
+            : t('دلیل نتیجه (محرمانه)', 'Result reason (private)')
+        }
+      >
         <textarea value={reason} maxLength={5000} rows={3} onChange={(e) => setReason(e.target.value)} />
       </Field>
       <Button
@@ -956,7 +987,9 @@ export function FinishGameDialog({ game, onClose }: { game: GameState; onClose: 
           })
         }
       >
-        {t('ثبت و پایان بازی', 'Record & finish game')}
+        {correction
+          ? t('ثبت اصلاح نتیجه', 'Record correction')
+          : t('ثبت و پایان بازی', 'Record & finish game')}
       </Button>
     </Modal>
   );

@@ -242,7 +242,13 @@ function accepted(
     type,
     disclosure: { audience: 'moderator' },
     ruleRefs: [],
-    payload: jsonPayload({ command: envelope.command, actor: envelope.actor, position, disclosures }),
+    payload: jsonPayload({
+      command: envelope.command,
+      actor: envelope.actor,
+      position,
+      disclosures,
+      ...(envelope.command.type === 'correct-outcome' ? { previousOutcome: state.outcome } : {}),
+    }),
   };
   const validEvent = validateEvent(event);
   if (!validEvent.valid) return { status: 'rejected', issues: validEvent.issues };
@@ -702,6 +708,28 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
           },
         },
         'game.finished',
+        [disclosure('announcement', 'outcome')],
+        'barrier',
+      );
+    }
+    case 'correct-outcome': {
+      if (state.lifecycle !== 'finished') return rejected('GAME_NOT_FINISHED');
+      if (!command.reason.trim()) return rejected('REASON_REQUIRED');
+      const outcomeValidation = validateOutcome(
+        command.outcome,
+        new Set(state.players.map((player) => player.id)),
+        new Set(state.scenario.teams.map((team) => team.id)),
+      );
+      if (!outcomeValidation.valid) return { status: 'rejected', issues: outcomeValidation.issues };
+      if (command.outcome.basis !== 'manual') return rejected('CORRECTION_REQUIRES_MANUAL_OUTCOME');
+      if (sameJson(command.outcome, state.outcome)) return rejected('OUTCOME_UNCHANGED');
+      return accept(
+        {
+          ...position,
+          outcome: command.outcome,
+          publicState: { ...state.publicState, outcome: command.outcome },
+        },
+        'game.outcome-corrected',
         [disclosure('announcement', 'outcome')],
         'barrier',
       );

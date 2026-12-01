@@ -451,6 +451,7 @@ export type GameEventType =
   | 'observation.disclosed'
   | 'note.set'
   | 'game.finished'
+  | 'game.outcome-corrected'
   | 'history.undone'
   | 'history.redone';
 
@@ -514,6 +515,7 @@ export type GameCommand =
   | { readonly type: 'record-observation-disclosure'; readonly observationId: string }
   | { readonly type: 'set-note'; readonly note: ModeratorNote }
   | { readonly type: 'finish-game'; readonly outcome: GameOutcome }
+  | { readonly type: 'correct-outcome'; readonly outcome: GameOutcome; readonly reason: string }
   | { readonly type: 'undo-command' | 'redo-command' };
 
 export interface CommandEnvelope {

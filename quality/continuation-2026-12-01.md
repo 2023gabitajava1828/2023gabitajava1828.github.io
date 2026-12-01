@@ -13,3 +13,9 @@ After the first push GitHub automatically configured a legacy Pages source on `m
 CI has read permissions only and runs installation, source-configuration checking, typecheck, tests, build and asset/theme checks. It has no Pages upload/deploy step. `npm run check:pages-source` refuses a direct branch source; run it and inspect remote workflows before every push. The build continues to generate unmodified license notices from the lockfile.
 
 Baseline tests do not establish physical-device acceptance, source-rule correctness, cold offline behavior or the cause of the historical missing-workspace observation. Public release remains blocked.
+
+## Final result correction
+
+The finished-game view now offers a reasoned final-result correction. The append-only event preserves the prior outcome, updates the public winner allowlist and statistics, and seals Undo after publication. Its reason and prior private result stay out of the public projection. Archived games require unarchiving first. Old snapshots and event serialization remain compatible.
+
+On Node 24.23.0, all 467 tests in 45 files and TypeScript passed after integration. Independent tests cover replay tampering, invalid references/lifecycle, failed saves, correction reason retention, winner/cancellation changes and unchanged original finish duration. `check:release` still exits 1 with the actual incomplete feature and acceptance gates. GitHub CI run `46728567602` passed for the preceding CI commit. Browser acceptance of the new form remains open.

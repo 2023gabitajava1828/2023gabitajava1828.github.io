@@ -2715,6 +2715,28 @@
             "type",
             "observationId"
           ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "correct-outcome"
+            },
+            "outcome": {
+              "$ref": "#/$defs/outcome"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            }
+          },
+          "required": [
+            "type",
+            "outcome",
+            "reason"
+          ]
         }
       ]
     },
@@ -2991,7 +3013,8 @@
             "history.undone",
             "history.redone",
             "ruling.corrected",
-            "observation.disclosed"
+            "observation.disclosed",
+            "game.outcome-corrected"
           ]
         },
         "disclosure": {
@@ -3117,8 +3140,53 @@
           "items": {
             "$ref": "#/$defs/disclosureRecord"
           }
+        },
+        "previousOutcome": {
+          "$ref": "#/$defs/outcome"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "correct-outcome"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "command"
+            ]
+          },
+          "then": {
+            "required": [
+              "previousOutcome"
+            ],
+            "properties": {
+              "previousOutcome": {
+                "$ref": "#/$defs/outcome"
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "previousOutcome"
+              ],
+              "properties": {
+                "previousOutcome": {}
+              }
+            }
+          }
+        }
+      ]
     },
     "observationFact": {
       "oneOf": [

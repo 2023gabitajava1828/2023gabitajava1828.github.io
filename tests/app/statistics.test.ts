@@ -368,6 +368,56 @@ describe('unknown journals do not become zero statistics', () => {
 });
 
 describe('initial compositions and explicit outcomes', () => {
+  it('uses the corrected result once and retains original finish time and active duration', () => {
+    const j = journal();
+    j.start(1);
+    j.finish(10);
+    const previousEvent = structuredClone(j.events.at(-1));
+    const result = outcome({
+      winnerTeamIds: ['mafia'],
+      winnerPlayerIds: ['p4'],
+      reason: 'Corrected written result',
+    });
+    j.push(100, 'game.outcome-corrected', {
+      outcome: result,
+      publicState: { ...j.game.publicState, outcome: result },
+    });
+    const summary = known(j, 100);
+    expect(summary).toMatchObject({ activeMs: 9 * 60_000, finishedAt: at(10), outcome: result });
+    expect(j.events.at(-2)).toEqual(previousEvent);
+    const stats = aggregateStatistics([summary]);
+    expect(stats).toMatchObject({ completed: 1, cancelled: 0 });
+    expect(stats.teams.find((team) => team.teamId === 'citizens')).toMatchObject({
+      played: 1,
+      won: 0,
+      lost: 1,
+    });
+    expect(stats.teams.find((team) => team.teamId === 'mafia')).toMatchObject({ played: 1, won: 1, lost: 0 });
+    expect(stats.players.find((player) => player.id === 'p4')).toMatchObject({
+      played: 1,
+      explicitIndividualWins: 1,
+    });
+  });
+
+  it.each([true, false])(
+    'applies cancellation correction in either direction, final cancelled: %s',
+    (finalCancelled) => {
+      const j = journal();
+      const cancelled = outcome({ kind: 'cancelled', winnerTeamIds: [] });
+      j.start();
+      j.finish(10, finalCancelled ? outcome() : cancelled);
+      const result = finalCancelled ? cancelled : outcome();
+      j.push(20, 'game.outcome-corrected', {
+        outcome: result,
+        publicState: { ...j.game.publicState, outcome: result },
+      });
+      expect(aggregateStatistics([known(j)])).toMatchObject({
+        completed: finalCancelled ? 0 : 1,
+        cancelled: finalCancelled ? 1 : 0,
+      });
+    },
+  );
+
   it('groups the initial multiset despite different names, seats, current roles and teams', () => {
     const a = completed({ id: 'a' });
     const altered = people()

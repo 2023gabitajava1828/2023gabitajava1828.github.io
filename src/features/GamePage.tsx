@@ -242,6 +242,16 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
                 }[game.outcome.kind]}
             </p>
             <small>{game.outcome.reason}</small>
+            {game.lifecycle === 'finished' && (
+              <Button
+                variant="secondary"
+                icon="edit"
+                disabled={app.saving}
+                onClick={() => setFinishing(true)}
+              >
+                {t('اصلاح نتیجه نهایی', 'Correct final result')}
+              </Button>
+            )}
           </div>
         </div>
       )}
@@ -569,7 +579,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
       {seating && <SeatingDialog game={game} onClose={() => setSeating(false)} />}
       {print && <PrintCards game={game} onClose={() => setPrint(false)} />}
       {ruling && <ManualRulingDialog game={game} {...ruling} onClose={() => setRuling(null)} />}
-      {finishing && <FinishGameDialog game={game} onClose={() => setFinishing(false)} />}
+      {finishing && <FinishGameDialog game={game} correction={done} onClose={() => setFinishing(false)} />}
       {announcement !== null && (
         <Modal
           title={t('اعلان عمومی نتیجه', 'Public result announcement')}

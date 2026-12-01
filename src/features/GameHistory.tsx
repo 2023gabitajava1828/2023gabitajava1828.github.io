@@ -27,6 +27,7 @@ const descriptions: Record<string, [string, string]> = {
   'setup.seating-set': ['تغییر چیدمان', 'Seating changed'],
   'note.set': ['یادداشت', 'Note saved'],
   'game.finished': ['پایان بازی', 'Game completed'],
+  'game.outcome-corrected': ['اصلاح نتیجه نهایی', 'Final result corrected'],
   'history.undone': ['بازگردانی', 'Undo'],
   'history.redone': ['اجرای دوباره', 'Redo'],
   'timer.started': ['شروع تایمر', 'Timer started'],

@@ -12,11 +12,12 @@ import type {
   PlayerStatus,
 } from '../domain/types';
 import { Badge, Button, Empty, Field, Modal } from '../ui/components';
-import { Icon } from '../ui/Icons';
+import { Icon, TeamSymbol } from '../ui/Icons';
 import { RoleGlyph } from '../ui/RoleGlyph';
 import { usePrefs } from '../ui/preferences';
 import { Timer, enableLocalAudio } from '../ui/Timer';
 import { engineMessage, issueContext } from '../ui/engineMessages';
+import { PolicyVotingPanel } from './PolicyVotingPanel';
 
 export function TimerControls({ game }: { game: GameState }) {
   const app = useApp();
@@ -758,6 +759,13 @@ export function VotingPanel({ game }: { game: GameState }) {
   const app = useApp();
   const { t, n } = usePrefs();
   const phase = game.scenario.phases.find((p) => p.id === game.phase?.phaseId);
+  if (phase?.voting)
+    return (
+      <PolicyVotingPanel
+        key={`${game.phase?.id}:${game.voting?.id || 'new'}:${game.voting?.closedAt || 'open'}`}
+        game={game}
+      />
+    );
   const eligible = game.players.filter((p) => p.status === 'alive' && p.rights.mayVote);
   const votes = game.votes.filter((v) => v.phaseInstanceId === game.phase?.id);
   const counts = game.players
@@ -945,7 +953,7 @@ export function FinishGameDialog({
                     )
                   }
                 />
-                {team.symbol} {team.name[prefs.language]}
+                <TeamSymbol symbol={team.symbol} /> {team.name[prefs.language]}
               </label>
             ))}
           </div>

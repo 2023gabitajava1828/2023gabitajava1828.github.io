@@ -2,6 +2,7 @@ import { cloneJson, issue, LIMITS, sameJson } from './safety';
 import { evaluatePredicates, evaluateWin, validateTarget } from './rules';
 import { planSequentialResolution } from './resolver';
 import { budgetHistory } from './history';
+import { planVotingCommand, type VotingCommand } from './voting';
 import {
   extractPosition,
   findAbility,
@@ -299,6 +300,19 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
     sequence: state.lastSequence + 1,
     audience: playerId ? { audience: 'player', playerId } : { audience: 'public' },
   });
+  const acceptVoting = (command: VotingCommand): EngineResult => {
+    const scenario = validateScenario(state.scenario);
+    if (scenario.unsupportedCapabilities.length)
+      return { status: 'needs-ruling', issues: [issue('UNSUPPORTED_CAPABILITY', undefined, 'needs-ruling')] };
+    const plan = planVotingCommand(state, position, command, envelope.at);
+    if (plan.status !== 'accepted') return plan;
+    return accept(
+      plan.position,
+      plan.eventType,
+      plan.publicFactId ? [disclosure('vote', plan.publicFactId)] : [],
+      plan.publicFactId ? 'barrier' : 'record',
+    );
+  };
   const setupLocked = state.lifecycle !== 'setup' || state.disclosures.length > 0;
   if (
     state.lifecycle === 'archived' &&
@@ -464,7 +478,12 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
       if (!guarded.valid) return { status: 'needs-ruling', issues: guarded.issues };
       if (!guarded.values.some(Boolean)) return rejected('TRANSITION_CONDITION');
       const number = state.phase.number + 1;
-      const { phaseResolution: _previousResult, ...withoutPreviousResult } = position;
+      const {
+        phaseResolution: _previousResult,
+        voting: _previousVoting,
+        ...withoutPreviousResult
+      } = position;
+      const { voting: _previousPublicVoting, ...publicWithoutVoting } = state.publicState;
       return accept(
         {
           ...withoutPreviousResult,
@@ -478,9 +497,12 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
           },
           intents: [],
           votes: [],
+          publicState: publicWithoutVoting,
           timer: pauseTimer(state.timer, envelope.at),
         },
         'phase.advanced',
+        [],
+        state.publicState.voting ? 'barrier' : 'record',
       );
     }
     case 'record-intent': {
@@ -546,6 +568,8 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
       );
     }
     case 'resolve-phase': {
+      if (state.scenario.phases.find((phase) => phase.id === state.phase?.phaseId)?.voting)
+        return rejected('VOTE_CLOSURE_REQUIRED');
       const plan = planSequentialResolution(state, envelope.at);
       if (plan.preview.status === 'rejected') return { status: 'rejected', issues: plan.preview.issues };
       if (plan.preview.status !== 'ready' || !plan.position)
@@ -578,6 +602,7 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
       if (state.lifecycle !== 'active' || !state.phase || state.phase.resolved)
         return rejected('PHASE_NOT_COLLECTING');
       const definition = state.scenario.phases.find((phase) => phase.id === state.phase!.phaseId)!;
+      if (definition.voting) return acceptVoting(command);
       if (definition.kind !== 'vote' && definition.kind !== 'day') return rejected('NOT_A_VOTING_PHASE');
       const voter = state.players.find((player) => player.id === command.voterId);
       if (!voter || !voter.rights.mayVote || voter.status !== 'alive') return rejected('VOTER_CANNOT_VOTE');
@@ -589,6 +614,10 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
         'vote.recorded',
       );
     }
+    case 'open-vote':
+    case 'remove-vote':
+    case 'close-vote':
+      return acceptVoting(command);
     case 'record-manual-ruling':
     case 'record-correction': {
       if (!['active', 'paused'].includes(state.lifecycle) || !state.phase)
@@ -695,6 +724,9 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
         if (evaluated.status !== 'resolved' || !sameJson(evaluated.outcome, command.outcome))
           return rejected('UNSUPPORTED_RULE_OUTCOME');
       }
+      const { voting: unfinishedPublicVote, ...publicWithoutOpenVote } = state.publicState;
+      const publicAtFinish =
+        unfinishedPublicVote?.status === 'open' ? publicWithoutOpenVote : state.publicState;
       return accept(
         {
           ...position,
@@ -702,7 +734,7 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
           outcome: command.outcome,
           timer: pauseTimer(state.timer, envelope.at),
           publicState: {
-            ...state.publicState,
+            ...publicAtFinish,
             playerStatuses: state.players.map((player) => ({ playerId: player.id, status: player.status })),
             outcome: command.outcome,
           },

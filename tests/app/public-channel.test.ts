@@ -40,6 +40,123 @@ const finalOutcome = {
 };
 
 describe('public projection protocol allowlist', () => {
+  const publicVote = (): NonNullable<PublicGameView['voting']> => ({
+    ballotId: 'vote:1:1:1',
+    stageId: 'final',
+    publicLabel: { fa: 'رای نهایی', en: 'Final vote' },
+    round: 1,
+    candidateIds: ['p1', 'p2'],
+    status: 'closed',
+    tally: {
+      counts: [
+        { playerId: 'p1', votes: 1 },
+        { playerId: 'p2', votes: 0 },
+      ],
+      abstentions: 1,
+      ballots: 2,
+      denominator: 2,
+      selectedPlayerIds: ['p1'],
+      tiedPlayerIds: [],
+      disposition: 'selected',
+      nextStageId: null,
+    },
+  });
+
+  it('accepts only aggregate voting data and rejects nested private ballot or selector fields', () => {
+    const voting = publicVote();
+    expect(parsePublicChannelMessage(state('a', 1, view({ voting })), gameId)).not.toBeNull();
+    for (const extra of [
+      { eligibleVoterIds: ['p1'] },
+      { voters: { roleIds: ['SECRET_ROLE'] } },
+      { ballots: [{ voterId: 'p1', targetId: 'p2' }] },
+    ])
+      expect(
+        parsePublicChannelMessage(state('a', 1, view({ voting: { ...voting, ...extra } })), gameId),
+      ).toBeNull();
+    const nested = { ...voting, tally: { ...voting.tally!, choices: [{ voterId: 'p1' }] } };
+    expect(parsePublicChannelMessage(state('a', 1, view({ voting: nested })), gameId)).toBeNull();
+    expect(
+      parsePublicChannelMessage(
+        state('a', 1, view({ voting: { ...voting, status: 'open', tally: null } })),
+        gameId,
+      ),
+    ).not.toBeNull();
+    expect(
+      parsePublicChannelMessage(
+        state('a', 1, view({ lifecycle: 'archived', voting: { ...voting, status: 'open', tally: null } })),
+        gameId,
+      ),
+    ).not.toBeNull();
+    expect(
+      parsePublicChannelMessage(
+        state(
+          'a',
+          1,
+          view({
+            lifecycle: 'archived',
+            outcome: { kind: 'draw', winnerTeamIds: [], winnerPlayerIds: [], winnerTeamNames: [] },
+            voting: { ...voting, status: 'open', tally: null },
+          }),
+        ),
+        gameId,
+      ),
+    ).toBeNull();
+    expect(
+      parsePublicChannelMessage(
+        state('a', 1, view({ lifecycle: 'finished', voting: { ...voting, status: 'open', tally: null } })),
+        gameId,
+      ),
+    ).toBeNull();
+  });
+
+  it('accepts a closed empty candidate set and checks policy-independent count invariants', () => {
+    const voting = publicVote();
+    const empty = {
+      ...voting,
+      candidateIds: [],
+      tally: {
+        ...voting.tally!,
+        counts: [],
+        abstentions: 0,
+        ballots: 0,
+        denominator: 0,
+        selectedPlayerIds: [],
+        disposition: 'no-selection' as const,
+      },
+    };
+    expect(parsePublicChannelMessage(state('a', 1, view({ voting: empty })), gameId)).not.toBeNull();
+    for (const invalid of [
+      { ...voting, round: 2 },
+      { ...voting, tally: { ...voting.tally!, denominator: 0 } },
+      {
+        ...voting,
+        tally: {
+          ...voting.tally!,
+          abstentions: 0,
+          ballots: 2,
+          denominator: 1,
+          counts: [
+            { playerId: 'p1', votes: 1 },
+            { playerId: 'p2', votes: 1 },
+          ],
+        },
+      },
+      {
+        ...voting,
+        round: 20,
+        ballotId: 'vote:1:1:20',
+        tally: {
+          ...voting.tally!,
+          disposition: 'revote' as const,
+          selectedPlayerIds: [],
+          tiedPlayerIds: ['p1', 'p2'],
+          nextStageId: 'final',
+        },
+      },
+    ])
+      expect(parsePublicChannelMessage(state('a', 1, view({ voting: invalid })), gameId)).toBeNull();
+  });
+
   it('accepts an independent immutable copy of the exact public schema', () => {
     const input = state();
     const parsed = parsePublicChannelMessage(input, gameId);

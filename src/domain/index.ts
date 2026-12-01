@@ -10,3 +10,4 @@ export {
 export { validateTarget, resolvePhasePreview, evaluateWin, evaluatePredicate } from './rules';
 export { replayGame } from './replay';
 export { projectPublicGame, projectPrivateRole, projectPrivateObservation } from './projections';
+export { votingEligibleVoterIds, votingEligibleCandidateIds, calculateVotingResult } from './voting';

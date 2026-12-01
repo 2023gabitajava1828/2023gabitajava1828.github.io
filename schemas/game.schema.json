@@ -898,6 +898,9 @@
               "type": "null"
             }
           ]
+        },
+        "voting": {
+          "$ref": "#/$defs/votingPolicy"
         }
       },
       "required": [
@@ -1426,7 +1429,8 @@
           "enum": [
             "role",
             "observation",
-            "announcement"
+            "announcement",
+            "vote"
           ]
         },
         "audience": {
@@ -1548,6 +1552,9 @@
               "type": "null"
             }
           ]
+        },
+        "ballotId": {
+          "$ref": "#/$defs/id"
         }
       },
       "required": [
@@ -1867,6 +1874,9 @@
               "type": "null"
             }
           ]
+        },
+        "voting": {
+          "$ref": "#/$defs/publicVoting"
         }
       },
       "required": [
@@ -2070,6 +2080,9 @@
         },
         "phaseResolution": {
           "$ref": "#/$defs/phaseResolution"
+        },
+        "voting": {
+          "$ref": "#/$defs/votingState"
         }
       },
       "required": [
@@ -2350,6 +2363,9 @@
         },
         "historyPolicy": {
           "const": "budgeted-v1"
+        },
+        "voting": {
+          "$ref": "#/$defs/votingState"
         }
       },
       "required": [
@@ -2826,6 +2842,60 @@
             "outcome",
             "reason"
           ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "open-vote"
+            },
+            "stageId": {
+              "$ref": "#/$defs/id"
+            },
+            "candidateIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 10000,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "type",
+            "stageId",
+            "candidateIds"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "remove-vote"
+            },
+            "voterId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "type",
+            "voterId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "close-vote"
+            }
+          },
+          "required": [
+            "type"
+          ]
         }
       ]
     },
@@ -3103,7 +3173,10 @@
             "history.redone",
             "ruling.corrected",
             "observation.disclosed",
-            "game.outcome-corrected"
+            "game.outcome-corrected",
+            "vote.opened",
+            "vote.removed",
+            "vote.closed"
           ]
         },
         "disclosure": {
@@ -3507,6 +3580,455 @@
         "at",
         "effects",
         "observationIds"
+      ]
+    },
+    "votingEligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "statuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/status"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "teamIds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "roleIds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "requireRight": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "statuses",
+        "teamIds",
+        "roleIds",
+        "requireRight"
+      ]
+    },
+    "votingStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "publicLabel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "voters": {
+          "$ref": "#/$defs/votingEligibility"
+        },
+        "candidates": {
+          "$ref": "#/$defs/votingEligibility"
+        },
+        "eligibilityMoment": {
+          "enum": [
+            "opening",
+            "closing"
+          ]
+        },
+        "selfVote": {
+          "type": "boolean"
+        },
+        "abstention": {
+          "type": "boolean"
+        },
+        "completeness": {
+          "enum": [
+            "all-eligible",
+            "recorded-only"
+          ]
+        },
+        "minimumBallots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "denominator": {
+          "enum": [
+            "eligible-voters",
+            "cast-ballots",
+            "non-abstaining"
+          ]
+        },
+        "threshold": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "minimumVotes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "numerator": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "denominator": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "comparison": {
+              "enum": [
+                "gt",
+                "gte"
+              ]
+            }
+          },
+          "required": [
+            "minimumVotes",
+            "numerator",
+            "denominator",
+            "comparison"
+          ]
+        },
+        "selection": {
+          "enum": [
+            "all-qualified",
+            "highest-qualified"
+          ]
+        },
+        "tie": {
+          "enum": [
+            "select-all",
+            "no-selection",
+            "revote"
+          ]
+        },
+        "maxRounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "exhaustedTie": {
+          "enum": [
+            "select-all",
+            "no-selection"
+          ]
+        },
+        "candidateSource": {
+          "enum": [
+            "explicit",
+            "previous-selected"
+          ]
+        },
+        "resultEffect": {
+          "enum": [
+            "none",
+            "eliminate-selected"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "moderator",
+            "public"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "publicLabel",
+        "voters",
+        "candidates",
+        "eligibilityMoment",
+        "selfVote",
+        "abstention",
+        "completeness",
+        "minimumBallots",
+        "denominator",
+        "threshold",
+        "selection",
+        "tie",
+        "maxRounds",
+        "exhaustedTie",
+        "candidateSource",
+        "resultEffect",
+        "visibility"
+      ]
+    },
+    "votingPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/votingStage"
+          },
+          "minItems": 1,
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "version",
+        "stages"
+      ]
+    },
+    "votingResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "playerId": {
+                "$ref": "#/$defs/id"
+              },
+              "votes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              }
+            },
+            "required": [
+              "playerId",
+              "votes"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 10000
+        },
+        "abstentions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "ballots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "selectedPlayerIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "tiedPlayerIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "disposition": {
+          "enum": [
+            "selected",
+            "no-selection",
+            "revote"
+          ]
+        },
+        "nextStageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "counts",
+        "abstentions",
+        "ballots",
+        "denominator",
+        "selectedPlayerIds",
+        "tiedPlayerIds",
+        "disposition",
+        "nextStageId"
+      ]
+    },
+    "votingState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "phaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "candidateIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "eligibleVoterIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "openedAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "closedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/votingResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "phaseInstanceId",
+        "stageId",
+        "round",
+        "candidateIds",
+        "eligibleVoterIds",
+        "openedAt",
+        "closedAt",
+        "result"
+      ]
+    },
+    "publicVoting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ballotId": {
+          "$ref": "#/$defs/id"
+        },
+        "stageId": {
+          "$ref": "#/$defs/id"
+        },
+        "publicLabel": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "candidateIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "tally": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/votingResult"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "ballotId",
+        "stageId",
+        "publicLabel",
+        "round",
+        "candidateIds",
+        "status",
+        "tally"
       ]
     }
   }

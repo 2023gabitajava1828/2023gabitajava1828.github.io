@@ -8,6 +8,7 @@ import {
 } from './generated/validators.js';
 import { cloneJson, issue, LIMITS, sameJson, validateJsonSafety, validTimestamp } from './safety';
 import { historyCost, HISTORY_BUDGET_V1 } from './history';
+import { votingPositionIssues } from './voting';
 import type {
   AbilityDefinition,
   CommandEnvelope,
@@ -45,6 +46,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'phase-resolved.v1',
   'phase-protection.v1',
   'phase-block.v1',
+  'phase-voting.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -250,6 +252,30 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
       reference(transition.to, phases, path, issues);
       validatePredicate(transition.when, teams, null, path, issues);
     }
+    if (phase.voting) {
+      checkUnique(
+        phase.voting.stages.map((stage) => stage.id),
+        [...path, 'voting', 'stages'],
+        issues,
+      );
+      for (const [stageIndex, stage] of phase.voting.stages.entries()) {
+        const stagePath = [...path, 'voting', 'stages', stageIndex];
+        if (
+          (stageIndex === 0 && stage.candidateSource !== 'explicit') ||
+          (stageIndex < phase.voting.stages.length - 1 && stage.resultEffect !== 'none')
+        )
+          issues.push(issue('VOTE_STAGE_POLICY', stagePath));
+        for (const selector of [stage.voters, stage.candidates]) {
+          for (const id of selector.teamIds ?? []) reference(id, teams, stagePath, issues);
+          for (const id of selector.roleIds ?? []) reference(id, roles, stagePath, issues);
+        }
+      }
+      if (!scenario.requiredCapabilities.includes('phase-voting.v1'))
+        issues.push({
+          ...issue('MECHANIC_CAPABILITY_REQUIRED', [...path, 'voting'], 'warning'),
+          params: { capability: 'phase-voting.v1' },
+        });
+    }
   }
   for (const [index, preset] of scenario.presets.entries()) {
     const path = ['presets', index];
@@ -292,6 +318,12 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
       .filter((ability) => ability.phaseIds.includes(phase.id))
       .map((ability) => ability.id)
       .sort();
+    if (phase.voting)
+      return (
+        phase.resolution === 'manual' &&
+        expected.length === 0 &&
+        scenario.requiredCapabilities.includes('phase-voting.v1')
+      );
     return phase.resolution === 'sequential' && sameJson(expected, [...phase.effectOrder].sort());
   });
   const supportedEffects = abilities.every(
@@ -598,6 +630,7 @@ function positionIssues(
 ): EngineIssue[] {
   const issues: EngineIssue[] = [];
   const scenario = state.scenario;
+  issues.push(...votingPositionIssues(position, scenario));
   const players = new Set(position.players.map((player) => player.id));
   const roles = new Map(scenario.roles.map((role) => [role.id, role]));
   const teams = new Set(scenario.teams.map((team) => team.id));
@@ -1040,6 +1073,12 @@ export function validateGameState(input: unknown): ValidationResult {
   for (const observation of state.observations)
     if (observation.at && (observation.at < state.createdAt || observation.at > state.updatedAt))
       issues.push(issue('OBSERVATION_TIMESTAMP', ['observations', observation.id]));
+  if (
+    state.voting &&
+    (state.voting.openedAt > state.updatedAt ||
+      (state.voting.closedAt !== null && state.voting.closedAt > state.updatedAt))
+  )
+    issues.push(issue('VOTE_TIMESTAMP', ['voting']));
   const players = new Set(state.players.map((player) => player.id));
   const observations = new Set(state.observations.map((observation) => observation.id));
   checkUnique(
@@ -1079,6 +1118,17 @@ export function validateGameState(input: unknown): ValidationResult {
         issues.push(issue('UNKNOWN_DISCLOSED_FACT', path));
       if (disclosure.factId === state.phase?.id && !state.phase.announced && !state.phase.correctionPending)
         issues.push(issue('ANNOUNCEMENT_STATE', path));
+    }
+    if (disclosure.kind === 'vote') {
+      const fact = /^vote:([1-9][0-9]*):([1-9][0-9]*):([1-9][0-9]*)$/.exec(disclosure.factId);
+      if (disclosure.audience.audience !== 'public') issues.push(issue('ANNOUNCEMENT_AUDIENCE', path));
+      if (
+        !fact ||
+        Number(fact[1]) > (state.phase?.number ?? 0) ||
+        Number(fact[2]) > 10 ||
+        Number(fact[3]) > 20
+      )
+        issues.push(issue('UNKNOWN_DISCLOSED_FACT', path));
     }
     previousSequence = disclosure.sequence;
     previousAt = disclosure.at;

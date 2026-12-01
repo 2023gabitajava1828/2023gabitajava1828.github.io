@@ -2,6 +2,63 @@ import type { EngineIssue, GameState, ScenarioDefinition } from '../domain/types
 import type { Language } from './preferences';
 
 const messages: Record<string, [string, string]> = {
+  VOTING_POLICY_REQUIRED: [
+    'برای این فرمان، قواعد رای‌گیری این مرحله لازم است.',
+    'This command needs a voting policy for the current phase.',
+  ],
+  VOTING_ACTIONS_REQUIRE_SEPARATE_PHASES: [
+    'توانایی‌ها و رای‌گیری را در دو مرحله جدا تعریف کن.',
+    'Define abilities and voting in separate phases.',
+  ],
+  VOTE_COMPLETE: ['رای‌گیری این مرحله پایان یافته است.', 'Voting for this phase is complete.'],
+  VOTE_ALREADY_OPEN: [
+    'رای‌گیری باز است؛ ابتدا همین دور را ببند.',
+    'Voting is already open. Close the current round first.',
+  ],
+  VOTE_STAGE_ORDER: [
+    'مرحله بعد را طبق ترتیب همین نسخه باز کن.',
+    'Open the next stage in this version’s defined order.',
+  ],
+  VOTE_ROUND_LIMIT: [
+    'تعداد دورهای مجاز این رای‌گیری تمام شده است.',
+    'This vote has reached its allowed round limit.',
+  ],
+  VOTE_CANDIDATE_INELIGIBLE: [
+    'نامزدها را از بازیکنان واجد شرایط همین مرحله انتخاب کن.',
+    'Choose candidates eligible for this stage.',
+  ],
+  VOTE_CANDIDATE_SOURCE: [
+    'نامزدهای این مرحله باید از نتیجه مرحله قبل گرفته شوند.',
+    'This stage must use candidates from the preceding result.',
+  ],
+  VOTE_NOT_OPEN: ['پیش از ثبت رای، رای‌گیری را باز کن.', 'Open voting before recording a ballot.'],
+  VOTE_ALREADY_CLOSED: [
+    'این دور بسته شده است؛ رای آن قابل تغییر نیست.',
+    'This round is closed and its ballots cannot be edited.',
+  ],
+  VOTE_NOT_RECORDED: ['برای این بازیکن هنوز رایی ثبت نشده است.', 'This player has no recorded ballot.'],
+  VOTE_INCOMPLETE: [
+    'رای همه واجدان ثبت نشده است. رای‌های جاافتاده را پیش از بستن وارد کن.',
+    'Some eligible voters have no ballot. Record the missing ballots before closing.',
+  ],
+  VOTE_MINIMUM_BALLOTS: [
+    'تعداد برگه‌های ثبت‌شده به حداقل این مرحله نرسیده است.',
+    'The recorded ballot count is below this stage’s minimum.',
+  ],
+  VOTE_VOTER_INELIGIBLE: [
+    'این رای‌دهنده اکنون واجد شرایط نیست. رای ثبت‌شده او را بردار و دوباره بررسی کن.',
+    'This voter is no longer eligible. Remove their recorded ballot and review again.',
+  ],
+  VOTE_TARGET_NOT_CANDIDATE: [
+    'هدف یکی از رای‌ها نامزد معتبر این مرحله نیست. آن رای را اصلاح کن یا بردار.',
+    'A ballot targets a player who is not a valid candidate. Edit or remove that ballot.',
+  ],
+  SELF_VOTE_FORBIDDEN: ['در این مرحله خودرای مجاز نیست.', 'Self-voting is not allowed in this stage.'],
+  ABSTENTION_FORBIDDEN: ['در این مرحله امتناع از رای مجاز نیست.', 'Abstention is not allowed in this stage.'],
+  VOTE_CLOSURE_REQUIRED: [
+    'برای پایان این مرحله، رای‌گیری را با فرمان بستن کامل کن.',
+    'Use Close and count voting to complete this phase.',
+  ],
   GAME_NOT_FINISHED: [
     'اصلاح نتیجه فقط برای بازی پایان‌یافته مجاز است.',
     'Only a finished game can have its result corrected.',

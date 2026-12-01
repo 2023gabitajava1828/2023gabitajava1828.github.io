@@ -536,6 +536,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   };
   const command: DataContext['command'] = async (game, action) => {
     if (!store || !session || sessionRef.current !== session) return null;
+    setNotice(null);
     begin();
     try {
       const commandId = newId('command'),

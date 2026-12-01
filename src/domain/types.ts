@@ -169,6 +169,78 @@ export interface PhaseDefinition {
   readonly effectOrder: readonly string[];
   readonly transitions: readonly PhaseTransition[];
   readonly requiresAnnouncement: boolean;
+  readonly voting?: VotingPolicyV1;
+}
+
+export interface VotingEligibility {
+  readonly statuses: readonly PlayerStatus[];
+  readonly teamIds: readonly TeamId[] | null;
+  readonly roleIds: readonly RoleId[] | null;
+  readonly requireRight: boolean;
+}
+
+export interface VotingStageV1 {
+  readonly id: string;
+  readonly publicLabel: LocalizedText | null;
+  readonly voters: VotingEligibility;
+  readonly candidates: VotingEligibility;
+  readonly eligibilityMoment: 'opening' | 'closing';
+  readonly selfVote: boolean;
+  readonly abstention: boolean;
+  readonly completeness: 'all-eligible' | 'recorded-only';
+  readonly minimumBallots: number;
+  readonly denominator: 'eligible-voters' | 'cast-ballots' | 'non-abstaining';
+  readonly threshold: {
+    readonly minimumVotes: number;
+    readonly numerator: number;
+    readonly denominator: number;
+    readonly comparison: 'gt' | 'gte';
+  };
+  readonly selection: 'all-qualified' | 'highest-qualified';
+  readonly tie: 'select-all' | 'no-selection' | 'revote';
+  readonly maxRounds: number;
+  readonly exhaustedTie: 'select-all' | 'no-selection';
+  readonly candidateSource: 'explicit' | 'previous-selected';
+  readonly resultEffect: 'none' | 'eliminate-selected';
+  readonly visibility: 'moderator' | 'public';
+}
+
+export interface VotingPolicyV1 {
+  readonly version: 1;
+  readonly stages: readonly VotingStageV1[];
+}
+
+export interface VotingResult {
+  readonly counts: readonly { readonly playerId: PlayerId; readonly votes: number }[];
+  readonly abstentions: number;
+  readonly ballots: number;
+  readonly denominator: number;
+  readonly selectedPlayerIds: readonly PlayerId[];
+  readonly tiedPlayerIds: readonly PlayerId[];
+  readonly disposition: 'selected' | 'no-selection' | 'revote';
+  readonly nextStageId: string | null;
+}
+
+export interface VotingState {
+  readonly id: string;
+  readonly phaseInstanceId: string;
+  readonly stageId: string;
+  readonly round: number;
+  readonly candidateIds: readonly PlayerId[];
+  readonly eligibleVoterIds: readonly PlayerId[];
+  readonly openedAt: Timestamp;
+  readonly closedAt: Timestamp | null;
+  readonly result: VotingResult | null;
+}
+
+export interface PublicVotingView {
+  readonly ballotId: string;
+  readonly stageId: string;
+  readonly publicLabel: LocalizedText | null;
+  readonly round: number;
+  readonly candidateIds: readonly PlayerId[];
+  readonly status: 'open' | 'closed';
+  readonly tally: VotingResult | null;
 }
 
 export type WinCheckpoint = 'after-phase' | 'after-elimination' | 'manual';
@@ -302,7 +374,7 @@ export type Disclosure =
 
 export interface DisclosureRecord {
   readonly id: string;
-  readonly kind: 'role' | 'observation' | 'announcement';
+  readonly kind: 'role' | 'observation' | 'announcement' | 'vote';
   readonly audience: Disclosure;
   readonly factId: string;
   readonly at: Timestamp;
@@ -330,6 +402,7 @@ export interface VoteRecord {
   readonly phaseInstanceId: string;
   readonly voterId: PlayerId;
   readonly targetId: PlayerId | null;
+  readonly ballotId?: string;
 }
 
 export interface ManualRuling {
@@ -378,6 +451,7 @@ export interface PublicState {
   readonly playerStatuses: readonly { readonly playerId: PlayerId; readonly status: PlayerStatus }[];
   readonly announcement: string | null;
   readonly outcome: GameOutcome | null;
+  readonly voting?: PublicVotingView;
 }
 
 export interface GameTimer {
@@ -410,6 +484,7 @@ export interface GamePosition {
   readonly publicState: PublicState;
   /** Populated by the new sequential resolver only; absent in legacy/manual P0 data. */
   readonly phaseResolution?: PhaseResolution;
+  readonly voting?: VotingState;
 }
 
 export interface HistoryCheckpoint {
@@ -459,6 +534,9 @@ export type GameEventType =
   | 'phase.resolved'
   | 'phase.announced'
   | 'vote.recorded'
+  | 'vote.opened'
+  | 'vote.removed'
+  | 'vote.closed'
   | 'ruling.recorded'
   | 'ruling.corrected'
   | 'role.disclosed'
@@ -510,6 +588,9 @@ export type GameCommand =
   | { readonly type: 'resolve-phase' }
   | { readonly type: 'announce-phase-result'; readonly text: string }
   | { readonly type: 'record-vote'; readonly voterId: PlayerId; readonly targetId: PlayerId | null }
+  | { readonly type: 'open-vote'; readonly stageId: string; readonly candidateIds: readonly PlayerId[] }
+  | { readonly type: 'remove-vote'; readonly voterId: PlayerId }
+  | { readonly type: 'close-vote' }
   | {
       readonly type: 'record-manual-ruling';
       readonly rulingId: string;
@@ -621,6 +702,7 @@ export interface PublicGameView {
       })
     | null;
   readonly timer: GameTimer | null;
+  readonly voting?: PublicVotingView;
 }
 
 export interface PrivateRoleView {

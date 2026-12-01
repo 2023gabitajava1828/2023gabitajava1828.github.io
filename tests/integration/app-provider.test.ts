@@ -10,6 +10,8 @@ import type {
   WorkspaceSession,
 } from '../../src/storage/types';
 import { makeGame } from '../domain/fixtures';
+import { executeCommand } from '../../src/domain';
+import type { EngineWorkerRequest } from '../../src/app/engineClient';
 import { HookHarness } from './hookHarness';
 
 const bridge = vi.hoisted(() => ({ open: vi.fn(), language: 'en' as 'fa' | 'en' }));
@@ -181,6 +183,57 @@ afterEach(async () => {
 });
 
 describe('AppProvider session and async lifecycle', () => {
+  it('replaces a rejected command notice on retry while retaining any new storage failure', async () => {
+    const fixture = setup(),
+      runner = mount();
+    await runner.settle();
+    await unlock(runner, 'A');
+    const rejected = runner.value.command(fixture.games.A, { type: 'rename-game', name: '' });
+    const worker = workers[0];
+    const reply = (request: EngineWorkerRequest) => {
+      if (request.operation !== 'executeCommand') throw new Error('Unexpected test operation');
+      queueMicrotask(() =>
+        worker.onmessage?.({
+          data: {
+            version: 1,
+            requestId: request.requestId,
+            generation: request.generation,
+            operation: request.operation,
+            status: 'success',
+            value: executeCommand(request.payload.state, request.payload.envelope),
+          },
+        } as MessageEvent),
+      );
+    };
+    worker.postMessage.mockImplementation(reply);
+    reply(worker.postMessage.mock.calls[0][0]);
+    fixture.api.commitGame.mockImplementation(async (_session, commit) => {
+      Object.assign(fixture.games, { A: commit.snapshot });
+    });
+    await runner.settle();
+    expect(await rejected).toBeNull();
+    expect(runner.value.notice?.issueCodes?.length).toBeGreaterThan(0);
+    expect(fixture.api.commitGame).not.toHaveBeenCalled();
+
+    const repaired = runner.value.command(fixture.games.A, {
+      type: 'rename-game',
+      name: 'Synthetic repaired name',
+    });
+    runner.render();
+    expect(runner.value.notice).toBeNull();
+    await runner.settle();
+    expect((await repaired)?.name).toBe('Synthetic repaired name');
+    expect(runner.value.games[0].name).toBe('Synthetic repaired name');
+    expect(runner.value.notice).toBeNull();
+
+    fixture.api.commitGame.mockRejectedValueOnce({ code: 'REVISION_CONFLICT' });
+    const stale = runner.value.command(fixture.games.A, { type: 'rename-game', name: 'Uncommitted name' });
+    await runner.settle();
+    expect(await stale).toBeNull();
+    expect(runner.value.notice?.code).toBe('REVISION_CONFLICT');
+    expect(runner.value.games[0].name).toBe('Synthetic repaired name');
+  });
+
   it('translates an existing notice without reopening storage or changing the session', async () => {
     setup();
     const runner = mount();

@@ -217,6 +217,54 @@ export function PublicDisplay({ gameId, workspaceId }: { gameId: string; workspa
               )}
             </div>
           )}
+          {view.voting && (
+            <section className="panel" aria-live="polite">
+              <h2>{view.voting.publicLabel?.[prefs.language] || t('رای‌گیری', 'Voting')}</h2>
+              <p>
+                {t('نامزدها:', 'Candidates:')}{' '}
+                {view.voting.candidateIds
+                  .map((id) => view.players.find((player) => player.id === id)?.name)
+                  .join('، ') || t('بدون نامزد', 'No candidates')}
+              </p>
+              <p>
+                {t('دور', 'Round')} {n(view.voting.round)}:{' '}
+                {view.voting.status === 'open'
+                  ? view.lifecycle === 'active'
+                    ? t('در حال دریافت رای', 'Voting is open')
+                    : t('ثبت رای متوقف است', 'Voting is paused')
+                  : t('شمارش نهایی', 'Final count')}
+              </p>
+              {view.voting.tally && (
+                <>
+                  {view.voting.tally.counts.map((entry) => (
+                    <p key={entry.playerId}>
+                      <bdi>{view.players.find((player) => player.id === entry.playerId)?.name}</bdi>:{' '}
+                      {n(entry.votes)}
+                    </p>
+                  ))}
+                  <p>
+                    {t('ممتنع', 'Abstentions')}: {n(view.voting.tally.abstentions)}
+                  </p>
+                  <p>
+                    {view.voting.tally.disposition === 'revote'
+                      ? view.lifecycle === 'active'
+                        ? t(
+                            'رای‌گیری میان افراد مساوی تکرار می‌شود.',
+                            'Voting repeats among the tied players.',
+                          )
+                        : t('تساوی ثبت شد؛ ثبت رای متوقف است.', 'A tie was recorded; voting is stopped.')
+                      : view.voting.tally.selectedPlayerIds.length
+                        ? t('انتخاب‌شده‌ها:', 'Selected players:') +
+                          ' ' +
+                          view.voting.tally.selectedPlayerIds
+                            .map((id) => view.players.find((player) => player.id === id)?.name)
+                            .join('، ')
+                        : t('کسی انتخاب نشد.', 'No player was selected.')}
+                  </p>
+                </>
+              )}
+            </section>
+          )}
           <div className="public-players">
             {view.players.map((player) => (
               <div key={player.id} className={`public-player status-${player.status}`}>

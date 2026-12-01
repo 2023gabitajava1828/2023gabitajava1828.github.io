@@ -27,10 +27,17 @@ export const PUBLIC_STATE_REQUEST: PublicRequestMessage = Object.freeze({ type: 
 function fail(): never {
   throw new Error('INVALID_PUBLIC_MESSAGE');
 }
-function object(value: unknown, keys: readonly string[]): Record<string, unknown> {
+function object(
+  value: unknown,
+  keys: readonly string[],
+  optional: readonly string[] = [],
+): Record<string, unknown> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return fail();
   const record = value as Record<string, unknown>;
-  if (Object.keys(record).length !== keys.length || keys.some((key) => !Object.hasOwn(record, key)))
+  if (
+    Object.keys(record).some((key) => !keys.includes(key) && !optional.includes(key)) ||
+    keys.some((key) => !Object.hasOwn(record, key))
+  )
     return fail();
   return record;
 }
@@ -61,16 +68,11 @@ function identifiers(value: unknown, maximum: number): string[] {
 }
 
 function validateView(input: unknown, gameId: string): void {
-  const view = object(input, [
-    'id',
-    'name',
-    'lifecycle',
-    'phaseName',
-    'players',
-    'announcement',
-    'outcome',
-    'timer',
-  ]);
+  const view = object(
+    input,
+    ['id', 'name', 'lifecycle', 'phaseName', 'players', 'announcement', 'outcome', 'timer'],
+    ['voting'],
+  );
   identifier(view.id);
   if (view.id !== gameId) fail();
   text(view.name, 200, 1);
@@ -94,6 +96,75 @@ function validateView(input: unknown, gameId: string): void {
       fail();
     playerIds.add(player.id);
     seats.add(player.seat);
+  }
+  if (view.voting !== undefined) {
+    const voting = object(view.voting, [
+      'ballotId',
+      'stageId',
+      'publicLabel',
+      'round',
+      'candidateIds',
+      'status',
+      'tally',
+    ]);
+    identifier(voting.ballotId);
+    identifier(voting.stageId);
+    integer(voting.round, 1, 20);
+    const ballotParts = /^vote:[1-9]\d*:[1-9]\d*:([1-9]\d*)$/u.exec(voting.ballotId);
+    if (!ballotParts || Number(ballotParts[1]) !== voting.round) fail();
+    if (voting.publicLabel !== null) localized(voting.publicLabel);
+    const candidates = identifiers(voting.candidateIds, players.length);
+    if (candidates.some((id) => !playerIds.has(id))) fail();
+    if (!['open', 'closed'].includes(voting.status as string)) fail();
+    if (voting.status === 'open') {
+      if (
+        !candidates.length ||
+        voting.tally !== null ||
+        view.outcome !== null ||
+        !['active', 'paused', 'archived'].includes(view.lifecycle as string)
+      )
+        fail();
+    } else {
+      const tally = object(voting.tally, [
+        'counts',
+        'abstentions',
+        'ballots',
+        'denominator',
+        'selectedPlayerIds',
+        'tiedPlayerIds',
+        'disposition',
+        'nextStageId',
+      ]);
+      const counts = list(tally.counts, candidates.length),
+        counted = new Set<string>();
+      let total = 0;
+      for (const value of counts) {
+        const entry = object(value, ['playerId', 'votes']);
+        identifier(entry.playerId);
+        integer(entry.votes, 0, players.length);
+        if (!candidates.includes(entry.playerId) || counted.has(entry.playerId)) fail();
+        counted.add(entry.playerId);
+        total += entry.votes;
+      }
+      if (counted.size !== candidates.length) fail();
+      integer(tally.abstentions, 0, players.length);
+      integer(tally.ballots, 0, players.length);
+      integer(tally.denominator, 0, players.length);
+      if (total + tally.abstentions !== tally.ballots) fail();
+      if (tally.denominator < tally.ballots && tally.denominator !== tally.ballots - tally.abstentions)
+        fail();
+      const selected = identifiers(tally.selectedPlayerIds, candidates.length);
+      const tied = identifiers(tally.tiedPlayerIds, candidates.length);
+      if ([...selected, ...tied].some((id) => !candidates.includes(id))) fail();
+      if (!['selected', 'no-selection', 'revote'].includes(tally.disposition as string)) fail();
+      if (tally.disposition === 'selected' ? !selected.length : selected.length > 0) fail();
+      if (selected.length && tally.denominator === 0) fail();
+      if (tally.disposition === 'revote' && tied.length < 2) fail();
+      if (tally.disposition === 'revote' && voting.round >= 20) fail();
+      if (tally.nextStageId !== null) identifier(tally.nextStageId);
+      if (tally.disposition === 'no-selection' && tally.nextStageId !== null) fail();
+      if (tally.disposition === 'revote' && tally.nextStageId !== voting.stageId) fail();
+    }
   }
   if (view.outcome !== null) {
     if (!['finished', 'archived'].includes(view.lifecycle as string)) fail();

@@ -18,6 +18,7 @@ import type {
 import { Button, Badge, Field, Modal, PageTitle } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
 import { RoleArtPicker } from '../ui/RoleArtPicker';
+import { VotingPolicyEditor } from './catalog/VotingPolicyEditor';
 import {
   AbilityEditor,
   Choices,
@@ -98,6 +99,14 @@ function issueText(issue: EngineIssue, t: (fa: string, en: string) => string): s
     INCOMPLETE_AUTOMATION_CONTRACT: [
       'همه مراحل قابل محاسبه نیستند؛ وضعیت هر مرحله را جدا بررسی کنید.',
       'Not every phase can be calculated. Review phase support individually.',
+    ],
+    VOTE_STAGE_POLICY: [
+      'ردیف اول رای باید نامزدهای صریح داشته باشد؛ اثر حذف فقط در ردیف پایانی مجاز است.',
+      'The first voting stage needs explicit candidates. Elimination is allowed only in the final stage.',
+    ],
+    MECHANIC_CAPABILITY_REQUIRED: [
+      'قابلیت لازم برای یکی از قواعد اعلام نشده است؛ آن قاعده را در ویرایشگر تنظیم کنید.',
+      'A rule is missing its required capability. Edit that rule to declare it.',
     ],
     PRESET_SIZE_MISMATCH: [
       'جمع کارت‌ها با تعداد بازیکنان برابر نیست.',
@@ -186,6 +195,23 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
     setDirty(true);
   };
   const rolePatch = (id: string, value: Partial<RoleDefinition>) => {
+    const previous = draft.roles.find((role) => role.id === id);
+    if (
+      value.abilities?.some((ability) =>
+        ability.phaseIds.some(
+          (phaseId) =>
+            draft.phases.some((phase) => phase.id === phaseId && phase.voting) &&
+            !previous?.abilities.find((entry) => entry.id === ability.id)?.phaseIds.includes(phaseId),
+        ),
+      )
+    ) {
+      notify(
+        'توانایی به مرحله جدا نیاز دارد. رای‌گیری آن مرحله را خاموش کنید یا مرحله دیگری برای توانایی انتخاب کنید.',
+        'Abilities need a separate phase. Disable voting there or choose another phase for this ability.',
+        'warn',
+      );
+      return;
+    }
     const roles = draft.roles.map((r) => (r.id === id ? { ...r, ...value } : r));
     const effects = roles.flatMap((role) => role.abilities.flatMap((ability) => ability.effects));
     const declared = value.abilities
@@ -196,8 +222,34 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
       : [];
     patch({ roles, requiredCapabilities: [...new Set([...draft.requiredCapabilities, ...declared])] });
   };
-  const phasePatch = (id: string, value: Partial<PhaseDefinition>) =>
+  const phasePatch = (id: string, value: Partial<PhaseDefinition>) => {
+    const phase = draft.phases.find((entry) => entry.id === id);
+    const addsOrderEntry = (next: readonly string[] | undefined, previous: readonly string[]) => {
+      const remaining = new Map<string, number>();
+      for (const abilityId of previous) remaining.set(abilityId, (remaining.get(abilityId) ?? 0) + 1);
+      return (
+        next?.some((abilityId) => {
+          const count = remaining.get(abilityId) ?? 0;
+          remaining.set(abilityId, count - 1);
+          return count === 0;
+        }) ?? false
+      );
+    };
+    if (
+      phase?.voting &&
+      ((value.resolution !== undefined && value.resolution !== 'manual') ||
+        addsOrderEntry(value.collectionOrder, phase.collectionOrder) ||
+        addsOrderEntry(value.effectOrder, phase.effectOrder))
+    ) {
+      notify(
+        'رای‌گیری به مرحله جدا بدون ترتیب اکشن نیاز دارد. برای تغییر روش حل، ابتدا رای‌گیری را خاموش کنید.',
+        'Voting needs a separate phase without action orders. Disable voting before changing resolution.',
+        'warn',
+      );
+      return;
+    }
     patch({ phases: draft.phases.map((p) => (p.id === id ? { ...p, ...value } : p)) });
+  };
   const result = useMemo(() => validateScenario(draft), [draft]);
   const notes = useMemo(() => structuralNotes(draft), [draft]);
   const exists = scenarios.some((s) => s.id === scenarioKey(draft));
@@ -304,11 +356,20 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
       ],
     });
   const addAbility = (r: RoleDefinition) => {
+    const phase = draft.phases.find((entry) => !entry.voting);
+    if (!phase) {
+      notify(
+        'ابتدا یک مرحله جدا بدون رای‌گیری برای توانایی اضافه کنید.',
+        'Add a separate phase without voting before adding an ability.',
+        'warn',
+      );
+      return;
+    }
     const a: AbilityDefinition = {
       id: newId('ability'),
       name: { fa: 'توانایی تازه', en: 'New ability' },
       description: { fa: '', en: '' },
-      phaseIds: [draft.phases[0].id],
+      phaseIds: [phase.id],
       targets: {
         min: 1,
         max: 1,
@@ -422,8 +483,8 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
       />
       <div className="catalog-notice">
         {t(
-          'سناریوی شخصی خودت را بساز. برنامه توانایی‌های پشتیبانی‌شده را در مراحل ترتیبی محاسبه می‌کند؛ مراحل دستی، هم‌زمان و قواعد نامشخص به تصمیم گرداننده نیاز دارند.',
-          'Create your own scenario. Supported abilities are calculated in sequential phases; manual phases, simultaneous effects and unresolved rules need a moderator’s decision.',
+          'سناریوی شخصی خودت را بساز. توانایی‌های پشتیبانی‌شده در مراحل ترتیبی و رای‌گیری نسخه‌دار هنگام بستن رای در اجرای کمکی محاسبه می‌شوند. مراحل دستی دیگر، اثرهای هم‌زمان و قواعد نامشخص به تصمیم گرداننده نیاز دارند.',
+          'Create your own scenario. Supported abilities use sequential phases. Versioned voting calculates ballots at closing in assisted execution. Other manual phases, simultaneous effects and unresolved rules need a moderator decision.',
         )}
       </div>
       {projectSource && (
@@ -853,10 +914,16 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                   patch({ phases: draft.phases.map((old) => (old.id === p.id ? next : old)) })
                 }
               />
-              <Badge tone={phaseSupport(draft, p).status === 'sequential-candidate' ? 'accent' : 'warn'}>
-                {phaseSupport(draft, p).status === 'sequential-candidate'
-                  ? t('تعریف سازگار با محاسبه ترتیبی', 'Definition supports sequential calculation')
-                  : t('نیازمند داوری در این تعریف', 'Ruling required by this definition')}
+              <Badge
+                tone={
+                  p.voting || phaseSupport(draft, p).status === 'sequential-candidate' ? 'accent' : 'warn'
+                }
+              >
+                {p.voting
+                  ? t('قواعد رای‌گیری نسخه‌دار', 'Versioned voting policy')
+                  : phaseSupport(draft, p).status === 'sequential-candidate'
+                    ? t('تعریف سازگار با محاسبه ترتیبی', 'Definition supports sequential calculation')
+                    : t('نیازمند داوری در این تعریف', 'Ruling required by this definition')}
               </Badge>
               <div className="builder-grid">
                 <Field label={t('نوع مرحله', 'Phase type')}>
@@ -877,11 +944,16 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                 <Field label={t('روش حل اثرهای این مرحله', 'Resolution method for this phase')}>
                   <select
                     value={p.resolution}
+                    disabled={!!p.voting && p.resolution === 'manual'}
                     onChange={(e) =>
                       phasePatch(p.id, { resolution: e.target.value as PhaseDefinition['resolution'] })
                     }
                   >
-                    <option value="manual">{t('داوری دستی', 'Manual ruling')}</option>
+                    <option value="manual">
+                      {p.voting
+                        ? t('باز کردن و بستن رای', 'Ballot opening and closing')
+                        : t('داوری دستی', 'Manual ruling')}
+                    </option>
                     <option value="sequential">
                       {t(
                         'ترتیبی؛ محاسبه با کنترل سازگاری',
@@ -920,6 +992,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                 value={p.effectOrder}
                 onChange={(effectOrder) => phasePatch(p.id, { effectOrder })}
               />
+              <VotingPolicyEditor scenario={draft} phaseId={p.id} onChange={(next) => patch(next)} />
               <h4>{t('مسیرهای بعدی', 'Next paths')}</h4>
               {p.transitions.map((edge, i) => (
                 <div className="builder-item" key={i}>
@@ -991,7 +1064,16 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                       );
                       return;
                     }
-                    patch({ phases: draft.phases.filter((x) => x.id !== p.id) });
+                    const phases = draft.phases.filter((x) => x.id !== p.id);
+                    patch({
+                      phases,
+                      requiredCapabilities:
+                        p.voting && !phases.some((phase) => phase.voting)
+                          ? draft.requiredCapabilities.filter(
+                              (capability) => capability !== 'phase-voting.v1',
+                            )
+                          : draft.requiredCapabilities,
+                    });
                   }}
                 >
                   {t('حذف مرحله', 'Remove phase')}

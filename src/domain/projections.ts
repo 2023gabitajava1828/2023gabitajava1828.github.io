@@ -40,6 +40,35 @@ export function projectPublicGame(state: GameState): PublicGameView {
         }
       : null,
     timer: state.timer.visibility === 'public' ? state.timer : null,
+    ...(state.publicState.voting
+      ? {
+          voting: {
+            ballotId: state.publicState.voting.ballotId,
+            stageId: state.publicState.voting.stageId,
+            publicLabel: state.publicState.voting.publicLabel
+              ? { fa: state.publicState.voting.publicLabel.fa, en: state.publicState.voting.publicLabel.en }
+              : null,
+            round: state.publicState.voting.round,
+            candidateIds: [...state.publicState.voting.candidateIds],
+            status: state.publicState.voting.status,
+            tally: state.publicState.voting.tally
+              ? {
+                  counts: state.publicState.voting.tally.counts.map((count) => ({
+                    playerId: count.playerId,
+                    votes: count.votes,
+                  })),
+                  abstentions: state.publicState.voting.tally.abstentions,
+                  ballots: state.publicState.voting.tally.ballots,
+                  denominator: state.publicState.voting.tally.denominator,
+                  selectedPlayerIds: [...state.publicState.voting.tally.selectedPlayerIds],
+                  tiedPlayerIds: [...state.publicState.voting.tally.tiedPlayerIds],
+                  disposition: state.publicState.voting.tally.disposition,
+                  nextStageId: state.publicState.voting.tally.nextStageId,
+                }
+              : null,
+          },
+        }
+      : {}),
   });
 }
 
